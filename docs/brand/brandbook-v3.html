@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HML brandbook v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+/* Layout: milk-white page, one dark LED display as the hero, then three live phones and the system behind them. */
+:root {
+    --bg: #FBF8F1;
+    --ink: #151515;
+    --muted: #6E6A60;
+    --line: #ECE6D8;
+    --card: #FFFFFF;
+    --lemon: #FFE58F;
+    --mint: #BFEBD2;
+    --sky: #C4DCFF;
+    --berry: #FFCCD9;
+    --peach: #FFD5B8;
+    --lilac: #DCD2FF;
+    --screen: #141414;
+    --font: "Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+    color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #101010; --ink: #F4F1EA; --muted: #9A968C; --line: #262626; --card: #1A1A1A; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101010; --ink: #F4F1EA; --muted: #9A968C; --line: #262626; --card: #1A1A1A; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FFD94D; outline-offset: 2px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.px { display: block; shape-rendering: crispEdges; }
+.px rect { fill: currentColor; }
+
+/* Hero */
+.hero { padding-top: 64px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; margin: 14px 0 22px; max-width: 13ch; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 52ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.chips span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #151515; }
+.big-display { width: 300px; display: grid; gap: 14px; justify-items: center; }
+.device { background: var(--screen); border-radius: 56px; padding: 30px; width: 300px; height: 300px; display: grid; place-items: center; }
+.matrix { width: 100%; height: 100%; }
+.matrix svg { width: 100%; height: 100%; display: block; }
+.matrix circle { fill: #262626; transition: fill .12s linear; }
+.big-display .cap { font-weight: 600; font-size: 15px; min-height: 24px; }
+
+/* Sections */
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 64ch; }
+.sec-head h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+.sec-head p { color: var(--muted); }
+
+/* Phones */
+.toolbar { display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; align-items: center; }
+.seg-btn { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.seg-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.toolbar .hint { color: var(--muted); font-size: 14px; margin-left: 10px; }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); gap: 28px; justify-content: center; }
+.phone-col { display: grid; gap: 14px; align-content: start; }
+.phone-col .cap b { display: block; font-size: 16px; }
+.phone-col .cap span { color: var(--muted); font-size: 14px; }
+.phone {
+    --g: #FBF8F1; --pi: #151515; --pm: #6E6A60; --pl: #ECE6D8; --ps: #FFFFFF; --off: #E9E3D6; --on: #151515;
+    width: 100%; max-width: 360px; height: 700px; border-radius: 46px; background: var(--g); color: var(--pi);
+    border: 1px solid var(--pl); position: relative; overflow: hidden; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px;
+    transition: background .3s, color .3s, border-color .3s;
+}
+.phones[data-mode="dark"] .phone { --g: #121212; --pi: #F4F1EA; --pm: #9A968C; --pl: #262626; --ps: #1C1C1C; --off: #2A2A2A; --on: #FFD94D; }
+.p-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--pm); padding: 0 4px; }
+.who { display: flex; align-items: center; gap: 8px; color: var(--pi); font-weight: 600; }
+.ava { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #151515; flex-shrink: 0; }
+.pastel-mint { background: var(--mint); } .pastel-sky { background: var(--sky); } .pastel-berry { background: var(--berry); }
+.pastel-peach { background: var(--peach); } .pastel-lemon { background: var(--lemon); } .pastel-lilac { background: var(--lilac); }
+
+/* Kid today */
+.k-hero { border-radius: 32px; padding: 16px; display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center; color: #151515; }
+.k-hero .device { width: 128px; height: 128px; border-radius: 28px; padding: 12px; }
+.k-bal b { display: block; font-size: 64px; line-height: .95; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.k-bal span { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.k-head { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 4px 0; }
+.k-head h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.k-head span { color: var(--pm); font-size: 14px; }
+.goals { display: grid; gap: 8px; }
+.goal { border: 0; border-radius: 22px; padding: 12px 14px; display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; text-align: left; color: #151515; cursor: pointer; width: 100%; transition: filter .3s; }
+.goal .t { font-weight: 600; font-size: 16px; line-height: 1.25; transition: opacity .3s; }
+.goal .amt { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.goal .amt .px { width: 12px; height: 12px; }
+.goal.done .t { opacity: .55; }
+.cbx { width: 32px; height: 32px; border-radius: 10px; border: 2px solid #151515; display: grid; place-items: center; transition: background .2s; }
+.cbx .px { width: 20px; height: 20px; color: var(--mint); opacity: 0; }
+.goal.done .cbx { background: #151515; }
+.goal.done .cbx .px { opacity: 1; }
+.goal.done .cbx .px rect { animation: pxin .16s steps(2, end) both; animation-delay: calc(var(--i) * 18ms); }
+@keyframes pxin { from { opacity: 0; } to { opacity: 1; } }
+.save { margin-top: auto; background: var(--ps); border-radius: 24px; padding: 14px 16px 16px; display: grid; gap: 10px; border: 1px solid var(--pl); }
+.save-row { display: flex; justify-content: space-between; font-size: 14px; }
+.save-row b { font-weight: 600; }
+.save-row span { color: var(--pm); font-variant-numeric: tabular-nums; }
+.segs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.segs i { height: 14px; border-radius: 3px; background: var(--off); transition: background .12s steps(1, end); }
+.segs i.on { background: var(--on); animation: segpop .24s steps(3, end); }
+@keyframes segpop { 0% { transform: scaleY(.5); } 100% { transform: scaleY(1); } }
+.fly { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; display: inline-flex; align-items: center; gap: 4px; background: #151515; color: #FFE58F; font-weight: 800; font-size: 15px; padding: 5px 10px; border-radius: 999px; }
+.fly .px { width: 12px; height: 12px; color: #FFE58F; }
+.spark { position: absolute; left: 0; top: 0; width: 6px; height: 6px; z-index: 6; pointer-events: none; }
+
+/* Shop */
+.s-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 0; }
+.s-head h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+.pill { display: inline-flex; align-items: center; gap: 6px; background: var(--lemon); color: #151515; border-radius: 999px; padding: 6px 12px 6px 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pill .px { width: 14px; height: 14px; }
+.s-sub { color: var(--pm); font-size: 15px; padding: 0 4px; }
+.shop { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.reward { border-radius: 24px; padding: 14px; min-height: 196px; display: flex; flex-direction: column; gap: 8px; color: #151515; transition: background .35s; }
+.reward .gift { width: 36px; height: 36px; }
+.reward .t { font-weight: 700; font-size: 16px; line-height: 1.2; }
+.reward .price { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.reward .price .px { width: 12px; height: 12px; }
+.reward .foot { margin-top: auto; display: grid; gap: 6px; font-size: 13px; }
+.reward .mini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.reward .mini i { height: 8px; border-radius: 2px; background: rgba(21,21,21,.14); }
+.reward .mini i.on { background: #151515; }
+.buy { border: 0; background: #151515; color: #FFFFFF; border-radius: 999px; padding: 10px 0; font-weight: 700; font-size: 15px; cursor: pointer; width: 100%; transition: transform .12s; }
+.buy:active, .buy.pressed { transform: scale(.95); }
+.status { display: none; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.status .px { width: 24px; height: 24px; }
+.reward.waiting { background: var(--sky); }
+.reward.waiting .buy, .reward.waiting .price { display: none; }
+.reward.waiting .status { display: inline-flex; }
+.reward.can .gift { animation: bob 2.4s steps(2, end) infinite; }
+@keyframes bob { 0%, 70%, 100% { transform: translateY(0); } 80%, 90% { transform: translateY(-3px); } }
+
+/* Parent */
+.pa-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 0; }
+.pa-head h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+.count { width: 48px; height: 48px; border-radius: 50%; background: var(--lemon); color: #151515; display: grid; place-items: center; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+.inbox { display: grid; gap: 10px; }
+.req { background: var(--ps); border: 1px solid var(--pl); border-radius: 24px; padding: 14px; display: grid; gap: 12px; overflow: hidden; transition: background .3s, border-color .3s; }
+.req[hidden] { display: none; }
+.req-top { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; }
+.req .ava { width: 36px; height: 36px; position: relative; }
+.req .ava .px { position: absolute; inset: 8px; width: 20px; height: 20px; opacity: 0; color: #151515; }
+.req small { display: block; color: var(--pm); font-size: 13px; }
+.req .t { font-weight: 700; font-size: 16px; line-height: 1.25; }
+.req .amt { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.req .amt .px { width: 12px; height: 12px; }
+.req .amt .gift { width: 16px; height: 16px; }
+.req-act { display: flex; gap: 8px; }
+.req-act button { flex: 1; border-radius: 999px; padding: 10px 0; font-weight: 700; font-size: 15px; cursor: pointer; transition: transform .12s; }
+.ok-btn { background: var(--pi); color: var(--g); border: 0; }
+.back-btn { background: transparent; border: 1px solid var(--pl); }
+.req-act button.pressed { transform: scale(.95); }
+.req.ok { background: var(--mint); border-color: var(--mint); color: #151515; }
+.req.ok small { color: #3E5A4B; }
+.req.ok .ava { background: #FFFFFF; font-size: 0; }
+.req.ok .ava .px { opacity: 1; }
+.req.ok .ava .px rect { animation: pxin .16s steps(2, end) both; animation-delay: calc(var(--i) * 18ms); }
+.req.ok .req-act { visibility: hidden; }
+.empty { display: none; margin: auto 0; text-align: center; justify-items: center; gap: 12px; padding-bottom: 60px; }
+.empty .device { width: 120px; height: 120px; border-radius: 28px; padding: 14px; }
+.empty b { font-size: 20px; }
+.empty span { color: var(--pm); font-size: 15px; max-width: 26ch; }
+.phone.all-clear .empty { display: grid; animation: fadein .4s ease-out both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Icons */
+.icons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.ic { display: grid; gap: 10px; align-content: start; }
+.ic-led { background: var(--screen); border-radius: 26px; aspect-ratio: 1; display: grid; place-items: center; }
+.ic-led .px { width: 58%; height: 58%; }
+.ic-ink { border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center; justify-content: center; color: #151515; }
+.ic-ink .px:nth-child(1) { width: 12px; height: 12px; }
+.ic-ink .px:nth-child(2) { width: 24px; height: 24px; }
+.ic-ink .px:nth-child(3) { width: 36px; height: 36px; }
+.ic b { font-size: 16px; }
+.ic p { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.flame .f2 { visibility: hidden; }
+.flame.live .f1 { animation: f1 .32s steps(1, end) infinite; }
+.flame.live .f2 { animation: f2 .32s steps(1, end) infinite; }
+@keyframes f1 { 0% { visibility: visible; } 50% { visibility: hidden; } }
+@keyframes f2 { 0% { visibility: hidden; } 50% { visibility: visible; } }
+.wait.live .tr { animation: trickle .6s steps(1, end) infinite; }
+.wait.live .tr:nth-of-type(2n) { animation-delay: .3s; }
+@keyframes trickle { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Lemo mark */
+.mark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mark-tile { border-radius: 28px; padding: 28px; display: flex; align-items: flex-end; gap: 22px; min-height: 160px; }
+.mark-tile .px:nth-child(1) { width: 12px; height: 12px; }
+.mark-tile .px:nth-child(2) { width: 24px; height: 24px; }
+.mark-tile .px:nth-child(3) { width: 36px; height: 36px; }
+.mark-tile .px:nth-child(4) { width: 48px; height: 48px; }
+.mark-tile .px:nth-child(5) { width: 72px; height: 72px; }
+.uses { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
+.chip-dark { display: inline-flex; align-items: center; gap: 5px; background: #151515; color: #FFE58F; border-radius: 999px; padding: 6px 12px; font-weight: 800; }
+.chip-dark .px { width: 12px; height: 12px; color: #FFE58F; }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 18px 20px; }
+.rule b { display: block; margin-bottom: 4px; }
+.rule p { color: var(--muted); font-size: 15px; }
+
+/* Colour */
+.pal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.sw { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.sw .c { height: 120px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; color: #151515; }
+.sw .c b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.sw .c .led { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #141414; align-self: flex-end; }
+.sw .m { padding: 12px 14px 14px; font-size: 14px; display: grid; gap: 2px; }
+.sw .m code { font: 500 12px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); }
+.sw .m span { color: var(--muted); }
+.base { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.base div { border-radius: 20px; padding: 16px 18px; border: 1px solid var(--line); display: grid; gap: 2px; font-size: 14px; }
+.base b { font-size: 16px; }
+
+/* Motion */
+.motion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.mo { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px; display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; }
+.mo .demo { width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; }
+.mo .demo .px { width: 48px; height: 48px; }
+.mo b { display: block; font-size: 17px; margin-bottom: 4px; }
+.mo p { color: var(--muted); font-size: 15px; }
+.squash { width: 56px; height: 40px; border-radius: 14px; background: #151515; animation: squash 2.4s cubic-bezier(.34, 1.4, .64, 1) infinite; }
+@keyframes squash { 0%, 60%, 100% { transform: scale(1); } 66% { transform: scale(.93, .9); } 76% { transform: scale(1.02); } 84% { transform: scale(1); } }
+.breath circle { animation: breath 3.2s ease-in-out infinite; }
+@keyframes breath { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.timing { margin-top: 28px; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--card); }
+.timing div { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--line); font-size: 15px; }
+.timing div:first-child { border-top: 0; }
+.timing span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Type */
+.type { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 28px; background: var(--card); overflow: hidden; }
+.type > div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 24px; border-top: 1px solid var(--line); align-items: baseline; }
+.type > div:first-child { border-top: 0; }
+.type .spec { color: var(--muted); font-size: 14px; }
+.type .spec b { display: block; color: var(--ink); font-size: 15px; }
+
+.next ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 70ch; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
+
+/* Brand book sections */
+.toc { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 48px; }
+.toc a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.toc a:hover { background: var(--lemon); border-color: var(--lemon); color: #151515; }
+.sec-head + .rules { margin-top: 0; }
+.promise { margin-top: 14px; border-radius: 28px; padding: 24px 28px; display: grid; gap: 6px; color: #151515; }
+.promise b { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.logo-stage { border-radius: 28px; border: 1px solid var(--line); padding: 32px; display: grid; place-items: center; min-height: 180px; }
+.logo-stage img { width: min(260px, 100%); height: auto; display: block; }
+.frames { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.frames figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.frames .device { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; padding: 12%; }
+.frames figcaption { font-size: 14px; color: var(--muted); text-align: center; }
+.shape-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.shape { height: 120px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 18px; font-weight: 800; font-size: 20px; color: #151515; }
+.shape small { font-weight: 500; font-size: 13px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.b-ink, .b-line { min-height: 44px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+.b-ink { background: var(--ink); color: var(--bg); border: 0; }
+.b-line { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.b-premium { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 800; color: #151515; }
+.b-premium .px { width: 24px; height: 24px; }
+.note { color: var(--muted); font-size: 15px; margin-top: 14px; max-width: 70ch; }
+.pairs { display: grid; gap: 10px; margin-top: 14px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--card); }
+.pair > div { padding: 16px 18px; display: grid; gap: 6px; justify-items: start; font-size: 15px; }
+.pair > div:first-child { border-right: 1px solid var(--line); }
+.tag { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; color: #151515; }
+.tag.ok { background: var(--mint); }
+.tag.no { background: var(--berry); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.steps li { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 18px 20px; }
+.steps .st { justify-self: start; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 700; background: var(--sky); color: #151515; }
+.steps li.done .st { background: var(--mint); }
+.steps b { display: block; margin-bottom: 4px; }
+.steps p { color: var(--muted); font-size: 15px; }
+.files { list-style: none; margin: 0; padding: 0; display: grid; }
+.files li { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.files li span { color: var(--muted); }
+code { font: 500 .88em/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+@media (max-width: 1140px) { .frames { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+    .logos, .shape-row, .pair { grid-template-columns: 1fr; }
+    .pair > div:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+    .steps li, .files li { grid-template-columns: 1fr; gap: 8px; }
+    .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 1140px) {
+    .phones { grid-template-columns: minmax(0, 360px); }
+    .icons, .pal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; }
+    .big-display { width: 240px; }
+    .hero .device { width: 240px; height: 240px; border-radius: 44px; padding: 24px; }
+    .mark-grid, .rules, .motion, .base { grid-template-columns: 1fr; }
+    .icons, .pal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .type > div { grid-template-columns: 1fr; gap: 6px; }
+    .toolbar .hint { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+    <div>
+        <div class="label">Prekės ženklo knyga · v3 · 2026 m. lapkritis</div>
+        <h1>Pikseliai, pastelės ir vienas ekranas</h1>
+        <p class="lead">Hold My Lemonade prekės ženklas vaikams ir tėvams. Spalviškumas įkvėptas Yoto: plokščios pastelių plokštumos, rašalo tekstas, juodas LED ekranas su pikseliais. Judesys žingsniais kaip LED lemputės, sąsaja rami ir minimali.</p>
+        <div class="chips">
+            <span class="pastel-lemon">Citrina</span>
+            <span class="pastel-mint">Mėta</span>
+            <span class="pastel-sky">Dangus</span>
+            <span class="pastel-berry">Uoga</span>
+            <span class="pastel-peach">Persikas</span>
+            <span class="pastel-lilac">Levanda</span>
+        </div>
+    </div>
+    <div class="big-display">
+        <div class="device"><div class="matrix" id="heroMatrix" role="img" aria-label="LED ekranas: Lemo ženklas"></div></div>
+        <div class="cap" id="heroCap" aria-live="polite">Lemo</div>
+    </div>
+</header>
+
+<nav class="wrap toc" aria-label="Skyriai">
+    <a href="#esme">Esmė</a><a href="#principai">Principai</a><a href="#taikymas">Taikymas</a><a href="#logotipas">Logotipas</a><a href="#spalvos">Spalvos</a><a href="#tipografija">Tipografija</a><a href="#lemo">Lemo ženklas</a><a href="#ikonos">Ikonos</a><a href="#ekranas">LED ekranas</a><a href="#judesys">Judesys</a><a href="#forma">Forma</a><a href="#balsas">Balsas</a><a href="#diegimas">Diegimas</a><a href="#failai">Failai</a>
+</nav>
+
+<main>
+    <section id="esme">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">01 · Esmė</div>
+                <h2>Šeimos tikslai, kuriuos vaikas nori įvykdyti</h2>
+                <p>Hold My Lemonade yra šeimos motyvacinė sistema. Tėvai ir vaikai kartu susitaria dėl tikslų, vaikas už įvykdytus tikslus renka Lemo, o Lemo keičia į su tėvais sutartus apdovanojimus. Tėvai patvirtina kiekvieną žingsnį.</p>
+            </div>
+            <div class="rules">
+                <div class="rule"><b>Vaikas</b><p>Atsidaro kasdien: kiek turi Lemo, kokia serija, kas liko šiandien. Su vaiku kalbame „tu“.</p></div>
+                <div class="rule"><b>Tėvai</b><p>Kuria tikslus ir apdovanojimus, tvirtina atliktus darbus ir išpirkas. Su tėvais kalbame „jūs“.</p></div>
+            </div>
+            <div class="promise pastel-lemon"><span class="label" style="color:#151515">Pažadas</span><b>Mažiau priekaištų, daugiau high-five!</b></div>
+        </div>
+    </section>
+    <section id="principai">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">02 · Principai</div>
+                <h2>Keturi sprendimai, kuriais tikriname kiekvieną ekraną</h2>
+            </div>
+            <div class="rules">
+                <div class="rule"><b>Vaikas yra herojus</b><p>Didžiausias skaičius ir LED ekranas priklauso vaikui. Vaiko pastelė lydi jį visur, todėl tėvai kiekvieną vaiką atpažįsta iš spalvos.</p></div>
+                <div class="rule"><b>Tėvams ramu</b><p>Tėvų ekranai balti, spalva tik avataruose ir būsenose. Tai, kas laukia jų sprendimo, rodoma pirma.</p></div>
+                <div class="rule"><b>Vienas ženklas, viena reikšmė</b><p>Citrina reiškia tik Lemo, dovana tik apdovanojimą, liepsna tik seriją. Tikslai ikonų neturi.</p></div>
+                <div class="rule"><b>Animacija yra atlygis</b><p>Juda tik tai, kas ką tik pasikeitė, ir tik po vaiko ar tėvų veiksmo. Ramybėje šiek tiek kvėpuoja tik ekranas.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="taikymas">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">03 · Taikymas</div>
+                <h2>Vaiko diena, parduotuvė ir tėvų patvirtinimai</h2>
+                <p>Ekranai groja patys. Gali ir pats spausti tikslus, „Išpirkti“ ir „Patvirtinti“: animacija tada sustoja kelioms sekundėms.</p>
+            </div>
+            <div class="toolbar" role="group" aria-label="Ekranų tema">
+                <button class="seg-btn" type="button" data-mode="light" aria-pressed="true">Šviesus</button>
+                <button class="seg-btn" type="button" data-mode="dark" aria-pressed="false">Tamsus</button>
+                <span class="hint">Pastelės lieka pastelėmis ir tamsiame režime, keičiasi tik fonas.</span>
+            </div>
+            <div class="phones" id="phones" data-mode="light">
+
+                <div class="phone-col">
+                    <div class="phone" id="kidPhone">
+                        <div class="p-top"><span class="who"><span class="ava pastel-mint">I</span>Ignas</span><span>Tr, lapkričio 5</span></div>
+                        <div class="k-hero pastel-mint">
+                            <div class="device"><div class="matrix" id="kidMatrix" role="img" aria-label="LED ekranas"></div></div>
+                            <div class="k-bal"><b id="kidBal">20</b><span>Lemo</span></div>
+                        </div>
+                        <div class="k-head"><h3>Šiandien</h3><span id="kidLeft">0 iš 3</span></div>
+                        <div class="goals" id="goals">
+                            <button class="goal pastel-sky" type="button" data-lemo="5"><span class="cbx"><span data-px="check" data-mode="led1"></span></span><span class="t">Perskaityti 15 puslapių</span><span class="amt">+5<span data-px="lemo"></span></span></button>
+                            <button class="goal pastel-berry" type="button" data-lemo="10"><span class="cbx"><span data-px="check" data-mode="led1"></span></span><span class="t">Sutvarkyti kambarį</span><span class="amt">+10<span data-px="lemo"></span></span></button>
+                            <button class="goal pastel-peach" type="button" data-lemo="3"><span class="cbx"><span data-px="check" data-mode="led1"></span></span><span class="t">Pavedžioti šunį</span><span class="amt">+3<span data-px="lemo"></span></span></button>
+                        </div>
+                        <div class="save">
+                            <div class="save-row"><b>Taupai žaidimų vakarui</b><span id="kidSave">20 iš 50</span></div>
+                            <div class="segs" id="kidSegs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    <div class="cap"><b>Vaiko diena</b><span>Tikslas pažymimas pikseline varnele, „+5“ skrenda į ekraną, ekranas parodo sumą, juosta prisipildo segmentais.</span></div>
+                </div>
+
+                <div class="phone-col">
+                    <div class="phone" id="shopPhone">
+                        <div class="p-top"><span class="who"><span class="ava pastel-mint">I</span>Ignas</span><span>Parduotuvė</span></div>
+                        <div class="s-head"><h3>Ką nori?</h3><span class="pill"><span data-px="lemo"></span>25</span></div>
+                        <p class="s-sub">Apdovanojimus sutarėte su tėvais. Visiems viena dovanos ikona.</p>
+                        <div class="shop">
+                            <div class="reward pastel-lemon can" id="buyCard">
+                                <span class="gift" data-px="gift"></span>
+                                <span class="t">Ledai su tėčiu</span>
+                                <div class="foot">
+                                    <span class="price"><span data-px="lemo"></span>20</span>
+                                    <button class="buy" type="button" id="buyBtn">Išpirkti</button>
+                                    <span class="status"><span data-px="wait" data-live="1"></span>Laukia tėvų</span>
+                                </div>
+                            </div>
+                            <div class="reward pastel-lilac">
+                                <span class="gift" data-px="gift"></span>
+                                <span class="t">Valanda žaidimų</span>
+                                <div class="foot"><span class="price"><span data-px="lemo"></span>30</span><span>Trūksta 5</span><span class="mini"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+                            </div>
+                            <div class="reward pastel-peach">
+                                <span class="gift" data-px="gift"></span>
+                                <span class="t">Kinas penktadienį</span>
+                                <div class="foot"><span class="price"><span data-px="lemo"></span>40</span><span>Trūksta 15</span><span class="mini"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+                            </div>
+                            <div class="reward pastel-mint">
+                                <span class="gift" data-px="gift"></span>
+                                <span class="t">Šeimos žaidimų vakaras</span>
+                                <div class="foot"><span class="price"><span data-px="lemo"></span>50</span><span>Taupai</span><span class="mini"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cap"><b>Parduotuvė</b><span>Pasiekiamo apdovanojimo dovana retkarčiais pašoka. Išpirkus kortelė tampa dangaus spalvos ir byra smėlio laikrodis.</span></div>
+                </div>
+
+                <div class="phone-col">
+                    <div class="phone" id="parentPhone">
+                        <div class="p-top"><span class="who"><span class="ava pastel-lemon">M</span>Mama</span><span>Tr, lapkričio 5</span></div>
+                        <div class="pa-head"><h3>Laukia jūsų</h3><span class="count" id="paCount">3</span></div>
+                        <div class="inbox" id="inbox">
+                            <div class="req">
+                                <div class="req-top"><span class="ava pastel-mint">I<span data-px="check"></span></span><span><small>Ignas pažymėjo įvykdytu</small><span class="t">Sutvarkyti kambarį</span></span><span class="amt">+10<span data-px="lemo"></span></span></div>
+                                <div class="req-act"><button class="ok-btn" type="button">Patvirtinti</button><button class="back-btn" type="button">Grąžinti</button></div>
+                            </div>
+                            <div class="req">
+                                <div class="req-top"><span class="ava pastel-berry">U<span data-px="check"></span></span><span><small>Urtė pažymėjo įvykdytu</small><span class="t">Perskaityti 15 puslapių</span></span><span class="amt">+5<span data-px="lemo"></span></span></div>
+                                <div class="req-act"><button class="ok-btn" type="button">Patvirtinti</button><button class="back-btn" type="button">Grąžinti</button></div>
+                            </div>
+                            <div class="req">
+                                <div class="req-top"><span class="ava pastel-berry">U<span data-px="check"></span></span><span><small>Urtė nori išpirkti</small><span class="t">Ledai su tėčiu</span></span><span class="amt">20<span data-px="lemo"></span></span></div>
+                                <div class="req-act"><button class="ok-btn" type="button">Patvirtinti</button><button class="back-btn" type="button">Grąžinti</button></div>
+                            </div>
+                        </div>
+                        <div class="empty">
+                            <div class="device"><div class="matrix" id="paMatrix" role="img" aria-label="LED ekranas: varnelė"></div></div>
+                            <b>Viskas patvirtinta</b>
+                            <span>Ignas ir Urtė jau mato savo Lemo.</span>
+                        </div>
+                    </div>
+                    <div class="cap"><b>Tėvų patvirtinimai</b><span>Tėvams ramiau: baltos kortelės, vaiko spalva tik avatare. Patvirtinta kortelė tampa mėtinė ir susiskleidžia.</span></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section id="logotipas">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">04 · Logotipas</div>
+                <h2>Stiklinė limonado lieka</h2>
+                <p>Logotipas nesikeičia: stiklinė limonado ir ranka rašytas užrašas dviem eilutėmis. Ranka pieštas daiktas šalia pikselių ekrano veikia kaip tikras daiktas šalia žaislo, todėl jo neperpiešiame pikseliais.</p>
+            </div>
+            <div class="logos">
+                <div class="logo-stage" style="background:#FBF8F1"><img src="assets/logo.png" alt="Logotipas pieno fone" width="953" height="414"></div>
+                <div class="logo-stage" style="background:#FFFFFF"><img src="assets/logo.png" alt="Logotipas baltame fone" width="953" height="414"></div>
+                <div class="logo-stage" style="background:#141414"><img src="assets/logo-dark.png" alt="Tamsi logotipo versija" width="953" height="414"></div>
+            </div>
+            <div class="rules" style="margin-top:14px">
+                <div class="rule"><b>Kur dedame</b><p>Ant pieno, baltos arba tamsaus fono su tamsia versija. Apsaugos zona: bent pusė stiklinės pločio. Mažiausias aukštis: 28 px ekrane.</p></div>
+                <div class="rule"><b>Kur nededame</b><p>Ant pastelių plokštumų: limonadas stiklinėje susilieja su citrinos ir persiko pastelėmis. Neperspalviname, nesukame, nededame šešėlio.</p></div>
+                <div class="rule"><b>Programėlės ikona</b><p>Stiklinė be užrašo. LED ekrane rodome pikselinę stiklinę (09 skyrius): tai pasiūlymas, programėlės ikona kol kas nesikeičia.</p></div>
+                <div class="rule"><b>Failai</b><p><code>docs/brand/assets/logo.png</code> ir <code>logo-dark.png</code>. SVG versija repo yra automatiškai vektorizuota su baltu fonu, jos nenaudojame.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="spalvos">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">05 · Spalvos</div>
+                <h2>Šešios pastelės, rašalas ir ekranas</h2>
+                <p>Pastelės yra plokštumos, ne gradientai. Tekstas ant jų visada rašalo spalvos: kontrastas nuo 12,8 iki 14,7:1. Baltas tekstas ant pastelių netinka (apie 1,3:1). Kiekvienas vaikas pasirenka vieną pastelę savo spalva.</p>
+            </div>
+            <div class="pal">
+                <div class="sw"><div class="c pastel-lemon"><b>14,7</b><span class="led" style="background:#FFD94D"></span></div><div class="m"><b>Citrina</b><code>#FFE58F · LED #FFD94D</code><span>Lemo, balansas, Premium</span></div></div>
+                <div class="sw"><div class="c pastel-mint"><b>13,9</b><span class="led" style="background:#6FE3A6"></span></div><div class="m"><b>Mėta</b><code>#BFEBD2 · LED #6FE3A6</code><span>Atlikta, patvirtinta</span></div></div>
+                <div class="sw"><div class="c pastel-sky"><b>13,1</b><span class="led" style="background:#8FBCFF"></span></div><div class="m"><b>Dangus</b><code>#C4DCFF · LED #8FBCFF</code><span>Laukia tėvų</span></div></div>
+                <div class="sw"><div class="c pastel-berry"><b>12,9</b><span class="led" style="background:#FF8FAE"></span></div><div class="m"><b>Uoga</b><code>#FFCCD9 · LED #FF8FAE</code><span>Apdovanojimai</span></div></div>
+                <div class="sw"><div class="c pastel-peach"><b>13,4</b><span class="led" style="background:#FF9F6E"></span></div><div class="m"><b>Persikas</b><code>#FFD5B8 · LED #FF9F6E</code><span>Serija</span></div></div>
+                <div class="sw"><div class="c pastel-lilac"><b>12,8</b><span class="led" style="background:#B9A6FF"></span></div><div class="m"><b>Levanda</b><code>#DCD2FF · LED #B9A6FF</code><span>Iššūkiai</span></div></div>
+            </div>
+            <div class="base">
+                <div><b>Pienas</b><code>#FBF8F1</code><span style="color:var(--muted)">Fonas. Tamsiame režime #121212.</span></div>
+                <div><b>Rašalas</b><code>#151515</code><span style="color:var(--muted)">Tekstas, mygtukai, vienspalvės ikonos.</span></div>
+                <div><b>Ekranas</b><code>#141414 · išjungtas LED #262626</code><span style="color:var(--muted)">Vienintelė tamsi plokštuma šviesiame režime.</span></div>
+            </div>
+        </div>
+    </section>
+    <section id="tipografija">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">06 · Tipografija</div>
+                <h2>Bricolage Grotesque, viena šeima</h2>
+                <p>Šiek tiek keistas, žaismingas grotesk su optiniu dydžiu: dideli skaičiai gauna savo formą automatiškai. Jokių ranka rašytų šriftų sąsajoje.</p>
+            </div>
+            <div class="type">
+                <div><div class="spec"><b>Suma</b>800 · 64 px · lygiapločiai skaitmenys</div><div style="font-size:64px; font-weight:800; letter-spacing:-0.04em; line-height:1" class="num">1 250</div></div>
+                <div><div class="spec"><b>Ekrano pavadinimas</b>800 · 28 px</div><div style="font-size:28px; font-weight:800; letter-spacing:-0.03em">Laukia jūsų</div></div>
+                <div><div class="spec"><b>Kortelė</b>600 · 16 px</div><div style="font-size:16px; font-weight:600">Sutvarkyti kambarį</div></div>
+                <div><div class="spec"><b>Tekstas</b>400 · 15-17 px</div><div>Apdovanojimus sutarėte su tėvais. Visiems viena dovanos ikona.</div></div>
+                <div><div class="spec"><b>Etiketė</b>700 · 12 px · didžiosiomis</div><div class="label" style="color:var(--ink)">Taupai · 20 iš 50</div></div>
+            </div>
+        </div>
+    </section>
+    <section id="lemo">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">07 · Lemo ženklas</div>
+                <h2>Pikselinė citrina vietoj iliustracijos</h2>
+                <p>Ekrane citrina šviečia LED taškais. Sąsajoje ji gauna rašalo kontūrą ir lieka geltona: tai vienintelė spalvota ikona, nes Lemo yra valiuta. Juoda citrina be spalvos mažame dydyje atrodo kaip bomba, todėl jos nenaudojame. Mažiau nei 12 px nenaudojame.</p>
+            </div>
+            <div class="mark-grid">
+                <div class="mark-tile pastel-lemon" style="color:#151515"><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span></div>
+                <div class="mark-tile" style="background:#FFFFFF; color:#151515; border:1px solid var(--line)"><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span></div>
+                <div class="mark-tile" style="background:#141414"><span data-px="lemo" data-mode="led"></span><span data-px="lemo" data-mode="led"></span><span data-px="lemo" data-mode="led"></span><span data-px="lemo" data-mode="led"></span><span data-px="lemo" data-mode="led"></span></div>
+            </div>
+            <div class="uses">
+                <span class="pill"><span data-px="lemo"></span>1 250</span>
+                <span class="chip-dark">+5<span data-px="lemo"></span></span>
+                <span style="font-weight:600">Trūksta 12 Lemo</span>
+            </div>
+            <div class="rules">
+                <div class="rule"><b>Pilėje ženklas prieš skaičių</b><p>Balansas: ženklas ir suma. Atlygis už tikslą: „+5“ ir ženklas po jo, kaip vienetas.</p></div>
+                <div class="rule"><b>Sakinyje žodis</b><p>„Trūksta 12 Lemo“. Ženklas nekeičia žodžio tekste.</p></div>
+                <div class="rule"><b>Vienintelė spalvota ikona</b><p>Visos kitos sąsajos ikonos yra rašalo spalvos. Spalvota citrina iš karto parodo, kur yra Lemo.</p></div>
+                <div class="rule"><b>Emoji lieka tekstiniuose kanaluose</b><p>Push pranešimuose ir laiškuose 🍋 lieka, nes ten paveikslėlio nėra.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="ikonos">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">08 · Pikselių ikonos</div>
+                <h2>Viena sistema: 12 x 12 tinklelis</h2>
+                <p>Ekrane ikonos spalvotos, kaip LED. Sąsajoje jos vienspalvės, rašalo spalvos (išskyrus Lemo), ir visada sveikais mastelio kartotiniais: 12, 24, 36 px, kad pikseliai liktų aštrūs. Tikslai ir apdovanojimai savų ikonų neturi: visiems apdovanojimams viena dovana.</p>
+            </div>
+            <div class="icons">
+                <div class="ic"><div class="ic-led"><span data-px="lemo" data-mode="led"></span></div><div class="ic-ink pastel-lemon"><span data-px="lemo"></span><span data-px="lemo"></span><span data-px="lemo"></span></div><b>Lemo</b><p>Valiuta. Stovi prie skaičiaus.</p></div>
+                <div class="ic"><div class="ic-led"><span data-px="gift" data-mode="led"></span></div><div class="ic-ink pastel-berry"><span data-px="gift"></span><span data-px="gift"></span><span data-px="gift"></span></div><b>Apdovanojimas</b><p>Viena dovana visiems apdovanojimams.</p></div>
+                <div class="ic"><div class="ic-led"><span data-px="flame" data-mode="led" data-live="1"></span></div><div class="ic-ink pastel-peach"><span data-px="flame"></span><span data-px="flame"></span><span data-px="flame" data-live="1"></span></div><b>Serija</b><p>Liepsna mirga dviem kadrais.</p></div>
+                <div class="ic"><div class="ic-led"><span data-px="check" data-mode="led"></span></div><div class="ic-ink pastel-mint"><span data-px="check"></span><span data-px="check"></span><span data-px="check"></span></div><b>Atlikta</b><p>Pikseliai atsiranda vienas po kito.</p></div>
+                <div class="ic"><div class="ic-led"><span data-px="wait" data-mode="led" data-live="1"></span></div><div class="ic-ink pastel-sky"><span data-px="wait"></span><span data-px="wait"></span><span data-px="wait" data-live="1"></span></div><b>Laukia tėvų</b><p>Smėlis byra, kol tėvai nusprendžia.</p></div>
+                <div class="ic"><div class="ic-led"><span data-px="crown" data-mode="led"></span></div><div class="ic-ink pastel-lilac"><span data-px="crown"></span><span data-px="crown"></span><span data-px="crown"></span></div><b>Premium</b><p>Karūna ant šviesios citrinos, ne ant tamsaus.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="ekranas">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">09 · LED ekranas</div>
+                <h2>Vienintelė tamsi plokštuma</h2>
+                <p>16 x 16 taškų ekranas yra HML parašas: juodas kvadratas suapvalintais kampais, išjungti taškai #262626, šviečiantys taškai LED spalvomis. Jis rodo vieną dalyką vienu metu.</p>
+            </div>
+            <div class="frames">
+                <figure><div class="device"><div class="matrix" data-frame="lemo"></div></div><figcaption>Citrina, ramybėje</figcaption></figure>
+                <figure><div class="device"><div class="matrix" data-frame="+5"></div></div><figcaption>Ką tik uždirbta</figcaption></figure>
+                <figure><div class="device"><div class="matrix" data-frame="25"></div></div><figcaption>Balansas</figcaption></figure>
+                <figure><div class="device"><div class="matrix" data-frame="check"></div></div><figcaption>Viskas patvirtinta</figcaption></figure>
+                <figure><div class="device"><div class="matrix" data-frame="gift"></div></div><figcaption>Apdovanojimas</figcaption></figure>
+                <figure><div class="device"><div class="matrix" data-frame="glass"></div></div><figcaption>Stiklinė (pasiūlymas)</figcaption></figure>
+            </div>
+            <div class="rules" style="margin-top:14px">
+                <div class="rule"><b>Kur naudojame</b><p>Vaiko balansas herojuje, šventės momentai (tikslas atliktas, apdovanojimas išpirktas), tuščios būsenos.</p></div>
+                <div class="rule"><b>Kur nenaudojame</b><p>Tėvų sąrašuose, nustatymuose, formose. Viename ekrane tik vienas LED ekranas.</p></div>
+                <div class="rule"><b>Kadrai</b><p>Ikonos 12 x 12 centre. Skaičiai 3 x 5 pikselių šriftu, padidinti du kartus, triženkliai be didinimo.</p></div>
+                <div class="rule"><b>Perjungimas</b><p>Stulpeliais iš kairės į dešinę, 22 ms stulpeliui. Kadras rodomas bent 800 ms.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="judesys">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">10 · Judesys</div>
+                <h2>Pikseliai žingsniais, sąsaja spyruokle</h2>
+                <p>Animacija yra atlygis, ne dekoracija: juda tik tai, kas ką tik pasikeitė. Jei įrenginyje išjungtos animacijos, būsenos keičiasi iš karto.</p>
+            </div>
+            <div class="motion">
+                <div class="mo"><div class="demo" style="background:#141414"><span data-px="flame" data-mode="led" data-live="1"></span></div><div><b>Pikseliai juda žingsniais</b><p>Jokio sklandumo tarp kadrų: 60-80 ms kadras, kaip LED lemputė. Ekranas keičiasi stulpeliais iš kairės į dešinę.</p></div></div>
+                <div class="mo"><div class="demo pastel-berry"><div class="squash"></div></div><div><b>Sąsaja juda spyruokle</b><p>Paspausta kortelė suspaudžiama ir atšoka vieną kartą, ne daugiau nei 2 %. Jokio drebėjimo.</p></div></div>
+                <div class="mo"><div class="demo" style="background:#141414"><div class="matrix breath" id="breathMatrix" style="width:72px;height:72px"></div></div><div><b>Ramybėje tik ekranas kvėpuoja</b><p>Kai nieko nevyksta, niekas nejuda, išskyrus labai lėtą ekrano mirkčiojimą.</p></div></div>
+                <div class="mo"><div class="demo pastel-mint" style="color:#151515"><span data-px="check" data-live="1" class="redo"></span></div><div><b>Vienas veiksmas, viena animacija</b><p>Tikslas, skrydis, suma, juosta: viena seka, viena po kitos, ne visos kartu.</p></div></div>
+            </div>
+            <div class="timing">
+                <div>Varnelės pikseliai<span>18 ms vienam pikseliui</span></div>
+                <div>Kortelės suspaudimas<span>380 ms, spyruoklė</span></div>
+                <div>„+5“ skrydis į ekraną<span>650 ms</span></div>
+                <div>Ekrano perjungimas<span>22 ms stulpeliui, apie 350 ms</span></div>
+                <div>Sumos riedėjimas<span>600 ms</span></div>
+                <div>Juostos segmentas<span>70 ms vienam segmentui</span></div>
+                <div>Patvirtintos kortelės suskleidimas<span>350 ms</span></div>
+            </div>
+        </div>
+    </section>
+    <section id="forma">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">11 · Forma</div>
+                <h2>Plokštumos, piliulės, jokių šešėlių</h2>
+                <p>Pastelės yra plokštumos be rėmelių. Baltos kortelės gauna ploną pieno spalvos kontūrą. Šešėlių nėra niekur, gradientų taip pat.</p>
+            </div>
+            <div class="shape-row">
+                <div class="shape pastel-sky" style="border-radius:22px">22 px<small>tikslo kortelė</small></div>
+                <div class="shape pastel-berry" style="border-radius:24px">24 px<small>apdovanojimas</small></div>
+                <div class="shape" style="border-radius:28px; background:#141414; color:#F4F1EA">22 %<small>LED ekranas</small></div>
+                <div class="shape pastel-lemon" style="border-radius:999px">piliulė<small>mygtukai, žymės</small></div>
+            </div>
+            <div class="btn-row">
+                <button class="b-ink" type="button">Patvirtinti</button>
+                <button class="b-line" type="button">Grąžinti</button>
+                <span class="b-premium pastel-lemon"><span data-px="crown"></span>Premium</span>
+                <span class="pill"><span data-px="lemo"></span>1 250</span>
+            </div>
+            <p class="note">Vienas pagrindinis veiksmas ekrane: rašalo piliulė su baltu tekstu. Antrinis veiksmas: kontūrinė piliulė. Premium: citrinos pastelė, rašalo tekstas ir karūna. Mygtukų aukštis bent 44 px.</p>
+        </div>
+    </section>
+    <section id="balsas">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">12 · Balsas ir tonas</div>
+                <h2>Kaip šeimos draugas, kuris nemoralizuoja</h2>
+                <p>Lietuvių kalba pirma, anglų ir vokiečių vertimai seka. Trumpi sakiniai, aiškus veiksmas, šiltas, bet ne vaikiškas tonas.</p>
+            </div>
+            <div class="rules">
+                <div class="rule"><b>Kreipinys</b><p>Vaikui „tu“, tėvams „jūs“. Ekrane, kurį mato abu, rašome be kreipinio.</p></div>
+                <div class="rule"><b>Mygtukai</b><p>Mygtukas sako, kas įvyks: „Pažymėti įvykdytu“, „Patvirtinti“, „Išpirkti“. Ne „Gerai“, ne „Tęsti“.</p></div>
+                <div class="rule"><b>„Lemo“ nekaitomas</b><p>5 Lemo, uždirbk Lemo, Lemo balansas, trūksta 12 Lemo. Ne „Lemus“, „Lemų“, „Lemai“.</p></div>
+                <div class="rule"><b>Skyryba</b><p>Jokių ilgųjų ir vidutinių brūkšnių: kablelis, dvitaškis, skliaustai arba taškas. Intervalai su brūkšneliu: 5-10 m.</p></div>
+            </div>
+            <div class="pairs">
+                <div class="pair"><div><span class="tag no">Ne</span>Vaikai uždirba Lemus, tėvai patvirtina apdovanojimus.</div><div><span class="tag ok">Taip</span>Vaikai uždirba Lemo, tėvai patvirtina apdovanojimus.</div></div>
+                <div class="pair"><div><span class="tag no">Ne</span>Super!!! Tu esi geriausias!!! 🎉🎉🎉</div><div><span class="tag ok">Taip</span>Nesustabdomas! 7 dienų serija.</div></div>
+                <div class="pair"><div><span class="tag no">Ne</span>Klaida. Bandykite vėliau.</div><div><span class="tag ok">Taip</span>Nepavyko išsaugoti tikslo. Patikrinkite ryšį ir bandykite dar kartą.</div></div>
+            </div>
+        </div>
+    </section>
+    <section id="diegimas">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">13 · Diegimas programėlėje</div>
+                <h2>Penki etapai</h2>
+                <p>v3 į programėlę keliauja etapais, kad kiekvieną būtų galima peržiūrėti atskirai. Skaičiai yra Tailwind klasių ar vietų kiekiai 2026-11-05.</p>
+            </div>
+            <ol class="steps">
+                <li class="done"><span class="st">padaryta</span><div><b>1 · Lemo ženklas web'e</b><p><code>LemoIcon</code> dabar pikselinė citrina: balanso pilės, taupymas, apdovanojimai, šeima, veiklos srautas, pasiekimai, pradinis puslapis ir prisijungimo tilto puslapis (17 komponentų ir puslapių). FAQ tekstuose 🍋 pakeistas žodžiu. Dar neįkelta į main.</p></div></li>
+                <li><span class="st">toliau</span><div><b>2 · Pagrindas</b><p>Tailwind tokenai (šešios pastelės, rašalas, pienas, ekranas), Bricolage Grotesque vietoj Figtree, rašalo piliulės mygtukams. Indigo (apie 650 klasių) ir gray su slate (apie 3 000) keičiami tokenais, puslapis po puslapio.</p></div></li>
+                <li><span class="st">toliau</span><div><b>3 · LED ekranas ir pikseliai</b><p><code>LedDisplay</code> komponentas vaiko balansui ir šventėms, <code>PixelIcon</code> rinkinys vietoj emoji ikonų veiklos sraute, pasiekimuose ir pradiniame puslapyje.</p></div></li>
+                <li><span class="st">toliau</span><div><b>4 · Judesys</b><p>Tikslo atlikimas, Lemo skrydis į ekraną, sumos riedėjimas, juostos segmentai, tėvų patvirtinimo suskleidimas. Visur su <code>prefers-reduced-motion</code>.</p></div></li>
+                <li><span class="st">toliau</span><div><b>5 · iOS</b><p>Asset „Lemo“ iš <code>lemo.svg</code>, tie patys 12 x 12 žemėlapiai SwiftUI Canvas'e, LED ekranas valdikliuose, tie patys judesio laikai.</p></div></li>
+            </ol>
+            <div class="rules" style="margin-top:14px">
+                <div class="rule"><b>Lieka iš v2</b><p>11 vietų <code>lt.json</code> linksniuoja „Lemo“. Puslapių herojaus etiketė (<code>ProductPageHero</code>) naudoja citriną kaip dekoraciją be sumos.</p></div>
+                <div class="rule"><b>Vėliau</b><p>Švarus logotipo SVG, pikselinė stiklinė programėlės ikonai, savi pasiekimų pakopų ženkliukai.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="failai">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="label">14 · Failai</div>
+                <h2>Kur kas gyvena</h2>
+            </div>
+            <ul class="files">
+                <li><code>docs/brand/brandbook-v3.html</code><span>Ši knyga.</span></li>
+                <li><code>docs/brand/lemo/</code><span><code>lemo.svg</code> (sąsajai), <code>lemo-led.svg</code> (ekranui), <code>lemo-mono.svg</code> (tik kontūras) ir PNG po 48, 96, 192, 960 px.</span></li>
+                <li><code>docs/brand/assets/</code><span>Logotipas (šviesus ir tamsus) ir programėlės ikona.</span></li>
+                <li><code>resources/js/Components/LemoIcon.vue</code><span>Lemo ženklas web'ui.</span></li>
+                <li><code>docs/brand/kryptys.html</code><span>Šešios kryptys, iš kurių pasirinkta ši.</span></li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer><div class="wrap">Hold My Lemonade · prekės ženklo knyga v3 · spalviškumas įkvėptas Yoto, tai ne Yoto dizainas · 2026-11-05</div></footer>
+
+<script>
+(() => {
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sleep = ms => new Promise(r => setTimeout(r, REDUCED ? 0 : ms));
+
+    const LED = { L: '#FFD94D', W: '#FFF6CC', E: '#F2B528', G: '#6FE3A6', B: '#FFD94D', R: '#FFD94D', P: '#FF8FAE', Q: '#FFB8CA',
+        F: '#FF9F6E', O: '#FFC07A', Y: '#FFE680', M: '#6FE3A6', S: '#8FBCFF', A: '#FFD94D', t: '#FFD94D', C: '#FFD94D', J: '#FF8FAE', D: '#FFD94D', T: '#E3E8EF' };
+
+    const ICONS = {
+        lemo: { holes: 'W', map: [
+            '............',
+            '............',
+            '.........GG.',
+            '........GGG.',
+            '....LLLLG...',
+            '..LLWWLLLL..',
+            '.LLWLLLLLLL.',
+            'LLLLLLLLLLLL',
+            '.LLLLLLLLLE.',
+            '..LLLLLLEE..',
+            '....EEEE....',
+            '............'] },
+        lemoUI: { holes: '', fill: { K: 'currentColor', L: '#FFD94D', W: '#FFFFFF', E: '#F2B528', G: '#6FE3A6' }, outline: true, map: [
+            '............',
+            '............',
+            '........GG..',
+            '.......GG...',
+            '....LLLL....',
+            '...LWWLLL...',
+            '..LWLLLLLL..',
+            '.LLLLLLLLLL.',
+            '..LLLLLLLE..',
+            '...LLLLEE...',
+            '....EEEE....',
+            '............'] },
+        glass: { holes: '', map: [
+            '............',
+            '..TTTTTTTT..',
+            '..T......T..',
+            '..T......T..',
+            '..T......T..',
+            '..TLLLLLLT..',
+            '..TLWLLLLT..',
+            '...TLLLWT...',
+            '...TLWLLT...',
+            '...TLLLLT...',
+            '...TTTTTT...',
+            '............'] },
+        gift: { holes: 'R', map: [
+            '............',
+            '..BBB..BBB..',
+            '..B..BB..B..',
+            '...BBBBBB...',
+            '.PPPPRRPPPP.',
+            '.PPPPRRPPPP.',
+            '..QQQRRQQQ..',
+            '..QQQRRQQQ..',
+            '..QQQRRQQQ..',
+            '..QQQRRQQQ..',
+            '..QQQRRQQQ..',
+            '............'] },
+        flame: { holes: 'Y', map: [
+            '............',
+            '.....F......',
+            '.....FF.....',
+            '....FFF.....',
+            '....FFFF.F..',
+            '...FFFFFFF..',
+            '..FFFOFFFF..',
+            '..FFOOOFFF..',
+            '..FOOYOOFF..',
+            '..FOYYYOFF..',
+            '...FOYYOF...',
+            '....FFFF....'], alt: [
+            '............',
+            '......F.....',
+            '......FF....',
+            '.....FFF....',
+            '..F.FFFF....',
+            '..FFFFFFF...',
+            '..FFFFOFFF..',
+            '..FFFOOOFF..',
+            '..FFOOYOOF..',
+            '..FFOYYYOF..',
+            '...FOYYOF...',
+            '....FFFF....'] },
+        check: { holes: '', map: [
+            '............',
+            '............',
+            '..........MM',
+            '.........MMM',
+            '........MMM.',
+            'MM.....MMM..',
+            'MMM...MMM...',
+            '.MMM.MMM....',
+            '..MMMMM.....',
+            '...MMM......',
+            '....M.......',
+            '............'] },
+        wait: { holes: '', map: [
+            '.SSSSSSSSSS.',
+            '.S........S.',
+            '..SAAAAAAS..',
+            '...SAAAAS...',
+            '....SAAS....',
+            '.....SS.....',
+            '.....SS.....',
+            '....S.tS....',
+            '...S..t.S...',
+            '..S..AA..S..',
+            '.S.AAAAAA.S.',
+            '.SSSSSSSSSS.'] },
+        crown: { holes: 'J', map: [
+            '............',
+            '............',
+            'C....CC....C',
+            'CC..CCCC..CC',
+            'CCCCCCCCCCCC',
+            'CCCCCCCCCCCC',
+            'CCJCCJJCCJCC',
+            'CCCCCCCCCCCC',
+            '............',
+            '.CCCCCCCCCC.',
+            '............',
+            '............'] },
+    };
+
+    function outlined(map) {
+        const g = map.map(r => [...r]);
+        const filled = (x, y) => y >= 0 && y < 12 && x >= 0 && x < 12 && map[y][x] !== '.';
+        for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) {
+            if (map[y][x] === '.' && (filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1) || filled(x, y + 1))) g[y][x] = 'K';
+        }
+        return g.map(r => r.join(''));
+    }
+    function rects(map, mode, holes, fill) {
+        let s = '', k = 0;
+        map.forEach((row, y) => [...row].forEach((c, x) => {
+            if (c === '.') return;
+            if (mode !== 'led' && holes.includes(c)) return;
+            const cls = c === 't' ? ' class="tr"' : '';
+            const color = mode === 'led' ? LED[c] : (fill ? fill[c] : null);
+            const st = color ? ` style="fill:${color};--i:${k}"` : ` style="--i:${k}"`;
+            s += `<rect x="${x}" y="${y}" width="1" height="1"${cls}${st}/>`;
+            k++;
+        }));
+        return s;
+    }
+    function iconSVG(name, mode, live) {
+        if (name === 'lemo' && mode !== 'led') {
+            const ui = ICONS.lemoUI;
+            return `<svg class="px lemo" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${rects(outlined(ui.map), 'ink', '', ui.fill)}</svg>`;
+        }
+        const ic = ICONS[name];
+        let body;
+        if (ic.alt) {
+            body = `<g class="f1">${rects(ic.map, mode, ic.holes)}</g><g class="f2">${rects(ic.alt, mode, ic.holes)}</g>`;
+        } else {
+            body = rects(ic.map, mode, ic.holes);
+        }
+        const cls = `px ${name}${live ? ' live' : ''}`;
+        return `<svg class="${cls}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${body}</svg>`;
+    }
+    document.querySelectorAll('[data-px]').forEach(el => {
+        const mode = el.dataset.mode === 'led' ? 'led' : 'ink';
+        const live = el.dataset.live === '1' && !REDUCED;
+        el.outerHTML = iconSVG(el.dataset.px, mode, live).replace('class="px', `class="px ${el.className}`.trim().replace(/\s+/g, ' '));
+    });
+
+    // 16 x 16 LED matrix
+    const DIG = {
+        '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'], '2': ['111', '001', '111', '100', '111'],
+        '3': ['111', '001', '111', '001', '111'], '4': ['101', '101', '111', '001', '001'], '5': ['111', '100', '111', '001', '111'],
+        '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '001', '001', '001'], '8': ['111', '101', '111', '101', '111'],
+        '9': ['111', '101', '111', '001', '111'], '+': ['000', '010', '111', '010', '000'],
+    };
+    const blank = () => Array.from({ length: 16 }, () => Array(16).fill('.'));
+    function place(map, ox, oy, g = blank()) {
+        map.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') g[oy + y][ox + x] = c; }));
+        return g;
+    }
+    const iconFrame = name => place(ICONS[name].map, 2, 2);
+    function numFrame(str, color = 'D') {
+        const g = blank(), chars = [...str], sc = chars.length <= 2 ? 2 : 1;
+        const w = chars.length * 3 * sc + (chars.length - 1) * sc;
+        const x0 = Math.floor((16 - w) / 2), y0 = Math.floor((16 - 5 * sc) / 2);
+        chars.forEach((ch, i) => DIG[ch].forEach((row, ry) => [...row].forEach((b, rx) => {
+            if (b !== '1') return;
+            for (let dy = 0; dy < sc; dy++) for (let dx = 0; dx < sc; dx++) {
+                g[y0 + ry * sc + dy][x0 + i * 4 * sc + rx * sc + dx] = color;
+            }
+        })));
+        return g;
+    }
+    class Matrix {
+        constructor(el) {
+            let s = '<svg viewBox="0 0 16 16" aria-hidden="true">';
+            for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) s += `<circle cx="${x + .5}" cy="${y + .5}" r=".36"/>`;
+            el.innerHTML = s + '</svg>';
+            this.dots = [...el.querySelectorAll('circle')];
+            this.timers = [];
+        }
+        set(g, animate = true) {
+            this.timers.forEach(clearTimeout); this.timers = [];
+            for (let x = 0; x < 16; x++) {
+                const apply = () => { for (let y = 0; y < 16; y++) { const c = g[y][x]; this.dots[y * 16 + x].style.fill = c === '.' ? '' : LED[c]; } };
+                if (animate && !REDUCED) this.timers.push(setTimeout(apply, x * 22)); else apply();
+            }
+        }
+    }
+
+    // Hero display
+    const hero = new Matrix(document.getElementById('heroMatrix'));
+    const heroCap = document.getElementById('heroCap');
+    hero.set(iconFrame('lemo'), false);
+    const heroSteps = [[iconFrame('lemo'), 'Lemo', 2400], [numFrame('+5'), '+5 už tikslą', 1300], [numFrame('25'), 'Balansas', 1700],
+        [iconFrame('flame'), 'Serija', 1500], [iconFrame('gift'), 'Apdovanojimas', 1500], [iconFrame('check'), 'Tėvai patvirtino', 1500]];
+    if (!REDUCED) (async () => { let i = 0; for (;;) { await sleep(heroSteps[i][2]); i = (i + 1) % heroSteps.length; hero.set(heroSteps[i][0]); heroCap.textContent = heroSteps[i][1]; } })();
+
+    const breath = new Matrix(document.getElementById('breathMatrix'));
+    breath.set(iconFrame('lemo'), false);
+
+    // Theme toggle for phones
+    const phones = document.getElementById('phones');
+    document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+        phones.dataset.mode = b.dataset.mode;
+        document.querySelectorAll('.seg-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+
+    // Helpers
+    function countTo(el, from, to, ms = 600, suffix = '') {
+        if (REDUCED) { el.textContent = to + suffix; return; }
+        const t0 = performance.now();
+        const step = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e) + suffix; if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+    }
+    function relRect(el, box) { const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; }
+    function squash(el) { if (!REDUCED) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(.97,.94)' }, { transform: 'scale(1.015)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.3,.64,1)' }); }
+    function burst(el, box) {
+        if (REDUCED) return;
+        const r = relRect(el, box), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+        const cols = ['#151515', '#FFD94D', '#6FE3A6', '#FF8FAE', '#8FBCFF', '#151515', '#FFD94D', '#B9A6FF', '#FF9F6E', '#151515'];
+        cols.forEach((c, k) => {
+            const p = document.createElement('i'); p.className = 'spark'; p.style.background = c; box.appendChild(p);
+            const ang = (k / cols.length) * Math.PI * 2 + .3, d = 30 + (k % 3) * 8;
+            const dx = Math.round(Math.cos(ang) * d / 4) * 4, dy = Math.round(Math.sin(ang) * d / 4) * 4;
+            p.animate([{ transform: `translate(${cx - 3}px, ${cy - 3}px)`, opacity: 1 }, { transform: `translate(${cx - 3 + dx}px, ${cy - 3 + dy}px)`, opacity: 0 }],
+                { duration: 480, easing: 'steps(5, end)' }).onfinish = () => p.remove();
+        });
+    }
+    function fly(fromEl, toEl, html, box) {
+        if (REDUCED) return Promise.resolve();
+        const a = relRect(fromEl, box), b = relRect(toEl, box);
+        const chip = document.createElement('div'); chip.className = 'fly'; chip.innerHTML = html; box.appendChild(chip);
+        const x0 = a.x - 8, y0 = a.y - 4, x1 = b.x + b.w / 2 - 24, y1 = b.y + b.h / 2 - 14;
+        const anim = chip.animate([
+            { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 1 },
+            { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 36}px) scale(1.08)`, opacity: 1, offset: .55 },
+            { transform: `translate(${x1}px, ${y1}px) scale(.55)`, opacity: 0 }],
+            { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' });
+        return new Promise(res => { anim.onfinish = () => { chip.remove(); res(); }; });
+    }
+    function autoplay(fn, firstDelay) {
+        let timer = null, paused = 0;
+        const loop = async () => { if (Date.now() < paused) { timer = setTimeout(loop, 600); return; } const next = await fn(); timer = setTimeout(loop, next); };
+        if (!REDUCED) timer = setTimeout(loop, firstDelay);
+        return { pause: ms => { paused = Date.now() + ms; } };
+    }
+
+    // Kid today
+    const kidPhone = document.getElementById('kidPhone');
+    const kidMatrix = new Matrix(document.getElementById('kidMatrix'));
+    const kidBal = document.getElementById('kidBal'), kidSave = document.getElementById('kidSave'), kidLeft = document.getElementById('kidLeft');
+    const segs = [...document.querySelectorAll('#kidSegs i')];
+    const goals = [...document.querySelectorAll('#goals .goal')];
+    const START = 20, TARGET = 50;
+    let balance = START, queue = Promise.resolve();
+    kidMatrix.set(iconFrame('lemo'), false);
+    function setSegs(bal, animate = true) {
+        const n = Math.min(10, Math.floor(bal / TARGET * 10));
+        segs.forEach((s, i) => {
+            const on = i < n;
+            if (on && !s.classList.contains('on')) { if (animate && !REDUCED) setTimeout(() => s.classList.add('on'), (i - segs.filter(x => x.classList.contains('on')).length) * 70); else s.classList.add('on'); }
+            if (!on) s.classList.remove('on');
+        });
+    }
+    setSegs(balance, false);
+    function updateLeft() { kidLeft.textContent = `${goals.filter(g => g.classList.contains('done')).length} iš ${goals.length}`; }
+    function complete(g) {
+        if (g.classList.contains('done')) return;
+        const lemo = Number(g.dataset.lemo), from = balance; balance += lemo;
+        g.classList.add('done'); squash(g); burst(g.querySelector('.cbx'), kidPhone); updateLeft();
+        const to = balance;
+        queue = queue.then(async () => {
+            await fly(g.querySelector('.amt'), kidPhone.querySelector('.k-hero .device'), `+${lemo}${iconSVG('lemo', 'ink')}`, kidPhone);
+            kidMatrix.set(numFrame('+' + lemo)); await sleep(800);
+            kidMatrix.set(numFrame(String(to))); countTo(kidBal, from, to); countTo(kidSave, from, to, 600, ` iš ${TARGET}`); setSegs(to);
+            await sleep(1300);
+            kidMatrix.set(iconFrame('lemo'));
+        });
+    }
+    async function resetKid() {
+        const box = document.getElementById('goals');
+        if (!REDUCED) await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished;
+        goals.forEach(g => g.classList.remove('done')); balance = START; kidBal.textContent = START; kidSave.textContent = `${START} iš ${TARGET}`;
+        segs.forEach(s => s.classList.remove('on')); setSegs(START, false); updateLeft(); kidMatrix.set(iconFrame('lemo'));
+        if (!REDUCED) { await sleep(260); box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, fill: 'forwards' }); }
+    }
+    const kidAuto = autoplay(async () => {
+        const next = goals.find(g => !g.classList.contains('done'));
+        if (next) { complete(next); return 3600; }
+        await queue; await resetKid(); return 2200;
+    }, 1800);
+    goals.forEach(g => g.addEventListener('click', () => { kidAuto.pause(9000); if (g.classList.contains('done')) { if (goals.every(x => x.classList.contains('done'))) resetKid(); return; } complete(g); }));
+
+    // Shop
+    const buyCard = document.getElementById('buyCard'), buyBtn = document.getElementById('buyBtn');
+    async function buy() {
+        if (buyCard.classList.contains('waiting')) return;
+        buyBtn.classList.add('pressed'); await sleep(140); buyBtn.classList.remove('pressed');
+        buyCard.classList.remove('can'); buyCard.classList.add('waiting'); squash(buyCard);
+    }
+    function resetShop() { buyCard.classList.remove('waiting'); buyCard.classList.add('can'); }
+    const shopAuto = autoplay(async () => { if (buyCard.classList.contains('waiting')) { resetShop(); return 3000; } await buy(); return 4200; }, 2600);
+    buyBtn.addEventListener('click', () => { shopAuto.pause(9000); buy(); });
+    buyCard.addEventListener('click', e => { if (e.target !== buyBtn && buyCard.classList.contains('waiting')) { shopAuto.pause(6000); resetShop(); } });
+
+    // Parent inbox
+    const parentPhone = document.getElementById('parentPhone');
+    const reqs = [...document.querySelectorAll('#inbox .req')];
+    const paCount = document.getElementById('paCount');
+    const paMatrix = new Matrix(document.getElementById('paMatrix'));
+    paMatrix.set(iconFrame('check'), false);
+    let open = reqs.length;
+    async function approve(r) {
+        if (r.classList.contains('ok') || r.hidden) return;
+        const btn = r.querySelector('.ok-btn'); btn.classList.add('pressed'); await sleep(140); btn.classList.remove('pressed');
+        r.classList.add('ok'); squash(r);
+        await sleep(900);
+        if (!REDUCED) {
+            const h = r.offsetHeight;
+            await r.animate([{ height: h + 'px', opacity: 1, paddingTop: '14px', paddingBottom: '14px', marginBottom: '0px' }, { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px', marginBottom: '-10px' }], { duration: 350, easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
+        }
+        r.hidden = true; const from = open; open -= 1; countTo(paCount, from, open, 300);
+        if (open === 0) { parentPhone.classList.add('all-clear'); paMatrix.set(blank(), false); await sleep(120); paMatrix.set(iconFrame('check')); }
+    }
+    function resetParent() { reqs.forEach(r => { r.hidden = false; r.classList.remove('ok'); }); open = reqs.length; paCount.textContent = open; parentPhone.classList.remove('all-clear'); }
+    const paAuto = autoplay(async () => {
+        const next = reqs.find(r => !r.hidden && !r.classList.contains('ok'));
+        if (next) { await approve(next); return open === 0 ? 3400 : 1900; }
+        resetParent(); return 2600;
+    }, 3200);
+    reqs.forEach(r => {
+        r.querySelector('.ok-btn').addEventListener('click', () => { paAuto.pause(9000); approve(r); });
+        r.querySelector('.back-btn').addEventListener('click', () => { paAuto.pause(9000); });
+    });
+
+    // LED frame demos
+    document.querySelectorAll('.frames .matrix').forEach(el => {
+        const f = el.dataset.frame, m = new Matrix(el);
+        m.set(ICONS[f] ? iconFrame(f) : numFrame(f), false);
+    });
+
+    // Motion demo: check redraw
+    const redo = document.querySelector('.mo .redo');
+    if (redo && !REDUCED) setInterval(() => { redo.querySelectorAll('rect').forEach((rc, k) => rc.animate([{ opacity: 0 }, { opacity: 0, offset: .01 }, { opacity: 1 }], { duration: 160, delay: k * 18, easing: 'steps(2, end)', fill: 'backwards' })); }, 2600);
+})();
+</script>
+</body>
+</html>

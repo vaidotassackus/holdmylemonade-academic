@@ -1,0 +1,28 @@
+User-agent: *
+Disallow: /api/
+Disallow: /auth/
+Disallow: /_debug/
+Disallow: /debug/
+Disallow: /dashboard/
+Disallow: /goals/
+Disallow: /awards/
+Disallow: /badges/
+Disallow: /streaks/
+Disallow: /family/
+Disallow: /locale/
+Disallow: /demo/
+Disallow: /extension/
+Disallow: /magic-link/
+Disallow: /reset-password/
+Disallow: /verify-email/
+Disallow: /unsubscribe/
+Disallow: /stripe/
+Disallow: /storage/
+Disallow: /goal-templates/
+Disallow: /award-templates/
+Disallow: /web-goals/
+
+Sitemap: https://holdmylemonade.com/sitemap.xml
+
+# AI-readable product context
+# https://holdmylemonade.com/llms.txt

@@ -1,0 +1,861 @@
+/*
+ * The v3 look ("landing v3"): milk ground, six flat pastels with ink text, a
+ * black LED display as the signature, pixel icons. No gradients and no
+ * shadows on content. What is in this look and what is not yet:
+ * docs/brand/v3-web.md.
+ *
+ * Tokens come in two layers. The --v3t-* values are the theme (light or
+ * dark). The --v3-* values are what the parts read: a pastel surface turns
+ * them to ink, because a pastel is the same colour in both themes, and a card
+ * turns them back to the theme.
+ */
+
+/* Google Sans Flex (SIL Open Font License, see resources/fonts/google-sans-flex/),
+   cut down to Latin with the lt and de letters by scripts/cut-google-sans-flex.py.
+   Served from our own host; a browser fetches it only on a page that uses it. */
+@font-face {
+    font-family: 'Google Sans Flex';
+    src: url('../fonts/google-sans-flex/GoogleSansFlex-latin.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-017F, U+2010-2015, U+2018-201E, U+2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+:root {
+    --v3-ground: 251 248 241;
+    --v3-card: 255 255 255;
+    --v3-line: 236 230 216;
+
+    --v3t-text: 21 21 21;
+    --v3t-muted: 95 91 82;
+    --v3t-button: 21 21 21;
+    --v3t-on-button: 251 248 241;
+    --v3t-check: 191 235 210;
+
+    --v3-text: var(--v3t-text);
+    --v3-muted: var(--v3t-muted);
+    --v3-button: var(--v3t-button);
+    --v3-on-button: var(--v3t-on-button);
+    --v3-check: var(--v3t-check);
+
+    /* Google Sans Flex, with its roundness axis at 100 for headings and
+       numbers. The system's faces stand in while it loads. */
+    --v3-font-display: 'Google Sans Flex', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --v3-font-text: 'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html.dark {
+    --v3-ground: 16 16 16;
+    --v3-card: 26 26 26;
+    --v3-line: 38 38 38;
+
+    --v3t-text: 244 241 234;
+    --v3t-muted: 169 165 155;
+    --v3t-button: 244 241 234;
+    --v3t-on-button: 16 16 16;
+    --v3t-check: 16 16 16;
+}
+
+/* ---------- scope ---------- */
+
+.v3 {
+    color: rgb(var(--v3-text));
+    font-family: var(--v3-font-text);
+    font-size: 17px;
+    line-height: 1.45;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+.v3-ground { background-color: rgb(var(--v3-ground)); }
+
+.v3 :focus-visible {
+    outline: 3px solid #FFD94D;
+    outline-offset: 3px;
+}
+
+/* A pastel is the same in light and dark, and always carries ink. */
+.v3-pastel {
+    --v3-text: 21 21 21;
+    --v3-muted: 21 21 21;
+    --v3-button: 21 21 21;
+    --v3-on-button: 251 248 241;
+    --v3-check: 191 235 210;
+    color: #151515;
+}
+
+.v3-lemon { background-color: #FFE58F; }
+.v3-mint { background-color: #BFEBD2; }
+.v3-sky { background-color: #C4DCFF; }
+.v3-berry { background-color: #FFCCD9; }
+.v3-peach { background-color: #FFD5B8; }
+.v3-lilac { background-color: #DCD2FF; }
+
+.v3-card {
+    --v3-text: var(--v3t-text);
+    --v3-muted: var(--v3t-muted);
+    --v3-button: var(--v3t-button);
+    --v3-on-button: var(--v3t-on-button);
+    --v3-check: var(--v3t-check);
+    background-color: rgb(var(--v3-card));
+    border: 1px solid rgb(var(--v3-line));
+    color: rgb(var(--v3-text));
+    border-radius: 28px;
+}
+
+/* ---------- type ---------- */
+
+.v3-display,
+.v3-h1,
+.v3-h2,
+.v3-h3,
+.v3-num {
+    font-family: var(--v3-font-display);
+    font-variation-settings: 'ROND' 100;
+}
+
+.v3-h1 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+}
+
+.v3-h2 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.v3-h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.v3-num { font-variant-numeric: tabular-nums; }
+
+.v3-big {
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.v3-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(var(--v3-muted));
+}
+
+.v3-muted { color: rgb(var(--v3-muted)); }
+.v3-small { font-size: 14px; line-height: 1.35; font-weight: 600; }
+.v3-label { font-size: 15px; line-height: 1.25; font-weight: 700; }
+
+/* ---------- surfaces ---------- */
+
+.v3-hero {
+    border-radius: 40px;
+    padding: 32px;
+}
+
+.v3-block {
+    border-radius: 32px;
+    padding: 24px;
+}
+
+.v3-tile {
+    border-radius: 28px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    min-width: 0;
+}
+
+@media (max-width: 599px) {
+    .v3-hero { border-radius: 32px; padding: 20px; }
+    .v3-block { border-radius: 28px; padding: 16px; }
+    .v3-h2 { font-size: 26px; }
+}
+
+/* A row inside a card. */
+.v3-li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 56px;
+    min-width: 0;
+}
+
+.v3-li + .v3-li,
+.v3-li-top { border-top: 1px solid rgb(var(--v3-line)); }
+
+.v3-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.v3-pill-card {
+    background-color: rgb(var(--v3-card));
+    border: 1px solid rgb(var(--v3-line));
+    color: rgb(var(--v3t-text));
+}
+
+.v3-amt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.v3-ava {
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #151515;
+    text-decoration: none;
+}
+
+.v3-ava img { width: 100%; height: 100%; object-fit: cover; }
+
+.v3-skel {
+    border-radius: 14px;
+    background-color: rgb(var(--v3-text) / 0.08);
+}
+
+/* ---------- buttons ---------- */
+
+.v3-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    color: rgb(var(--v3-text));
+    background: transparent;
+}
+
+.v3-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.v3-btn-ink {
+    background-color: rgb(var(--v3-button));
+    color: rgb(var(--v3-on-button));
+}
+
+.v3-btn-line { border: 1.5px solid rgb(var(--v3-text)); }
+
+.v3-btn-soft {
+    background-color: rgb(var(--v3-card));
+    border: 1px solid rgb(var(--v3-line));
+    color: rgb(var(--v3t-text));
+}
+
+.v3-btn-sm { padding: 0 14px; font-size: 14px; }
+.v3-btn-round { width: 44px; padding: 0; }
+.v3-btn-wrap { white-space: normal; text-align: center; padding-top: 8px; padding-bottom: 8px; }
+
+/* A text link that still has a 44 px target. */
+.v3-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: rgb(var(--v3-text));
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* ---------- pixels ---------- */
+
+.v3-px {
+    display: block;
+    flex: none;
+    shape-rendering: crispEdges;
+    fill: currentColor;
+}
+
+/* The streak flame: two frames swapped in steps, 0.28 s each. */
+.v3-flame .v3-f2 { visibility: hidden; }
+.v3-flame .v3-f1 { animation: v3-flame-1 0.56s steps(1, end) infinite; }
+.v3-flame .v3-f2 { animation: v3-flame-2 0.56s steps(1, end) infinite; }
+
+@keyframes v3-flame-1 {
+    0% { visibility: visible; }
+    50% { visibility: hidden; }
+}
+
+@keyframes v3-flame-2 {
+    0% { visibility: hidden; }
+    50% { visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .v3-flame .v3-f1,
+    .v3-flame .v3-f2 { animation: none; }
+}
+
+/* The LED display: 16 x 16 round dots on a black rounded square. */
+.v3-led {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    background-color: #141414;
+    border-radius: 23%;
+    aspect-ratio: 1;
+}
+
+/* The dots keep a tenth of the square as a margin on every side. */
+.v3-led svg { display: block; width: 80%; height: 80%; }
+
+.v3-led-dim,
+.v3-led-lit {
+    fill: none;
+    stroke-width: 0.72;
+    stroke-linecap: round;
+    stroke-dasharray: 0 1;
+}
+
+.v3-led-dim { stroke: #262626; }
+
+/* The hop at rest: one dot up and back, in steps like the pixels. */
+@keyframes v3-led-hop {
+    0% { transform: translateY(0); }
+    94% { transform: translateY(-1px); }
+    98% { transform: translateY(0); }
+}
+
+.v3-led-hop { animation: v3-led-hop 3.6s steps(1, end) infinite; }
+
+/* A tick: the row squashes, overshoots and settles in 0.38 s. */
+@keyframes v3-goal-pop {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.96, 0.94); }
+    65% { transform: scale(1.02, 1.03); }
+    100% { transform: scale(1); }
+}
+
+.v3-goal-pop { animation: v3-goal-pop 0.38s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .v3-led-hop,
+    .v3-goal-pop { animation: none; }
+}
+
+/* The checkbox of a goal row. */
+.v3-cbx {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 2px solid rgb(var(--v3-text));
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(var(--v3-text));
+}
+
+.v3-cbx-on {
+    background-color: rgb(var(--v3-button));
+    border-color: rgb(var(--v3-button));
+    color: rgb(var(--v3-check));
+}
+
+.v3-cbx-wait {
+    background-color: #C4DCFF;
+    border-color: #151515;
+    color: #151515;
+}
+
+.v3-cbx-lg { width: 32px; height: 32px; border-radius: 10px; }
+.v3-cbx-sm { width: 24px; height: 24px; border-radius: 8px; }
+
+/* The pastel goal row. The whole row is the button. */
+.v3-goal {
+    width: 100%;
+    border: 0;
+    border-radius: 24px;
+    padding: 14px 18px;
+    min-height: 64px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    text-align: left;
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.v3-goal:disabled { cursor: default; }
+.v3-goal-busy { opacity: 0.6; }
+.v3-goal-done .v3-goal-title { opacity: 0.65; }
+
+@media (max-width: 599px) {
+    .v3-goal { border-radius: 20px; padding: 12px 14px; min-height: 56px; gap: 12px; font-size: 16px; }
+}
+
+/* Progress in square segments. They flip, they do not slide. */
+.v3-segs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 3px;
+}
+
+.v3-segs > i {
+    height: 10px;
+    border-radius: 2px;
+    background-color: rgb(var(--v3-text) / 0.16);
+}
+
+.v3-segs > i.on { background-color: rgb(var(--v3-text)); }
+.v3-segs-lg > i { height: 12px; }
+
+/* ---------- rows that scroll sideways ---------- */
+
+/* The edge with more content behind it fades out (useEdgeFade sets the
+   classes from the scroll position), so a cut item reads as "more". */
+.v3-fade-end {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.v3-fade-start {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+.v3-fade-start.v3-fade-end {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+/* ---------- the top menu ---------- */
+
+.v3-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 12px 16px;
+    box-sizing: border-box;
+}
+
+.v3-head-logo { display: flex; flex: 1 0 120px; min-width: 0; }
+.v3-head-side { display: flex; flex: 1 0 60px; justify-content: flex-end; align-items: center; gap: 8px; position: relative; }
+
+.v3-bar {
+    display: flex;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    background-color: rgb(var(--v3-card));
+    border: 1px solid rgb(var(--v3-line));
+    box-sizing: border-box;
+    max-width: 100%;
+    scrollbar-width: none;
+}
+
+.v3-bar::-webkit-scrollbar { display: none; }
+
+.v3-bar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    color: rgb(var(--v3-text));
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.v3-bar-item[aria-current='page'] {
+    background-color: rgb(var(--v3-button));
+    color: rgb(var(--v3-on-button));
+}
+
+@media (max-width: 1100px) {
+    .v3-bar { order: 3; flex: 1 0 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+}
+
+/* Phones: tighter items, so more of the menu fits before it scrolls. */
+@media (max-width: 599px) {
+    .v3-bar-item { gap: 6px; padding: 0 12px; font-size: 14px; }
+}
+
+.v3-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 50;
+    width: min(18rem, calc(100vw - 2rem));
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.v3-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 16px;
+    box-sizing: border-box;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgb(var(--v3-text));
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.v3-menu-item:hover,
+.v3-bar-item:not([aria-current='page']):hover { background-color: rgb(var(--v3-text) / 0.06); }
+
+/* A floating panel (a popover over the page) is the one place a card needs
+   to stand off what is under it. */
+.v3-popover { border-radius: 20px; box-shadow: 0 8px 28px rgb(21 21 21 / 0.12); }
+
+/* The weekly TOP badge sits inside headings (.v3-h1): keep the heading's
+   display font and tight tracking out of its popover. */
+.v3-rank-popover {
+    font-family: var(--v3-font-text);
+    font-variation-settings: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    white-space: normal;
+}
+
+/* The avatar that opens the account menu. */
+.v3-menu-trigger {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.v3-menu { overflow: hidden; }
+
+/* Two rows of header would take too much of a small screen to keep in view. */
+@media (max-width: 1100px) {
+    .hml-header.hml-header--v3 { position: static; }
+
+    /* In the store apps the menu row stays: the header sticks with its logo
+       row above the top edge (AppLayout measures --v3-bar-offset). */
+    .hml-header.hml-header--v3.hml-header--pin-bar {
+        position: sticky;
+        top: calc(var(--hml-safe-area-top) - var(--v3-bar-offset, 0px));
+    }
+}
+
+/* ---------- pages ---------- */
+
+/* The frame of a v3 page inside AppLayout look="v3". */
+.v3-page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+@media (min-width: 640px) {
+    .v3-page { padding-top: 8px; }
+}
+
+/* Two columns that fold into one: the list, and what goes with it. */
+.v3-cols {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.v3-cols-main {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+    flex: 999 1 560px;
+}
+
+.v3-cols-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    flex: 1 1 320px;
+}
+
+/* Tabs or a filter as one pill. */
+.v3-seg {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    max-width: 100%;
+    width: fit-content;
+    border-radius: 999px;
+    background-color: rgb(var(--v3-card));
+    border: 1px solid rgb(var(--v3-line));
+    box-sizing: border-box;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.v3-seg::-webkit-scrollbar { display: none; }
+
+.v3-seg-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgb(var(--v3t-text));
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.v3-seg-on {
+    background-color: rgb(var(--v3t-button));
+    color: rgb(var(--v3t-on-button));
+}
+
+/* A text field, a search box, a select. */
+.v3 .v3-input,
+.v3-input {
+    min-height: 48px;
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    border: 1px solid rgb(var(--v3-line));
+    background-color: rgb(var(--v3-card));
+    color: rgb(var(--v3t-text));
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.v3-input::placeholder { color: rgb(var(--v3t-muted)); font-weight: 500; }
+
+.v3 .v3-input:focus,
+.v3-input:focus {
+    outline: 3px solid #FFD94D;
+    outline-offset: 2px;
+    border-color: rgb(var(--v3-line));
+    box-shadow: none;
+}
+
+textarea.v3-input { padding-top: 12px; padding-bottom: 12px; min-height: 96px; }
+
+/* A pixel icon on a pastel square: the mark of a row. */
+.v3-icon-tile {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+}
+
+/* A menu that opens from a row (edit, delete). */
+.v3-rowmenu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 20;
+    min-width: 11rem;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* The balance next to a title: lemon with ink text, never the other way round. */
+.v3-balance {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+    background-color: #FFE58F;
+    color: #151515;
+    font-family: var(--v3-font-display);
+    font-variation-settings: 'ROND' 100;
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.v3-danger { color: #C2331F; }
+html.dark .v3-card .v3-danger,
+html.dark .v3 > .v3-danger { color: #FF9F6E; }
+
+/* ---------- dialogs ---------- */
+
+.v3-shade { background-color: rgb(21 21 21 / 0.5); }
+
+/* A dialog: a card over the dimmed page. A sheet from the bottom on a phone. */
+.v3-dialog {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 32px;
+    overflow: hidden;
+}
+
+.v3-dialog-head {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 24px 14px;
+}
+
+.v3-dialog-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 6px 24px 20px;
+}
+
+.v3-dialog-foot {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 24px 20px;
+    border-top: 1px solid rgb(var(--v3-line));
+}
+
+@media (max-width: 639px) {
+    .v3-dialog-head { padding: 18px 18px 12px; }
+    .v3-dialog-body { padding: 6px 18px 18px; }
+    .v3-dialog-foot { padding: 12px 18px 18px; }
+    .v3-dialog-foot > .v3-btn { flex: 1 1 auto; }
+}
+
+/* A labelled field of a form. */
+.v3-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.v3-field > label,
+.v3-field-label { font-size: 14px; font-weight: 700; }
+.v3-field-hint { font-size: 13px; color: rgb(var(--v3-muted)); }
+.v3-field-error { font-size: 14px; font-weight: 600; color: #C2331F; }
+html.dark .v3-field-error { color: #FF9F6E; }
+
+/* A choice among a few: a card that turns ink when picked. */
+.v3-choice {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 1px solid rgb(var(--v3-line));
+    background-color: rgb(var(--v3-card));
+    color: rgb(var(--v3t-text));
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.v3-choice-on {
+    background-color: rgb(var(--v3t-button));
+    border-color: rgb(var(--v3t-button));
+    color: rgb(var(--v3t-on-button));
+}
+
+/* A toast: a short word at the bottom of the screen, then gone. */
+.v3-toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(24px, var(--hml-safe-area-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 100;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background-color: rgb(var(--v3t-button));
+    color: rgb(var(--v3t-on-button));
+    font-family: var(--v3-font-text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.v3-toast-error { background-color: #FFD5B8; color: #151515; }

@@ -1,0 +1,162 @@
+{
+  "categories": [
+    {
+      "id": "screen-time",
+      "label": "Ekrano laikas ir žaidimai",
+      "emoji": "🎮",
+      "suggestions": [
+        { "title": "Papildomas 30 min. ekrano laiko", "description": "30 papildomų minučių žaidimams, YouTube ar planšetei -- virš dienos limito.", "price_lemo": 10 },
+        { "title": "Papildoma 1 valanda ekrano laiko", "description": "Visa papildoma valanda ekrano laiko žaidimams, vaizdo įrašams ar programėlėms.", "price_lemo": 18 },
+        { "title": "Pasirinkti filmą Netflix", "description": "Pasirinkti bet kurį filmą Netflix ar kitoje platformoje -- tavo pasirinkimas!", "price_lemo": 12 },
+        { "title": "Žaisti naują vaizdo žaidimą", "description": "Parsisiųsti naują žaidimą arba išbandyti žaidimą, kurį seniai norėjai pažaisti.", "price_lemo": 30 },
+        { "title": "Žaidimų sesija su tėvais", "description": "Žaisti vaizdo žaidimą kartu su mama arba tėčiu 30 minučių.", "price_lemo": 15 },
+        { "title": "Neiti miegoti dėl filmų vakaro", "description": "Neiti miegoti ilgiau nei įprasta ir pažiūrėti savo pasirinktą filmą.", "price_lemo": 20 },
+        { "title": "Papildoma valanda YouTube", "description": "Papildoma valanda YouTube laiko -- tavo mėgstami kanalai.", "price_lemo": 12 },
+        { "title": "Neribotas ekrano laikas vienai dienai", "description": "Visa diena be ekrano laiko limito (žinoma, protingai).", "price_lemo": 40 },
+        { "title": "Parsisiųsti naują programėlę", "description": "Pasirinkti naują programėlę ar žaidimą ir parsisiųsti į savo įrenginį.", "price_lemo": 15 },
+        { "title": "TV pultelis visam vakarui", "description": "Tu valdai TV pultelį visą vakarą -- tavo laidos!", "price_lemo": 10 }
+      ]
+    },
+    {
+      "id": "family-time",
+      "label": "Šeimos veiklos",
+      "emoji": "👨‍👩‍👧‍👦",
+      "suggestions": [
+        { "title": "Kino vakaras su šeima", "description": "Vaikas pasirenka filmą, užkandžius ir atsisėdimo vietas -- tikras kino vakaras namuose, telefonai atidėti.", "price_lemo": 15 },
+        { "title": "Pasimatymas dviese su mama arba tėčiu", "description": "Valanda ar dvi tik dviese: ledai, pasivaikščiojimas ar kavinė -- tavo pasirinkimas.", "price_lemo": 25 },
+        { "title": "Stalo žaidimų vakaras", "description": "Visa šeima susirenka stalo žaidimų vakarui. Tu pasirenki žaidimą ir eini pirmas!", "price_lemo": 12 },
+        { "title": "Aš renkuosi savaitgalio veiklą", "description": "Tu nuspręsti, ką šeima veiks pusę dienos: parkas, žygis, vandens parkas ar dar kas nors.", "price_lemo": 35 },
+        { "title": "Gaminti vakarienę kartu", "description": "Pasirinkti receptą ir gaminti vakarienę kartu su mama arba tėčiu -- tavo meniu!", "price_lemo": 15 },
+        { "title": "Šeimos piknikas", "description": "Suplanuoti ir surengti šeimos pikniką parke ar mėgstamoje vietoje.", "price_lemo": 20 },
+        { "title": "Šeimos dviračių žygis", "description": "Visi kartu važiuojame dviračiais į smagią vietą.", "price_lemo": 15 },
+        { "title": "Ką nors sukonstruoti kartu", "description": "Sudėti LEGO rinkinį, modelį ar kūrybinį projektą kartu su tėvais.", "price_lemo": 15 },
+        { "title": "Nakvynė palapinėje kieme", "description": "Pastatyti palapinę kieme ir miegoti po žvaigždėmis.", "price_lemo": 25 },
+        { "title": "Šokių vakarėlis namuose", "description": "Įjunkite muziką ir surenkite šeimos šokių vakarėlį svetainėje!", "price_lemo": 8 }
+      ]
+    },
+    {
+      "id": "treats",
+      "label": "Skanėstai",
+      "emoji": "🍦",
+      "suggestions": [
+        { "title": "Išvyka ledų", "description": "Eiti ledų -- pasirinkti bet kokį skonį.", "price_lemo": 12 },
+        { "title": "Pasirinkti šeimos vakarienę", "description": "Tu pasirenki, ką šeima šį vakarą valgys vakarienei.", "price_lemo": 15 },
+        { "title": "Kepti sausainius arba tortą", "description": "Iškepti mėgstamus sausainius, tortą ar skanėstą kartu su tėvais.", "price_lemo": 12 },
+        { "title": "Greito maisto restoranas", "description": "Eiti į mėgstamą greito maisto restoraną pavalgyti.", "price_lemo": 18 },
+        { "title": "Ypatinga pusryčiai į lovą", "description": "Mama arba tėtis paruošia ypatingus pusryčius ir atneša tiesiai į lovą.", "price_lemo": 15 },
+        { "title": "Picos gaminimo vakaras", "description": "Pasigaminti savo picą su visais mėgstamiausiais priedais.", "price_lemo": 15 },
+        { "title": "Kokteilis pagal tavo pasirinkimą", "description": "Susikurti svajonių kokteilį iš bet kokių vaisių ir ingredientų.", "price_lemo": 8 },
+        { "title": "Karštas šokoladas su zefyrais", "description": "Jaukus karštas šokoladas su papildomais zefyrais ir plakta grietinėle.", "price_lemo": 6 },
+        { "title": "Pasirinkti užkandį parduotuvėje", "description": "Pasirinkti bet kokį norimą užkandį parduotuvėje.", "price_lemo": 8 },
+        { "title": "Blynų pusryčiai", "description": "Pabusti prie ypatingų blynų pusryčių su pasirinktu padažu.", "price_lemo": 10 }
+      ]
+    },
+    {
+      "id": "bedtime",
+      "label": "Miego laikas ir tvarkaraštis",
+      "emoji": "🌙",
+      "suggestions": [
+        { "title": "Vėlesnis miego laikas (+30 min.)", "description": "Eiti miegoti 30 minučių vėliau pasirinktą dieną -- su pasaka ar jaukiu pokalbiu.", "price_lemo": 10 },
+        { "title": "Vėlesnis miego laikas (+1 val.)", "description": "Neiti miegoti visa valanda ilgiau nei įprasta.", "price_lemo": 18 },
+        { "title": "Pižamos diena namuose", "description": "Praleisti visą dieną su pižama -- nereikia persirengti!", "price_lemo": 8 },
+        { "title": "Paspausti snūzę mokyklos dieną", "description": "Pramiegoti truputį ilgiau mokyklos rytą (jei įmanoma).", "price_lemo": 20 },
+        { "title": "Pasirinkti pasaką prieš miegą", "description": "Pasirinkti bet kokią knygą pasakai prieš miegą -- net ir ilgą.", "price_lemo": 5 },
+        { "title": "Nakvynė tvirtovėje svetainėje", "description": "Pasistatyti tvirtovę iš antklodžių ir miegoti svetainėje vieną naktį.", "price_lemo": 15 },
+        { "title": "Diena be namų ruošos", "description": "Visa diena be jokių įprastų namų ruošos darbų.", "price_lemo": 15 },
+        { "title": "Praleisti vieną namų darbus", "description": "Praleisti namų darbus vienam vakarui (suderinus su tėvais).", "price_lemo": 20 },
+        { "title": "Ramus rytas -- be skubėjimo", "description": "Lėtas, ramus rytas be jokio skubėjimo ar spaudimo.", "price_lemo": 10 },
+        { "title": "Pusryčiai pižamoje žiūrint animacinius", "description": "Valgyti pusryčius su pižama ir žiūrėti mėgstamą laidą.", "price_lemo": 8 }
+      ]
+    },
+    {
+      "id": "outings",
+      "label": "Išvykos ir nuotykiai",
+      "emoji": "🎢",
+      "suggestions": [
+        { "title": "Išvyka į žaidimų aikštelę", "description": "Ypatinga išvyka į mėgstamą žaidimų aikštelę ar parką.", "price_lemo": 10 },
+        { "title": "Apsilankymas batutų parke", "description": "Šokinėti batutų parke visą valandą.", "price_lemo": 30 },
+        { "title": "Išvyka į kiną", "description": "Eiti į kino teatrą su spragėsiais.", "price_lemo": 30 },
+        { "title": "Boulingas", "description": "Eiti žaisti boulingo su šeima arba draugu.", "price_lemo": 25 },
+        { "title": "Zoologijos sodas arba akvariumas", "description": "Aplankyti zoologijos sodą, akvariumą arba gyvūnų parką.", "price_lemo": 35 },
+        { "title": "Išvyka į baseiną", "description": "Eiti į baseiną arba vandens parką.", "price_lemo": 20 },
+        { "title": "Aplankyti muziejų", "description": "Aplankyti įdomų muziejų -- mokslo, istorijos ar meno.", "price_lemo": 20 },
+        { "title": "Kartingų sesija", "description": "Kartingai uždaroje ar lauko trasoje.", "price_lemo": 35 },
+        { "title": "Dviračių žygis į naują vietą", "description": "Važiuoti dviračiais į vietą, kurioje dar nesi buvęs.", "price_lemo": 15 },
+        { "title": "Žygis gamtoje", "description": "Eiti į žygį ir tyrinėti takus, upes ar miškus.", "price_lemo": 15 }
+      ]
+    },
+    {
+      "id": "privileges",
+      "label": "Ypatingos privilegijos",
+      "emoji": "👑",
+      "suggestions": [
+        { "title": "Būti šefu valandą", "description": "Tu vadovauji vieną valandą -- nuspręsti veiklas visai šeimai.", "price_lemo": 25 },
+        { "title": "Pakviesti draugą nakvynės", "description": "Draugas ateina nakvoti pas tave.", "price_lemo": 30 },
+        { "title": "Pakviesti draugą pažaisti", "description": "Draugas ateina popietei pažaisti.", "price_lemo": 15 },
+        { "title": "Papuošti savo kambarį", "description": "Pasirinkti mažą dekoracijos pakeitimą savo kambaryje -- plakatas, lempučių girlianda ar pan.", "price_lemo": 20 },
+        { "title": "Pasirinkti šeimos muziką", "description": "Tavo grojaraštis groja automobilyje ar namuose visą dieną.", "price_lemo": 8 },
+        { "title": "Sėdėti priekyje automobilyje", "description": "Sėdėti priekinėje sėdynėje automobilio vienai kelionei (jei tinkamas amžius).", "price_lemo": 8 },
+        { "title": "Praleisti vieną namų darbą", "description": "Praleisti vieną pasirinktą namų ruošos darbą -- kažkas kitas jį atliks.", "price_lemo": 10 },
+        { "title": "Pasirinkti restoraną", "description": "Kai einame valgyti, tu pasirenki restoraną.", "price_lemo": 15 },
+        { "title": "Papildomas kišenpinigių priedas", "description": "Gauti nedidelį papildomą kišenpinigių priedą.", "price_lemo": 25 },
+        { "title": "Duoti augintiniui pravardę dienai", "description": "Sugalvoti šeimos augintiniui juokingą pravardę visai dienai.", "price_lemo": 5 }
+      ]
+    },
+    {
+      "id": "shopping",
+      "label": "Pirkiniai ir dovanos",
+      "emoji": "🛍️",
+      "suggestions": [
+        { "title": "Mažas žaislas arba knyga", "description": "Pasirinkti nedidelį žaislą, knygą ar daiktą parduotuvėje.", "price_lemo": 25 },
+        { "title": "Nauji lipdukai ar piešimo priemonės", "description": "Gauti naujų lipdukų, flomasterių, pieštukų ar rankdarbių priemonių.", "price_lemo": 15 },
+        { "title": "Naujas drabužis", "description": "Pasirinkti naują marškinėlius, kepurę ar aksesuarą.", "price_lemo": 30 },
+        { "title": "Komiksas arba žurnalas", "description": "Pasirinkti naują komiksą ar žurnalą.", "price_lemo": 12 },
+        { "title": "Kolekcinių kortelių pakelis", "description": "Gauti mėgstamų kolekcinių kortelių pakelį -- Pokemon ar kt.", "price_lemo": 12 },
+        { "title": "Mažas LEGO rinkinys", "description": "Pasirinkti nedidelį LEGO rinkinį ir sudėti.", "price_lemo": 30 },
+        { "title": "Naujas plaukų aksesuaras", "description": "Pasirinkti naują lankelį, segtuką ar plaukų aksesuarą.", "price_lemo": 10 },
+        { "title": "Pirkinys internetu", "description": "Pasirinkti nedidelį daiktą užsisakyti internetu (pagal biudžetą).", "price_lemo": 30 },
+        { "title": "Personalizuoti daiktą", "description": "Gauti lipduką, telefono dėklą ar daiktą su tavo vardu.", "price_lemo": 20 },
+        { "title": "Paslaptinga staigmenos dovana", "description": "Tėvai parenka tau staigmenos dovaną -- paslaptis!", "price_lemo": 20 }
+      ]
+    },
+    {
+      "id": "big-rewards",
+      "label": "Dideli prizai",
+      "emoji": "🌟",
+      "suggestions": [
+        { "title": "Pramogų parko lankymas", "description": "Kelionė į pramogų parką -- tas pats didysis!", "price_lemo": 80 },
+        { "title": "Koncerto arba šou bilietai", "description": "Eiti į koncertą, šou ar gyvą pasirodymą.", "price_lemo": 70 },
+        { "title": "Naujas vaizdo žaidimas", "description": "Gauti visiškai naują vaizdo žaidimą savo pasirinkimu.", "price_lemo": 50 },
+        { "title": "Nakvynės vakarėlis", "description": "Surengti nakvynės vakarėlį su keliais draugais.", "price_lemo": 50 },
+        { "title": "Gimtadienio šventės pagerinimas", "description": "Ypatingas papildymas tavo gimtadienio šventei.", "price_lemo": 60 },
+        { "title": "Nauja sporto įranga", "description": "Gauti naują sporto inventorių -- kamuolį, raketę, riedučius ar kitą įrangą.", "price_lemo": 50 },
+        { "title": "Pabėgimo kambario lankymas", "description": "Išbandyti pabėgimo kambarį su šeima arba draugais.", "price_lemo": 40 },
+        { "title": "Fotosesija", "description": "Smagi fotosesija -- pasipuošti ir nusifotografuoti šaunias nuotraukas.", "price_lemo": 35 },
+        { "title": "Kambario atnaujinimas (didelis)", "description": "Didesnis kambario pertvarkymas -- nauja patalynė, sieninė dekoracija ar lentynos.", "price_lemo": 60 },
+        { "title": "Suplanuoti ypatingą dienos išvyką", "description": "Suplanuoti ir išvykti į visos dienos nuotykį į pasirinktą vietą.", "price_lemo": 50 }
+      ]
+    },
+    {
+      "id": "dream-big",
+      "label": "Didelės svajonės",
+      "emoji": "🏰",
+      "suggestions": [
+        { "title": "Kelionė į Disneilendą", "description": "Didžiausia svajonė -- kelionė į Disneilendą arba Disnėjaus pasaulį!", "price_lemo": 500 },
+        { "title": "Atostogos prie jūros", "description": "Šeimos kelionė į saulėtą paplūdimio kurortą -- Tenerifę, Majorką ar Kretą.", "price_lemo": 400 },
+        { "title": "Augintinis", "description": "Užsitarnauti atsakomybę ir džiaugsmą turėti savo augintinį.", "price_lemo": 500 },
+        { "title": "Naujas dviratis", "description": "Visiškai naujas dviratis tavo pasirinkimu.", "price_lemo": 200 },
+        { "title": "Planšetė arba el. skaityklė", "description": "Savo planšetė arba el. skaityklė žaidimams, knygoms ir mokymuisi.", "price_lemo": 300 },
+        { "title": "Batutas sodui", "description": "Didelis batutas kieme -- šokinėk visą dieną!", "price_lemo": 250 },
+        { "title": "Kelionė į vandens parką", "description": "Apsilankymas dideliame vandens parke su čiuožyklomis ir bangų baseinu.", "price_lemo": 150 },
+        { "title": "Slidinėjimo kelionė", "description": "Ant kalno -- savaitgalio slidinėjimo arba snieglenčių nuotykis.", "price_lemo": 350 },
+        { "title": "Žaidimų konsolė", "description": "Nauja žaidimų konsolė -- PlayStation, Nintendo Switch arba Xbox.", "price_lemo": 500 },
+        { "title": "Visiška kambario pertvarka", "description": "Pilnas kambario pertvarkymas -- nauji baldai, dažai, dekoracijos, viskas!", "price_lemo": 300 },
+        { "title": "Vasaros stovykla", "description": "Savaitė vasaros stovykloje -- nuotykiai, nauji draugai ir nepamirštami prisiminimai.", "price_lemo": 350 },
+        { "title": "VIP koncerto bilietai", "description": "VIP arba pirmosios eilės bilietai pamatyti mėgstamą atlikėją gyvai.", "price_lemo": 250 },
+        { "title": "Didelis LEGO rinkinys", "description": "Vienas iš tų milžiniškų LEGO rinkinių -- Star Wars, Technic ar Creator Expert.", "price_lemo": 200 },
+        { "title": "Stovyklavimo nuotykis", "description": "Šeimos stovyklavimo kelionė su laužu, zefyrais ir žvaigždžių stebėjimu.", "price_lemo": 150 },
+        { "title": "Zoologijos sodas arba safaris", "description": "Apsilankymas dideliame zoologijos sode arba tikro safari patirtis.", "price_lemo": 200 }
+      ]
+    }
+  ]
+}

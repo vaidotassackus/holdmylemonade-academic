@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="lt">
+<head>
+    <meta charset="utf-8">
+    <title>Hold My Lemonade projektinis darbas</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            font-size: 12pt;
+            line-height: 1.45;
+            color: #111;
+            margin: 2cm;
+        }
+        h1, h2, h3, h4 {
+            page-break-after: avoid;
+            margin-top: 1.1em;
+            margin-bottom: 0.45em;
+        }
+        h1 {
+            font-size: 18pt;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        h2 {
+            font-size: 15pt;
+        }
+        h3 {
+            font-size: 13pt;
+        }
+        p {
+            margin: 0 0 0.7em 0;
+            text-align: justify;
+        }
+        ul, ol {
+            margin: 0 0 0.8em 1.4em;
+        }
+        li {
+            margin-bottom: 0.25em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8em 0 1em 0;
+        }
+        th, td {
+            border: 1px solid #111;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        th {
+            text-align: left;
+        }
+        .center {
+            text-align: center;
+        }
+        .cover {
+            min-height: 24cm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cover-top,
+        .cover-middle,
+        .cover-bottom {
+            text-align: center;
+        }
+        .toc ol {
+            margin-left: 1.2em;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        .caption {
+            margin-top: 0.2em;
+            margin-bottom: 0.8em;
+            font-style: italic;
+            text-align: center;
+        }
+        pre.diagram {
+            white-space: pre-wrap;
+            border: 1px solid #777;
+            background: #f7f7f7;
+            padding: 10px 12px;
+            font-family: "Courier New", monospace;
+            font-size: 10pt;
+            line-height: 1.35;
+            margin: 0.8em 0 0.35em 0;
+        }
+        .small {
+            font-size: 10.5pt;
+        }
+        .muted {
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <div class="cover-top">
+            <p class="center"><strong>VILNIAUS KOLEGIJA</strong></p>
+            <p class="center"><strong>ELEKTRONIKOS IR INFORMATIKOS FAKULTETAS</strong></p>
+        </div>
+
+        <div class="cover-middle">
+            <p class="center"><strong>HOLD MY LEMONADE</strong></p>
+            <p class="center"><strong>ŠEIMOS TIKSLŲ IR APDOVANOJIMŲ VALDYMO INTERNETINĖ SISTEMA</strong></p>
+            <br>
+            <p class="center"><strong>PROGRAMŲ SISTEMŲ INŽINERIJOS</strong></p>
+            <p class="center"><strong>PROJEKTINIS DARBAS</strong></p>
+        </div>
+
+        <div class="cover-bottom">
+            <p><strong>STUDENTAS</strong></p>
+            <p>[Įrašykite vardą pavardę]</p>
+            <br>
+            <p><strong>VADOVAS</strong></p>
+            <p>Dr. Joana Katina</p>
+            <br>
+            <p>Vilnius, 2026</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>Turinys</h1>
+    <div class="toc">
+        <ol>
+            <li>Įvadas</li>
+            <li>Užduoties formulavimas
+                <ol>
+                    <li>Panašių sistemų analizė</li>
+                    <li>Funkciniai reikalavimai</li>
+                    <li>Nefunkciniai reikalavimai</li>
+                </ol>
+            </li>
+            <li>Užduoties analizė
+                <ol>
+                    <li>Panaudos atvejų diagrama ir jos aprašas</li>
+                    <li>Veiklos diagramos ir jų aprašas</li>
+                    <li>Esybių-ryšių diagrama ir jos aprašas</li>
+                    <li>Naudotojo sąsajos maketas</li>
+                </ol>
+            </li>
+            <li>Programinė realizacija
+                <ol>
+                    <li>Sistemos architektūra ir jos aprašas</li>
+                    <li>Sistemos failai ir jų aprašas</li>
+                    <li>Klasių ir jų metodų aprašas</li>
+                    <li>Duomenų bazės fizinis modelis ir jo aprašas</li>
+                </ol>
+            </li>
+            <li>Diegimo ir naudotojo instrukcija
+                <ol>
+                    <li>Priklausomybės nuo kitų programinių produktų</li>
+                    <li>Kompiuterinės technikos parametrai</li>
+                    <li>Diegimo aprašas</li>
+                    <li>Paleidimo aprašas</li>
+                    <li>Šalinimo žingsniai</li>
+                    <li>Naudojimo instrukcija</li>
+                </ol>
+            </li>
+            <li>Išvados ir siūlymai</li>
+            <li>Informacijos šaltinių sąrašas</li>
+        </ol>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>Įvadas</h1>
+
+    <h2>Kilmė</h2>
+    <p>
+        Projektas <strong>Hold My Lemonade</strong> atsirado iš praktinės šeimų problemos: tėvams sudėtinga nuosekliai
+        motyvuoti vaikus atlikti kasdienes užduotis, laikytis rutinų ir matyti ilgalaikę pažangą vienoje vietoje.
+        Dažniausiai naudojami sprendimai arba orientuojasi į bendrą užduočių valdymą, arba į finansinį vaikų ugdymą,
+        tačiau neapjungia paprasto tėvų patvirtinimo srauto, vaiko motyvavimo, virtualios valiutos ir lengvai
+        suprantamos analizės. Dėl to pasirinkta kurti specializuotą dinaminę interneto sistemą, skirtą šeimai.
+    </p>
+    <p>
+        Sistemos aktualumas praktiniu požiūriu yra didelis, nes tėvai nori kuo mažesnės trinties prisijungimo ir
+        kasdienio naudojimo procese, o vaikai geriau reaguoja į aiškius, trumpus motyvacinius ciklus: tikslas,
+        atlygis, pažanga, pasiekimas. Sistema sukurta kaip internetinė aplikacija su duomenų baze, todėl gali saugoti
+        šeimos narius, tikslus, apdovanojimus, Lemo balansą, streak duomenis, įžvalgas ir pranešimų istoriją.
+    </p>
+    <p>
+        Sistemos galutiniai naudotojai yra dvi pagrindinės grupės: <strong>tėvai</strong>, kurie kuria ir valdo
+        tikslus, apdovanojimus, šeimos nustatymus ir analizę, bei <strong>vaikai</strong>, kurie mato savo tikslus,
+        renka virtualią valiutą <strong>Lemo</strong>, siūlo naujus apdovanojimus ir išperka jau patvirtintus
+        apdovanojimus.
+    </p>
+
+    <h2>Tikslas ir uždaviniai</h2>
+    <p>
+        Darbo tikslas: sukurti pilnai funkcionuojančią dinaminę internetinę sistemą, leidžiančią tėvams ir vaikams
+        valdyti šeimos tikslus, apdovanojimus ir motyvacinį progresą vieningoje, patogioje ir saugioje aplinkoje.
+    </p>
+    <p>Šiam tikslui pasiekti iškelti šie uždaviniai:</p>
+    <ol>
+        <li>Išanalizuoti panašias vaikų motyvavimo, kišenpinigių ir šeimos užduočių valdymo sistemas.</li>
+        <li>Suformuluoti <strong>Hold My Lemonade</strong> funkcinius ir nefunkcinius reikalavimus.</li>
+        <li>Suprojektuoti sistemos aktorius, panaudos atvejus, veiklos srautus ir duomenų modelį.</li>
+        <li>Įgyvendinti sistemą naudojant šiuolaikinį web technologijų rinkinį ir reliacinę duomenų bazę.</li>
+        <li>Parengti automatizuotus testus kritiniams verslo scenarijams ir atlikti sistemos patikrą.</li>
+        <li>Paruošti diegimo, paleidimo ir naudotojo instrukciją.</li>
+    </ol>
+
+    <h2>Realizavimo priemonės</h2>
+    <p>Projektui įgyvendinti naudotos šios priemonės:</p>
+    <ul>
+        <li><strong>Įrenginiai:</strong> nešiojamas kompiuteris kūrimui, mobilieji įrenginiai ir naršyklės responsyviam testavimui.</li>
+        <li><strong>Programinė įranga:</strong> PHP 8.4, Composer, Node.js, npm, Git, interneto naršyklės, lokali DB aplinka.</li>
+        <li><strong>Programavimo kalbos:</strong> PHP, JavaScript, HTML, CSS, SQL.</li>
+        <li><strong>Karkasai ir bibliotekos:</strong> Laravel 12, Vue 3, Inertia.js 2, Tailwind CSS 3, Vite 6, PHPUnit 11, Playwright.</li>
+        <li><strong>Autentifikavimas ir integracijos:</strong> Laravel Sanctum, Laravel Socialite, WebAuthn/Passkeys, SMTP el. paštas, Firebase Cloud Messaging, Stripe, RevenueCat.</li>
+    </ul>
+
+    <h2>Projekto vykdytojai</h2>
+    <p>
+        Šis projektas rengiamas individualiai, todėl vienas studentas atlieka analitiko, architekto, programuotojo,
+        testuotojo ir techninės dokumentacijos rengėjo vaidmenis.
+    </p>
+
+    <p><strong>1 lentelė. Projekto pareigų pasiskirstymas</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Studentas</th>
+                <th>Pareigos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>[Įrašykite vardą pavardę]</td>
+                <td>Analitikas, architektas, programuotojas, testuotojas, dokumentacijos rengėjas</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>2 lentelė. Projekto pareigų atsakomybės</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Pareigos</th>
+                <th>Atsakomybės</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Analitikas</td>
+                <td>Problemos analizė, reikalavimų formulavimas, panašių sistemų palyginimas.</td>
+            </tr>
+            <tr>
+                <td>Architektas</td>
+                <td>Sistemos architektūros, duomenų modelio ir integracijų struktūros parinkimas.</td>
+            </tr>
+            <tr>
+                <td>Programuotojas</td>
+                <td>Backend ir frontend realizacija, API, autentifikavimas, verslo logika, lokalizacija.</td>
+            </tr>
+            <tr>
+                <td>Testuotojas</td>
+                <td>Automatizuotų testų kūrimas, regresinių scenarijų tikrinimas, smoke testai.</td>
+            </tr>
+            <tr>
+                <td>Dokumentacijos rengėjas</td>
+                <td>Analizės, projektavimo, diegimo ir naudotojo dokumentacijos parengimas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Darbų planas</h2>
+    <p>
+        Projektui pasirinktas <strong>iteracinis Kanban</strong> metodas. Toks pasirinkimas tinka todėl, kad produktas
+        buvo vystomas palaipsniui, po kiekvienos iteracijos tikslinant UX, autentifikavimo logiką, tikslų ir
+        apdovanojimų srautus. Kanban leidžia lanksčiai tvarkyti prioritetus, greitai reaguoti į grįžtamąjį ryšį ir
+        nepririša projekto prie griežtų sprintų. Individualiame projekte tai yra praktiškesnis metodas negu Scrum.
+    </p>
+
+    <p><strong>3 lentelė. Projekto darbų planas (Ganto diagramos santrauka)</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Veikla</th>
+                <th>1 sav.</th>
+                <th>2 sav.</th>
+                <th>3 sav.</th>
+                <th>4 sav.</th>
+                <th>5 sav.</th>
+                <th>6 sav.</th>
+                <th>7 sav.</th>
+                <th>8 sav.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Problemos ir panašių sistemų analizė</td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Reikalavimų ir duomenų modelio parengimas</td>
+                <td></td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Backend realizacija</td>
+                <td></td>
+                <td></td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Frontend realizacija</td>
+                <td></td>
+                <td></td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Testavimas ir kokybės gerinimas</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Dokumentacijos rengimas</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+                <td class="center">X</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>4 lentelė. Resursų pasiskirstymo lentelė</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Veikla</th>
+                <th>Numatoma laiko dalis</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Analizė ir projektavimas</td>
+                <td>25 %</td>
+            </tr>
+            <tr>
+                <td>Backend programavimas</td>
+                <td>25 %</td>
+            </tr>
+            <tr>
+                <td>Frontend programavimas</td>
+                <td>25 %</td>
+            </tr>
+            <tr>
+                <td>Testavimas ir optimizavimas</td>
+                <td>15 %</td>
+            </tr>
+            <tr>
+                <td>Dokumentacija</td>
+                <td>10 %</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Rizikų analizė</h2>
+    <p>
+        Projekto rizikos daugiausia susijusios su autentifikavimo sudėtingumu, išorinių integracijų stabilumu ir
+        teisingu vaidmenų atskyrimu tarp tėvų ir vaikų.
+    </p>
+
+    <p><strong>5 lentelė. Projekto rizikos</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Rizika</th>
+                <th>Rizikos valdymo strategija</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Klaidos autentifikavimo srautuose (magic link, Google, passkey).</td>
+                <td>Naudoti kelių lygių prisijungimo alternatyvas ir padengti kritinius scenarijus testais.</td>
+            </tr>
+            <tr>
+                <td>Netinkamas tėvų ir vaikų teisių atskyrimas.</td>
+                <td>Taikyti route middleware, backend validaciją ir autorizacijos testus atskiriems scenarijams.</td>
+            </tr>
+            <tr>
+                <td>Išorinių paslaugų sutrikimai (Google OAuth, Firebase, Stripe, RevenueCat).</td>
+                <td>Naudoti konfigūracija paremtas integracijas, logavimą ir aiškias fallback strategijas.</td>
+            </tr>
+            <tr>
+                <td>Didėjant duomenų kiekiui, dashboard užklausos lėtėja.</td>
+                <td>Naudoti trumpalaikį summary cache, indeksus ir slow query logavimą.</td>
+            </tr>
+            <tr>
+                <td>Besikeičiantys produkto reikalavimai.</td>
+                <td>Taikyti iteracinį Kanban modelį ir laikyti verslo logiką atskirtą servisuose.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h1>1. Užduoties formulavimas</h1>
+    <p>
+        Šiame skyriuje apibrėžiama kuriamos sistemos vieta rinkoje, įvardijami svarbiausi funkciniai ir nefunkciniai
+        reikalavimai bei pagrindžiami sprendimai, dėl kurių buvo pasirinkta būtent tokia produkto kryptis.
+    </p>
+
+    <h2>1.1. Panašių sistemų analizė</h2>
+    <p>
+        Analizei pasirinktos trys viešai prieinamos ir panašų tikslą turinčios sistemos: <strong>GoHenry</strong>,
+        <strong>RoosterMoney</strong> ir <strong>S'moresUp</strong>. Jos buvo pasirinktos todėl, kad visos vienaip ar
+        kitaip sprendžia vaikų motyvavimo, kišenpinigių, užduočių ar šeimos organizavimo problemą.
+    </p>
+
+    <h3>GoHenry</h3>
+    <p>
+        GoHenry oficialiai pristatoma kaip kišenpinigių ir darbų sistema vaikams. Viešame produkto aprašyme akcentuojama,
+        kad tėvai gali kurti darbus, priskirti už juos atlygį ir tokiu būdu ugdyti vaiko finansinius įgūdžius.
+        Pagrindinis šios sistemos privalumas: aiškus ryšys tarp užduočių ir pinigų valdymo. Trūkumas: sprendimas
+        labiau orientuotas į finansinį produktą, todėl mažiau akcentuoja motyvacinį ciklą per streak, pasiekimus,
+        award pasiūlymus ir greitą šeimos vidinį approval flow.
+    </p>
+
+    <h3>RoosterMoney</h3>
+    <p>
+        RoosterMoney orientuota į vaikų kišenpinigių ir įpročių formavimą, siūlo allowance tracker bei chore
+        management funkcijas. Sistemos privalumas yra paprasta pradžia ir aiškus fokusas į pinigų įpročius. Tačiau
+        pagal viešą produkto pateikimą joje mažiau matomas atskiras tėvų ir vaikų bendradarbiavimo srautas, susietas
+        su tikslų tvirtinimu, atlikimo istorija, streak mechanika ir individualizuotomis įžvalgomis šeimai.
+    </p>
+
+    <h3>S'moresUp</h3>
+    <p>
+        S'moresUp pristatoma kaip šeimos užduočių, rutinų ir organizavimo sistema. Jos stiprybė: platesnis šeimos
+        organizavimo kontekstas: chore valdymas, paskirstymas ir papildomos pagalbinės funkcijos. Trūkumas: didesnis
+        funkcijų kiekis gali apsunkinti vartotojo kelią, kai pagrindinis poreikis yra kuo paprastesnis tikslas ->
+        atlygis -> patvirtinimas ciklas. <strong>Hold My Lemonade</strong> pasirinkta kurti minimalistines, aiškiai
+        atskirtas tėvų ir vaikų sąsajas, kad kasdienis naudojimas būtų trumpas ir intuityvus.
+    </p>
+
+    <p><strong>6 lentelė. Panašių sistemų palyginimas</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Funkcija</th>
+                <th>GoHenry</th>
+                <th>RoosterMoney</th>
+                <th>S'moresUp</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Chores / tikslų kūrimas vaikui</td>
+                <td>+</td>
+                <td>+</td>
+                <td>+</td>
+            </tr>
+            <tr>
+                <td>Kišenpinigių / virtualios valiutos logika</td>
+                <td>+</td>
+                <td>+</td>
+                <td>+</td>
+            </tr>
+            <tr>
+                <td>Taupymo ar atlygio tikslai</td>
+                <td>+</td>
+                <td>+</td>
+                <td>-/+</td>
+            </tr>
+            <tr>
+                <td>Platesnis šeimos organizavimas</td>
+                <td>-</td>
+                <td>-</td>
+                <td>+</td>
+            </tr>
+            <tr>
+                <td>Minimalistinis atskirtas parent/kid approval flow</td>
+                <td>-/+</td>
+                <td>-</td>
+                <td>-/+</td>
+            </tr>
+            <tr>
+                <td>Ryškus gamifikacijos akcentas (streak, badges, insights)</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-/+</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        Atlikta analizė parodė, kad rinkoje egzistuoja atskiri geri sprendimai finansinei disciplinai, šeimos
+        organizavimui ar užduočių valdymui, tačiau <strong>Hold My Lemonade</strong> siekia apjungti paprastą
+        vaikų motyvavimo ciklą su tėvų kontrole, virtualia valiuta, apdovanojimų logika ir šiuolaikiniu UX.
+    </p>
+
+    <h2>1.2. Funkciniai reikalavimai</h2>
+    <p>
+        Funkciniai reikalavimai apibrėžia, kokias veiklas sistema turi atlikti skirtingiems aktoriams: svečiui,
+        tėvui ir vaikui.
+    </p>
+
+    <p><strong>7 lentelė. Funkciniai sistemos reikalavimai</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Funkcinis reikalavimas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>FR1</td><td>Sistema turi leisti svečiui pradėti demonstracinį režimą be registracijos.</td></tr>
+            <tr><td>FR2</td><td>Sistema turi leisti naudotojui prisijungti naudojant magic link, Google OAuth arba slaptažodį.</td></tr>
+            <tr><td>FR3</td><td>Tėvas turi turėti galimybę pridėti passkey ir vėliau prisijungti be slaptažodžio.</td></tr>
+            <tr><td>FR4</td><td>Sistema turi leisti naujam tėvui sukurti paskyrą pagal el. paštą ir automatiškai sukurti šeimą.</td></tr>
+            <tr><td>FR5</td><td>Tėvas turi turėti galimybę onboarding metu pridėti vaiką su el. paštu arba username.</td></tr>
+            <tr><td>FR6</td><td>Vaikas be el. pašto turi turėti galimybę prisijungti naudojant username ir slaptažodį.</td></tr>
+            <tr><td>FR7</td><td>Tėvas turi turėti galimybę sukurti tikslą konkrečiam vaikui arba visiems vaikams.</td></tr>
+            <tr><td>FR8</td><td>Vaikas turi turėti galimybę sukurti tikslą, kuris laukia tėvų patvirtinimo.</td></tr>
+            <tr><td>FR9</td><td>Tėvas turi turėti galimybę patvirtinti laukiantį tikslą ir pakeisti jo būseną į aktyvią.</td></tr>
+            <tr><td>FR10</td><td>Vaikas turi turėti galimybę pažymėti aktyvų tikslą kaip įvykdytą.</td></tr>
+            <tr><td>FR11</td><td>Sistema turi vieną kartą priskirti Lemo užbaigus tikslą ir atnaujinti streak bei achievement duomenis.</td></tr>
+            <tr><td>FR12</td><td>Tėvas turi turėti galimybę kurti, redaguoti ir šalinti apdovanojimus.</td></tr>
+            <tr><td>FR13</td><td>Vaikas turi turėti galimybę išpirkti apdovanojimą, jei jo Lemo balansas pakankamas.</td></tr>
+            <tr><td>FR14</td><td>Tėvas turi turėti galimybę patvirtinti arba atmesti vaiko apdovanojimo išpirkimą.</td></tr>
+            <tr><td>FR15</td><td>Vaikas turi turėti galimybę pasiūlyti naują apdovanojimą tėvams patvirtinti.</td></tr>
+            <tr><td>FR16</td><td>Tėvas turi turėti galimybę peržiūrėti dashboard, savaitines įžvalgas ir premium insights.</td></tr>
+            <tr><td>FR17</td><td>Sistema turi siųsti el. pašto ir push pranešimus apie svarbius įvykius.</td></tr>
+            <tr><td>FR18</td><td>Sistema turi leisti perjungti vaizdą tarp cards ir board režimų goals ir awards puslapiuose.</td></tr>
+            <tr><td>FR19</td><td>Sistema turi palaikyti lokalizuotą viešą turinį ir straipsnius anglų, lietuvių ir vokiečių kalbomis.</td></tr>
+            <tr><td>FR20</td><td>Tėvas turi turėti galimybę persijungti į vaiko vaizdą ir grįžti atgal į tėvo paskyrą.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>1.3. Nefunkciniai reikalavimai</h2>
+    <p>
+        Nefunkciniai reikalavimai nusako sistemos kokybines savybes: saugumą, patikimumą, spartą, išplečiamumą ir
+        naudojimo patogumą.
+    </p>
+
+    <p><strong>8 lentelė. Nefunkciniai sistemos reikalavimai</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nefunkcinis reikalavimas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>NFR1</td><td>Sistema turi būti responsyvi ir pritaikyta naudoti tiek kompiuteryje, tiek mobiliajame įrenginyje.</td></tr>
+            <tr><td>NFR2</td><td>Sistema turi užtikrinti rolėmis pagrįstą prieigos kontrolę tarp tėvų, vaikų ir svečių.</td></tr>
+            <tr><td>NFR3</td><td>Sistemos sesijos turi būti valdomos saugiai, naudojant HTTP Only slapukus ir CSRF apsaugą.</td></tr>
+            <tr><td>NFR4</td><td>Sistema turi palaikyti bent tris lokalizacijas: EN, LT ir DE.</td></tr>
+            <tr><td>NFR5</td><td>Pagrindiniai naudotojo veiksmai turi būti vykdomi be pilno puslapio perkrovimo.</td></tr>
+            <tr><td>NFR6</td><td>Trumpalaikio ryšio sutrikimo metu dashboard turi gebėti parodyti paskutinius lokaliai išsaugotus duomenis.</td></tr>
+            <tr><td>NFR7</td><td>Sistema turi būti išskaidyta į atskirus sluoksnius: route, controller, service, model, view.</td></tr>
+            <tr><td>NFR8</td><td>Kritiniai verslo scenarijai turi būti padengti automatizuotais testais.</td></tr>
+            <tr><td>NFR9</td><td>Sistema turi registruoti lėtas duomenų bazės užklausas ir svarbius integracijų įvykius.</td></tr>
+            <tr><td>NFR10</td><td>Diegimui turi pakakti standartinės PHP, Node.js ir reliacinės duomenų bazės aplinkos.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h1>2. Užduoties analizė</h1>
+    <p>
+        Šiame skyriuje pateikiami pagrindiniai sistemos analizės artefaktai: aktoriai, panaudos atvejai, veiklos
+        srautai, duomenų ryšiai ir naudotojo sąsajos sprendiniai.
+    </p>
+
+    <h2>2.1. Panaudos atvejų diagrama ir jos aprašas</h2>
+    <p>
+        Sistemoje išskiriami trys pagrindiniai aktoriai: <strong>svečias</strong>, <strong>tėvas</strong> ir
+        <strong>vaikas</strong>. Svečias gali susipažinti su sistema ir pradėti demo režimą. Tėvas valdo šeimą,
+        tikslus, apdovanojimus, patvirtinimus ir analizę. Vaikas kuria ar vykdo tikslus, renka Lemo ir išperka arba
+        siūlo apdovanojimus.
+    </p>
+
+    <pre class="diagram">
+[Svečias]
+  |--> (Peržiūrėti viešą turinį)
+  |--> (Pradėti demo režimą)
+  |--> (Prisijungti / registruotis)
+
+[Tėvas]
+  |--> (Užbaigti onboarding)
+  |--> (Pridėti vaiką)
+  |--> (Sukurti tikslą)
+  |--> (Patvirtinti tikslą)
+  |--> (Sukurti apdovanojimą)
+  |--> (Patvirtinti išpirkimą)
+  |--> (Patvirtinti vaiko apdovanojimo pasiūlymą)
+  |--> (Peržiūrėti dashboard ir insights)
+  |--> (Tvarkyti passkeys ir nustatymus)
+
+[Vaikas]
+  |--> (Prisijungti username/slaptažodžiu)
+  |--> (Sukurti tikslą pasiūlymui)
+  |--> (Pažymėti tikslą kaip atliktą)
+  |--> (Išpirkti apdovanojimą)
+  |--> (Pasiūlyti apdovanojimą)
+  |--> (Peržiūrėti streak ir badge informaciją)
+    </pre>
+    <div class="caption">1 pav. Hold My Lemonade panaudos atvejų diagramos tekstinė schema</div>
+
+    <p><strong>9 lentelė. Panaudos atvejis UC01</strong></p>
+    <table>
+        <tbody>
+            <tr><th>Pavadinimas</th><td>Tėvo registracija ir prisijungimas</td></tr>
+            <tr><th>ID</th><td>UC01</td></tr>
+            <tr><th>Trumpas aprašymas</th><td>Naujas naudotojas prisijungia naudodamas magic link, Google arba passkey.</td></tr>
+            <tr><th>Naudotojas</th><td>Svečias / tėvas</td></tr>
+            <tr><th>Prieš sąlygos</th><td>Yra interneto ryšys; naudotojas turi el. paštą arba jau anksčiau susietą paskyrą.</td></tr>
+            <tr><th>Įvestis</th><td>El. paštas arba Google / passkey autentifikavimo duomenys.</td></tr>
+            <tr><th>Išvestis</th><td>Aktyvi sesija, vartotojo įrašas, prireikus sukurta šeima.</td></tr>
+            <tr><th>Pagrindinis scenarijus</th><td>1) Naudotojas atidaro prisijungimo langą. 2) Pasirenka prisijungimo būdą. 3) Sistema validuoja duomenis. 4) Sėkmingai autentifikuoja naudotoją. 5) Naudotojas nukreipiamas į dashboard arba onboarding.</td></tr>
+            <tr><th>Išimtys</th><td>Netinkamas ar pasibaigęs magic link; Google klaida; nepalaikomas passkey įrenginys.</td></tr>
+        </tbody>
+    </table>
+
+    <p><strong>10 lentelė. Panaudos atvejis UC02</strong></p>
+    <table>
+        <tbody>
+            <tr><th>Pavadinimas</th><td>Tikslo patvirtinimas ir užbaigimas</td></tr>
+            <tr><th>ID</th><td>UC02</td></tr>
+            <tr><th>Trumpas aprašymas</th><td>Vaikas sukuria arba gauna tikslą, tėvas jį patvirtina, o vėliau tikslas pažymimas kaip įvykdytas.</td></tr>
+            <tr><th>Naudotojas</th><td>Vaikas, tėvas</td></tr>
+            <tr><th>Prieš sąlygos</th><td>Šeima ir vaiko paskyra jau sukurta; naudotojas prisijungęs.</td></tr>
+            <tr><th>Įvestis</th><td>Tikslo pavadinimas, aprašymas, target Lemo, pasirinktas vaikas.</td></tr>
+            <tr><th>Išvestis</th><td>Atnaujinta tikslo būsena, Lemo balansas, streak ir badge duomenys.</td></tr>
+            <tr><th>Pagrindinis scenarijus</th><td>1) Sukuriamas tikslas. 2) Jei jį kuria vaikas, būsena yra pending. 3) Tėvas patvirtina tikslą. 4) Vaikas pažymi tikslą kaip completed. 5) Sistema įrašo completed_at, priskiria Lemo ir perskaičiuoja streak.</td></tr>
+            <tr><th>Išimtys</th><td>Vaikas bando užbaigti kito vaiko tikslą; tikslas jau completed; tėvas bando valdyti kitos šeimos duomenis.</td></tr>
+        </tbody>
+    </table>
+
+    <p><strong>11 lentelė. Panaudos atvejis UC03</strong></p>
+    <table>
+        <tbody>
+            <tr><th>Pavadinimas</th><td>Apdovanojimo išpirkimas</td></tr>
+            <tr><th>ID</th><td>UC03</td></tr>
+            <tr><th>Trumpas aprašymas</th><td>Vaikas išperka apdovanojimą už sukauptus Lemo, o tėvas jį patvirtina arba atmeta.</td></tr>
+            <tr><th>Naudotojas</th><td>Vaikas, tėvas</td></tr>
+            <tr><th>Prieš sąlygos</th><td>Sukurti apdovanojimai ir vaikas turi pakankamą Lemo balansą.</td></tr>
+            <tr><th>Įvestis</th><td>Pasirinktas apdovanojimas.</td></tr>
+            <tr><th>Išvestis</th><td>Sumažintas vaiko balansas, redemption įrašas, galimas refund atmetimo atveju.</td></tr>
+            <tr><th>Pagrindinis scenarijus</th><td>1) Vaikas atidaro awards shop. 2) Pasirenka apdovanojimą. 3) Sistema nurašo Lemo ir sukuria pending redemption. 4) Tėvas peržiūri redemption. 5) Tėvas patvirtina arba atmeta redemption.</td></tr>
+            <tr><th>Išimtys</th><td>Nepakankamas balansas; apdovanojimas jau panaudotas; redemption nebėra pending būsenoje.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>2.2. Veiklos diagramos ir jų aprašas</h2>
+    <p>
+        Pagrindiniai veiklos srautai sistemoje yra tikslo gyvavimo ciklas ir apdovanojimo išpirkimo ciklas. Abu
+        scenarijai turi aiškų būsenų sekimą ir autorizacijos kontrolę.
+    </p>
+
+    <pre class="diagram">
+Tikslų srautas
+--------------
+Vaikas / Tėvas -> Sukuria tikslą
+    |
+    +-- jei kūrė tėvas -> status = active
+    |
+    +-- jei kūrė vaikas -> status = pending
+                              |
+                              v
+                        Tėvas patvirtina
+                              |
+                              v
+                         status = active
+                              |
+                              v
+                    Vaikas pažymi kaip completed
+                              |
+                              v
+         Sistema: progress_lemo = target_lemo, completed_at, credit Lemo,
+                  streak perskaičiavimas, badge patikra, pranešimai
+    </pre>
+    <div class="caption">2 pav. Tikslo gyvavimo ciklo veiklos diagrama</div>
+
+    <pre class="diagram">
+Apdovanojimų srautas
+--------------------
+Tėvas sukuria award -> award matomas shop lange
+                              |
+                              v
+                    Vaikas spaudžia "Redeem"
+                              |
+                              v
+          Sistema tikrina balansą ir nurašo price_lemo
+                              |
+                              v
+                    Sukuriamas pending redemption
+                              |
+                              v
+                     Tėvas peržiūri redemption
+                       /                     \
+                      /                       \
+             Patvirtina                         Atmeta
+                 |                                 |
+                 v                                 v
+         status = approved                 status = rejected
+                                           + refund Lemo
+    </pre>
+    <div class="caption">3 pav. Apdovanojimo išpirkimo veiklos diagrama</div>
+
+    <p>
+        Papildomas veiklos srautas sistemoje yra vaiko apdovanojimo pasiūlymas. Tokiu atveju vaikas sukuria
+        <em>award suggestion</em>, tėvas ją peržiūri ir, jei pritaria, sistema automatiškai sukuria naują award įrašą.
+    </p>
+
+    <h2>2.3. Esybių-ryšių diagrama ir jos aprašas</h2>
+    <p>
+        Hold My Lemonade duomenų modelis yra grindžiamas šeimos kontekstu. Beveik visi pagrindiniai įrašai yra
+        susieti su konkrečia šeima, o tai leidžia paprastai taikyti autorizacijos taisykles ir izoliuoti skirtingų
+        šeimų duomenis.
+    </p>
+
+    <pre class="diagram">
+Family (1) --------< User (*)
+  |                     |
+  |                     +----< Passkey (*)
+  |                     +----< DailyCompletion (*)
+  |                     +----< Streak (1)
+  |                     +----< WalletTransaction (*)
+  |
+  +----< Goal (*) >-------- User (child_id)
+  |
+  +----< Award (*)
+  |          |
+  |          +----< AwardRedemption (*) >---- User (child_id)
+  |
+  +----< AwardSuggestion (*) >---- User (child_id)
+  |
+  +----< PremiumSubscription (*)
+  |
+  +----< UserDeviceToken (*)
+    </pre>
+    <div class="caption">4 pav. Esybių-ryšių diagramos tekstinė schema</div>
+
+    <p>
+        Pagrindinės esybės yra šios:
+    </p>
+    <ul>
+        <li><strong>Family</strong>: grupuoja visus vienos šeimos vartotojus ir duomenis.</li>
+        <li><strong>User</strong>: bendras vartotojo modelis, kuriame rolė nurodo, ar tai parent, ar kid.</li>
+        <li><strong>Goal</strong>: šeimos tikslas su būsena, verte Lemo ir priskirtu vaiku.</li>
+        <li><strong>Award</strong>: tėvo sukurtas išperkamas apdovanojimas.</li>
+        <li><strong>AwardRedemption</strong>: vaiko išpirkimo įrašas su approval būsena.</li>
+        <li><strong>AwardSuggestion</strong>: vaiko pasiūlytas dar nepatvirtintas apdovanojimas.</li>
+        <li><strong>WalletTransaction</strong>: vaiko Lemo balanso istorija.</li>
+        <li><strong>DailyCompletion</strong> ir <strong>Streak</strong>: kasdienio aktyvumo ir motyvacinio tęstinumo duomenys.</li>
+        <li><strong>Passkey</strong>: tėvo WebAuthn kredencialai.</li>
+        <li><strong>PremiumSubscription</strong>: šeimos premium plano informacija.</li>
+    </ul>
+
+    <h2>2.4. Naudotojo sąsajos maketas</h2>
+    <p>
+        Sistemos naudotojo sąsaja realizuota kaip vieno puslapio principu veikianti web aplikacija su atskiromis
+        tėvų ir vaikų sąsajomis. Svarbiausi langai pateikti toliau lentelės forma.
+    </p>
+
+    <p><strong>12 lentelė. Naudotojo sąsajos maketų aprašas</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Langas</th>
+                <th>Paskirtis</th>
+                <th>Pagrindiniai elementai</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Prisijungimo langas</td>
+                <td>Leisti tėvui greitai prisijungti arba užsiregistruoti.</td>
+                <td>Google mygtukas, passkey mygtukas, magic link forma, email/username ir slaptažodžio forma.</td>
+            </tr>
+            <tr>
+                <td>Onboarding</td>
+                <td>Padėti naujam tėvui sukonfigūruoti pirmąją šeimą.</td>
+                <td>Vaiko pridėjimas, pirmo tikslo sukūrimas, pirmo award sukūrimas, rolės pasirinkimas šeimoje.</td>
+            </tr>
+            <tr>
+                <td>Dashboard</td>
+                <td>Pateikti savaitinę pažangą ir greitus veiksmus.</td>
+                <td>Statistikos kortelės, pending approval blokai, weekly insight, activity feed, family overview.</td>
+            </tr>
+            <tr>
+                <td>Goals</td>
+                <td>Valdyti šeimos ar vaiko tikslus.</td>
+                <td>Tabs, paieška, cards/board view, quick approve / complete, Lemo badge, modal langai.</td>
+            </tr>
+            <tr>
+                <td>Awards</td>
+                <td>Kurti, siūlyti, išpirkti ir tvirtinti apdovanojimus.</td>
+                <td>Shop, pending, kid suggestions, approved tabs, redeem / approve / reject mygtukai.</td>
+            </tr>
+            <tr>
+                <td>Insights</td>
+                <td>Pateikti premium šeimos analitiką ir rekomendacijas.</td>
+                <td>Completion rate, lemo redeemed, weekly trend, nudges, recommended actions.</td>
+            </tr>
+            <tr>
+                <td>Settings</td>
+                <td>Valdyti paskyrą, pranešimus ir passkeys.</td>
+                <td>Profilio duomenys, notification preferences, passkey registravimas ir šalinimas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <pre class="diagram">
+Prisijungimo lango išdėstymo schema
+-----------------------------------
+[ Logo ]
+[ Sign in antraštė ]
+[ Sign with Google ] [ Sign with Passkey ]
+[ Magic link forma ]
+[ Email / username + password forma ]
+    </pre>
+    <div class="caption">5 pav. Prisijungimo lango maketas</div>
+
+    <pre class="diagram">
+Tėvo dashboard išdėstymo schema
+-------------------------------
+[ Viršutinė navigacija ]
+[ This Week Pulse / Weekly Insight ]
+[ Pending approvals kortelės ]
+[ Statistikos blokai ]
+[ Activity feed ] [ Family panel ]
+    </pre>
+    <div class="caption">6 pav. Tėvo dashboard maketas</div>
+
+    <div class="page-break"></div>
+
+    <h1>3. Programinė realizacija</h1>
+
+    <h2>3.1. Sistemos architektūra ir jos aprašas</h2>
+    <p>
+        Hold My Lemonade realizuota kaip <strong>moderni monolitinė web sistema</strong>, kurioje Laravel atlieka tiek
+        backend, tiek server-side application sluoksnio vaidmenį, o vartotojo sąsaja atvaizduojama per Inertia.js ir
+        Vue 3. Toks pasirinkimas leidžia išvengti perteklinio atskiro REST frontend kliento sudėtingumo, tačiau tuo
+        pačiu išlaikyti interaktyvų SPA naudojimo patyrimą.
+    </p>
+
+    <pre class="diagram">
+Naudotojas (naršyklė / mobilus wrapper)
+                |
+                v
+      Inertia.js + Vue 3 puslapiai
+                |
+                v
+         Laravel route sluoksnis
+                |
+                v
+          Controllers / Middleware
+                |
+                v
+         Service klasės (Wallet, Streak,
+        Achievement, Passkey, Insights)
+                |
+                v
+       Eloquent modeliai ir MySQL/SQLite DB
+                |
+                +--> SMTP el. paštas
+                +--> Google OAuth
+                +--> Firebase Push
+                +--> Stripe / RevenueCat webhookai
+    </pre>
+    <div class="caption">7 pav. Sistemos architektūros schema</div>
+
+    <p>
+        Architektūroje galima išskirti šiuos sluoksnius:
+    </p>
+    <ul>
+        <li><strong>Presentation layer</strong>: Vue puslapiai ir komponentai kataloge <code>resources/js</code>.</li>
+        <li><strong>Application layer</strong>: Laravel kontroleriai, route middleware ir Inertia puslapių paruošimas.</li>
+        <li><strong>Domain / service layer</strong>: servisai, kuriuose laikoma verslo logika (Lemo, streak, achievement, passkeys, insights).</li>
+        <li><strong>Persistence layer</strong>: Eloquent modeliai, migracijos, sesijų ir duomenų bazės lentelės.</li>
+        <li><strong>Integration layer</strong>: Socialite, Firebase, Stripe, RevenueCat, passkey origin validacija.</li>
+    </ul>
+
+    <p>
+        Toks skaidymas yra tinkamas todėl, kad leidžia aiškiai atskirti UI nuo verslo logikos. Pavyzdžiui, goal
+        completion rezultatas nėra apskaičiuojamas pačiame Vue komponente: galutiniai sprendimai priimami backend
+        pusėje, todėl mažėja klaidų ir saugumo rizikų.
+    </p>
+
+    <h2>3.2. Sistemos failai ir jų aprašas</h2>
+    <p>
+        Projekto struktūra yra suskirstyta pagal Laravel rekomenduojamą katalogų logiką. Iš viso sistemoje šiuo metu
+        yra bent <strong>63 kontrolerių failai</strong>, <strong>29 modeliai</strong>, <strong>71 Vue puslapis</strong>
+        bei automatizuotų testų rinkinys: <strong>23 feature testai</strong>, <strong>5 unit testai</strong> ir
+        <strong>1 e2e testas</strong>.
+    </p>
+
+    <p><strong>13 lentelė. Svarbiausių sistemos failų ir katalogų aprašas</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Failas / katalogas</th>
+                <th>Paskirtis</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>routes/web.php</code></td><td>Web maršrutai, Inertia puslapiai, role-based navigacija, dashboard, goals, awards, insights.</td></tr>
+            <tr><td><code>routes/auth.php</code></td><td>Prisijungimo, registracijos, password reset, Google OAuth, magic link, passkey maršrutai.</td></tr>
+            <tr><td><code>routes/api.php</code></td><td>Sanctum pagrįsti API endpointai ir webhookai.</td></tr>
+            <tr><td><code>app/Http/Controllers</code></td><td>HTTP užklausų apdorojimas, validacija, autorizacija, Inertia props formavimas.</td></tr>
+            <tr><td><code>app/Services</code></td><td>Verslo logika: Lemo balansas, streak, badge, passkey, Firebase push, weekly insights.</td></tr>
+            <tr><td><code>app/Models</code></td><td>Eloquent modeliai: User, Family, Goal, Award, AwardRedemption, AwardSuggestion ir kiti.</td></tr>
+            <tr><td><code>database/migrations</code></td><td>Duomenų bazės schema ir jos evoliucija.</td></tr>
+            <tr><td><code>resources/js/Pages</code></td><td>Puslapių komponentai: Dashboard, Goals, Awards, Auth, Onboarding, Insights, Settings ir t. t.</td></tr>
+            <tr><td><code>resources/js/composables</code></td><td>Pakartotinai naudojama frontend logika: dashboard cache, premium state, prompt cooldown ir kt.</td></tr>
+            <tr><td><code>tests/Feature</code></td><td>HTTP ir verslo scenarijų testai.</td></tr>
+            <tr><td><code>tests/Unit</code></td><td>Izoliuoti servisų ir domeno taisyklių testai.</td></tr>
+            <tr><td><code>tests/e2e</code></td><td>Playwright testas pagrindiniam demo / premium srautui.</td></tr>
+            <tr><td><code>docs/</code></td><td>Papildoma techninė dokumentacija apie passkeys, smoke testus ir admin straipsnių specifikaciją.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3.3. Klasių ir jų metodų aprašas</h2>
+    <p>
+        Toliau pateikiamos svarbiausios projekto klasės ir jų pagrindiniai metodai, tiesiogiai įgyvendinantys sistemos
+        verslo scenarijus.
+    </p>
+    <p><strong>14 lentelė. Pagrindinės klasės ir metodai</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Klasė</th>
+                <th>Paskirtis</th>
+                <th>Svarbiausi metodai</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>MagicLinkController</code></td>
+                <td>Prisijungimas ir naujo tėvo paskyros sukūrimas el. pašto pagrindu.</td>
+                <td><code>store()</code>, <code>consume()</code>, <code>createParentAccount()</code></td>
+            </tr>
+            <tr>
+                <td><code>GoogleAuthController</code></td>
+                <td>Google OAuth autentifikavimas ir paskyros susiejimas arba sukūrimas.</td>
+                <td><code>redirect()</code>, <code>callback()</code>, <code>redirectAfterLogin()</code></td>
+            </tr>
+            <tr>
+                <td><code>PasskeyService</code></td>
+                <td>WebAuthn login ir registracijos logika tėvams.</td>
+                <td><code>buildLoginOptions()</code>, <code>buildRegistrationOptions()</code>, <code>verifyLogin()</code>, <code>verifyRegistration()</code></td>
+            </tr>
+            <tr>
+                <td><code>OnboardingController</code></td>
+                <td>Pirmasis sistemos naudojimo vedlys naujam tėvui.</td>
+                <td><code>index()</code>, <code>addChild()</code>, <code>createGoal()</code>, <code>createAward()</code>, <code>complete()</code></td>
+            </tr>
+            <tr>
+                <td><code>GoalsController</code></td>
+                <td>Goals CRUD, filtravimas, approval ir completion scenarijai.</td>
+                <td><code>listWeb()</code>, <code>store()</code>, <code>approve()</code>, <code>complete()</code></td>
+            </tr>
+            <tr>
+                <td><code>AwardRedemptionsController</code></td>
+                <td>Vaiko shop, redemption kūrimas ir tėvų approval / reject logika.</td>
+                <td><code>shop()</code>, <code>myRedemptions()</code>, <code>redeem()</code>, <code>approve()</code>, <code>reject()</code>, <code>deliver()</code></td>
+            </tr>
+            <tr>
+                <td><code>AwardSuggestionsController</code></td>
+                <td>Vaiko award pasiūlymų kūrimas ir tėvų patvirtinimas.</td>
+                <td><code>store()</code>, <code>mySuggestions()</code>, <code>familySuggestions()</code>, <code>approve()</code>, <code>reject()</code></td>
+            </tr>
+            <tr>
+                <td><code>WalletService</code></td>
+                <td>Vaiko virtualios valiutos balanso skaičiavimas ir operacijos.</td>
+                <td><code>getBalance()</code>, <code>credit()</code>, <code>debit()</code>, <code>transfer()</code></td>
+            </tr>
+            <tr>
+                <td><code>StreakService</code></td>
+                <td>Kasdienio aktyvumo, streak ir freeze logika.</td>
+                <td><code>recordCompletion()</code>, <code>getStreakData()</code>, <code>calculateStreakFromHistory()</code></td>
+            </tr>
+            <tr>
+                <td><code>AchievementService</code></td>
+                <td>Badge ir pasiekimų skaičiavimas pagal threshold'us.</td>
+                <td><code>checkAllBadges()</code>, <code>checkGoalsCompletedBadges()</code>, <code>checkAwardsRedeemedBadges()</code></td>
+            </tr>
+            <tr>
+                <td><code>DashboardSummaryController</code></td>
+                <td>Sutrumpinto dashboard summary generavimas su cache.</td>
+                <td><code>__invoke()</code>, <code>buildSummary()</code>, <code>cacheKeyFor()</code></td>
+            </tr>
+            <tr>
+                <td><code>InsightsPageController</code></td>
+                <td>Premium įžvalgų ir rekomenduojamų veiksmų formavimas.</td>
+                <td><code>index()</code> ir pagalbiniai insight / nudge formavimo metodai</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3.4. Duomenų bazės fizinis modelis ir jo aprašas</h2>
+    <p>
+        Sistemos duomenys saugomi reliacinėje duomenų bazėje. Projektas gali būti paleistas su SQLite lokaliai arba
+        MySQL aplinkoje. Lentelių schema kuriama ir palaikoma per Laravel migracijas.
+    </p>
+
+    <p><strong>15 lentelė. Pagrindinės duomenų bazės lentelės</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Lentelė</th>
+                <th>Svarbiausi laukai</th>
+                <th>Paskirtis</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>users</code></td>
+                <td><code>id</code>, <code>name</code>, <code>email</code>, <code>username</code>, <code>password</code>, <code>role</code>, <code>family_id</code>, <code>google_id</code>, <code>timezone</code></td>
+                <td>Bendras vartotojų saugojimas tiek tėvams, tiek vaikams.</td>
+            </tr>
+            <tr>
+                <td><code>families</code></td>
+                <td><code>id</code>, <code>name</code>, <code>default_locale</code>, <code>referral_code</code>, <code>streak_bonus_*</code></td>
+                <td>Šeimos kontekstas ir bendri nustatymai.</td>
+            </tr>
+            <tr>
+                <td><code>family_members</code></td>
+                <td><code>family_id</code>, <code>user_id</code>, <code>role_in_family</code>, <code>is_primary</code></td>
+                <td>Tėvų ir kitų šeimos narių vaidmenys šeimoje.</td>
+            </tr>
+            <tr>
+                <td><code>goals</code></td>
+                <td><code>family_id</code>, <code>child_id</code>, <code>title</code>, <code>target_lemo</code>, <code>status</code>, <code>created_by</code>, <code>approved_by</code>, <code>completed_at</code></td>
+                <td>Vaiko tikslai ir jų būsenos.</td>
+            </tr>
+            <tr>
+                <td><code>award_suggestions</code></td>
+                <td><code>family_id</code>, <code>child_id</code>, <code>title</code>, <code>price_lemo</code>, <code>status</code></td>
+                <td>Vaikų pasiūlyti, bet dar nepatvirtinti apdovanojimai.</td>
+            </tr>
+            <tr>
+                <td><code>awards</code></td>
+                <td><code>family_id</code>, <code>title</code>, <code>description</code>, <code>price_lemo</code>, <code>created_by</code></td>
+                <td>Tėvų patvirtinti ir vaiko išperkami apdovanojimai.</td>
+            </tr>
+            <tr>
+                <td><code>award_redemptions</code></td>
+                <td><code>award_id</code>, <code>child_id</code>, <code>family_id</code>, <code>status</code>, <code>award_price_lemo</code></td>
+                <td>Vaiko išpirkimo istorija ir approval būsena.</td>
+            </tr>
+            <tr>
+                <td><code>wallet_transactions</code></td>
+                <td><code>user_id</code>, <code>amount</code>, <code>reason</code>, <code>created_by</code></td>
+                <td>Lemo balanso operacijų istorija.</td>
+            </tr>
+            <tr>
+                <td><code>daily_completions</code></td>
+                <td><code>user_id</code>, <code>completion_date</code>, <code>goals_completed</code></td>
+                <td>Kasdienio aktyvumo įrašai streak logikai.</td>
+            </tr>
+            <tr>
+                <td><code>streaks</code></td>
+                <td><code>user_id</code>, <code>current_streak</code>, <code>longest_streak</code>, <code>last_completion_date</code></td>
+                <td>Streak santrauka vienam vaikui.</td>
+            </tr>
+            <tr>
+                <td><code>passkeys</code></td>
+                <td><code>user_id</code>, <code>credential_id</code>, <code>public_key</code>, <code>sign_count</code>, <code>last_used_at</code></td>
+                <td>WebAuthn kredencialų saugojimas tėvų paskyroms.</td>
+            </tr>
+            <tr>
+                <td><code>premium_subscriptions</code></td>
+                <td><code>family_id</code>, <code>provider</code>, <code>plan_name</code>, <code>status</code>, <code>started_at</code>, <code>ends_at</code></td>
+                <td>Premium plano informacija ir galiojimo kontrolė.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        Fizinio modelio privalumas yra tas, kad šeimos identifikatorius yra nuosekliai naudojamas daugumoje lentelių.
+        Dėl to galima efektyviai filtruoti duomenis, taikyti šeimos lygio autorizaciją ir indeksuoti dažniausiai
+        naudojamas dashboard užklausas.
+    </p>
+
+    <div class="page-break"></div>
+
+    <h1>4. Diegimo ir naudotojo instrukcija</h1>
+
+    <h2>4.1. Priklausomybės nuo kitų programinių produktų</h2>
+    <p>
+        Kad sistema veiktų pilnu funkcionalumu, reikalingos šios pagrindinės programinės priklausomybės:
+    </p>
+    <ul>
+        <li>PHP 8.4 ir Composer.</li>
+        <li>Node.js ir npm frontend paketų įdiegimui bei asset build procesui.</li>
+        <li>SQLite arba MySQL duomenų bazė.</li>
+        <li>SMTP pašto siuntimo paslauga magic link ir kitiems pranešimams.</li>
+        <li>Google OAuth aplikacijos raktai Google prisijungimui.</li>
+        <li>Firebase projekto duomenys push pranešimams.</li>
+        <li>Stripe ir RevenueCat konfigūracija premium plano daliai.</li>
+        <li>HTTPS domenas ir teisingai sukonfigūruotas <code>APP_URL</code> passkey bei OAuth srautams.</li>
+    </ul>
+
+    <h2>4.2. Kompiuterinės technikos parametrai</h2>
+    <p>
+        Lokaliam paleidimui rekomenduojama tokia minimali aplinka:
+    </p>
+    <ul>
+        <li>Procesorius: bent 2 branduolių.</li>
+        <li>Operatyvioji atmintis: bent 8 GB RAM.</li>
+        <li>Laisva vieta diske: bent 2 GB projekto, paketų ir build failams.</li>
+        <li>Operacinė sistema: macOS, Linux arba Windows su suderinta PHP ir Node.js aplinka.</li>
+        <li>Interneto ryšys: reikalingas išorinėms integracijoms ir paketų diegimui.</li>
+    </ul>
+
+    <h2>4.3. Diegimo aprašas</h2>
+    <p>
+        Sistemos įdiegimas lokaliai atliekamas tokia tvarka:
+    </p>
+    <ol>
+        <li>Atsisiunčiamas projekto šaltinio kodas iš Git repozitorijos.</li>
+        <li>Sukuriamas aplinkos failas:
+            <pre class="diagram">cp .env.example .env</pre>
+        </li>
+        <li>Sukonfigūruojami bent šie kintamieji: <code>APP_URL</code>, <code>DB_CONNECTION</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>.</li>
+        <li>Įdiegiamos priklausomybės ir sugeneruojamas raktas:
+            <pre class="diagram">composer setup</pre>
+        </li>
+        <li>Jei reikia pilnesnės lokalaus testavimo bazės, užkraunami demo duomenys:
+            <pre class="diagram">php artisan db:seed --class=DemoFamilySeeder</pre>
+        </li>
+    </ol>
+
+    <h2>4.4. Paleidimo aprašas</h2>
+    <p>Galimi keli paleidimo būdai:</p>
+    <ul>
+        <li><strong>Visas development workflow:</strong>
+            <pre class="diagram">composer dev</pre>
+        </li>
+        <li><strong>Atskiras backend:</strong>
+            <pre class="diagram">php artisan serve</pre>
+        </li>
+        <li><strong>Atskiras frontend dev server:</strong>
+            <pre class="diagram">npm run dev</pre>
+        </li>
+        <li><strong>Production asset build:</strong>
+            <pre class="diagram">npm run build</pre>
+        </li>
+        <li><strong>Automatiniai testai:</strong>
+            <pre class="diagram">php artisan test</pre>
+        </li>
+    </ul>
+    <p>
+        Paleidus lokaliai, sistema pasiekiama per naršyklę, pavyzdžiui,
+        <code>http://127.0.0.1:8000</code>.
+    </p>
+
+    <h2>4.5. Šalinimo žingsniai</h2>
+    <p>
+        Jei sistemą reikia pašalinti iš lokalios aplinkos, atliekami šie veiksmai:
+    </p>
+    <ol>
+        <li>Stabdomi visi veikiantys development procesai.</li>
+        <li>Pašalinamas projekto katalogas arba jo kopija iš darbo aplinkos.</li>
+        <li>Jei naudota MySQL, pašalinama projekto duomenų bazė ir vartotojas.</li>
+        <li>Jei naudojami webhook ar OAuth raktai, jie pašalinami iš lokalaus <code>.env</code> failo.</li>
+    </ol>
+
+    <h2>4.6. Naudojimo instrukcija</h2>
+    <p><strong>Tėvui:</strong></p>
+    <ol>
+        <li>Atidaryti prisijungimo langą ir pasirinkti prisijungimo būdą.</li>
+        <li>Jei paskyra nauja, užbaigti onboarding: pridėti vaiką, sukurti pirmą tikslą ir pirmą apdovanojimą.</li>
+        <li>Goals puslapyje kurti ar tvirtinti tikslus; prireikus naudoti cards arba board režimą.</li>
+        <li>Awards puslapyje kurti apdovanojimus ir peržiūrėti vaiko redemption ar suggestion įrašus.</li>
+        <li>Dashboard ir Insights puslapiuose sekti pažangą, pending approval'us ir rekomenduojamus veiksmus.</li>
+        <li>Settings puslapyje tvarkyti profilį, pranešimus ir passkeys.</li>
+    </ol>
+
+    <p><strong>Vaikui:</strong></p>
+    <ol>
+        <li>Prisijungti su username/slaptažodžiu arba naudoti paskyrą, kurią sukūrė tėvas.</li>
+        <li>Goals puslapyje peržiūrėti aktyvius tikslus arba sukurti naują tikslą pasiūlymui.</li>
+        <li>Užbaigus tikslą, pažymėti jį kaip completed ir stebėti, kaip didėja Lemo bei streak.</li>
+        <li>Awards puslapyje išsirinkti apdovanojimą ir jį išpirkti, jei pakanka Lemo.</li>
+        <li>Jei norimo apdovanojimo nėra, pasiūlyti naują award tėvams.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h1>Išvados ir siūlymai</h1>
+    <p>
+        Projekto metu sukurta realiai veikianti dinaminė internetinė sistema, sprendžianti šeimos tikslų, motyvacijos
+        ir apdovanojimų valdymo problemą. Sistema apima visą pilną gyvavimo ciklą: problemos analizę, reikalavimų
+        formulavimą, duomenų modelį, architektūrą, realizaciją, testus ir dokumentaciją.
+    </p>
+    <p>
+        Svarbiausi sukurto sprendimo privalumai yra šie:
+    </p>
+    <ul>
+        <li>Aiškus rolėmis pagrįstas atskyrimas tarp tėvų ir vaikų.</li>
+        <li>Patogūs keli prisijungimo keliai tėvams ir fallback prisijungimas vaikams.</li>
+        <li>Nuoseklus tikslų -> Lemo -> award motyvavimo ciklas.</li>
+        <li>Dashboard, streak, badge ir premium insight funkcijos, didinančios produkto vertę.</li>
+        <li>Automatizuoti testai kritiniams verslo scenarijams.</li>
+    </ul>
+    <p>
+        Tolimesniam sistemos vystymui siūloma:
+    </p>
+    <ol>
+        <li>Galutinai pašalinti seną „rewards“ srautą ir palikti vieningą „awards“ modelį visoje sistemoje.</li>
+        <li>Suvienodinti vertimų šaltinius, kad būtų mažiau lokalizacijos regresijų.</li>
+        <li>Išplėsti e2e testus keliems svarbiausiems parent/kid scenarijams.</li>
+        <li>Automatizuoti post-deploy smoke testus produkcinėje aplinkoje.</li>
+        <li>Papildyti sistemą išsamesnėmis diagramomis ir vaizdinėmis ekrano nuotraukomis galutinei akademinei versijai.</li>
+    </ol>
+
+    <h1>Informacijos šaltinių sąrašas</h1>
+    <ol class="small">
+        <li>Laravel. <em>Laravel 12.x Documentation</em>. Prieiga per internetą: https://laravel.com/docs/12.x/documentation [žiūrėta 2026-03-26].</li>
+        <li>Vue.js. <em>Vue.js Guide</em>. Prieiga per internetą: https://vuejs.org/guide/introduction.html [žiūrėta 2026-03-26].</li>
+        <li>Inertia.js. <em>Inertia.js Documentation</em>. Prieiga per internetą: https://inertiajs.com/docs [žiūrėta 2026-03-26].</li>
+        <li>Tailwind CSS. <em>Install Tailwind CSS with Laravel</em>. Prieiga per internetą: https://tailwindcss.com/docs/installation/framework-guides/laravel/vite [žiūrėta 2026-03-26].</li>
+        <li>GoHenry. <em>Pay pocket money for chores</em>. Prieiga per internetą: https://www.gohenry.com/uk/pocket-money-chores [žiūrėta 2026-03-26].</li>
+        <li>NatWest Rooster Money. <em>Kids' Allowances. Sorted.</em> Prieiga per internetą: https://roostermoney.com/hello/ [žiūrėta 2026-03-26].</li>
+        <li>S'moresUp. <em>TeenSpirit / Our Features</em>. Prieiga per internetą: https://www.smoresup.com/teenspirit [žiūrėta 2026-03-26].</li>
+        <li>Hold My Lemonade projekto šaltinio kodas. Vietinis repozitorijus: <code>~/Projects/holdmylemonade</code> [žiūrėta 2026-03-26].</li>
+    </ol>
+</body>
+</html>

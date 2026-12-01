@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.holdmylemonade.app",
+      "sha256_cert_fingerprints": [
+        "D6:A3:49:14:AB:60:B8:EF:3A:71:6B:CA:C9:C2:BB:34:BC:86:13:D8:65:C6:C0:7E:74:3A:D6:C2:DD:FD:D1:18",
+        "9B:BD:73:B7:E1:44:5D:5C:1D:6E:20:26:20:CB:65:F2:FB:98:A7:BE:76:3E:CF:B1:C4:F5:08:44:BA:EE:5B:51"
+      ]
+    }
+  }
+]

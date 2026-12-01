@@ -1,0 +1,162 @@
+{
+  "categories": [
+    {
+      "id": "screen-time",
+      "label": "Bildschirmzeit & Spiele",
+      "emoji": "🎮",
+      "suggestions": [
+        { "title": "30 Minuten extra Bildschirmzeit", "description": "30 zusätzliche Minuten für Spiele, YouTube oder Tablet, zusätzlich zum täglichen Limit.", "price_lemo": 10 },
+        { "title": "1 Stunde extra Bildschirmzeit", "description": "Eine volle Stunde zusätzliche Bildschirmzeit für Spiele, Videos oder Apps.", "price_lemo": 18 },
+        { "title": "Einen Film auf Netflix aussuchen", "description": "Such dir einen Film auf Netflix oder Streaming aus. Deine Wahl!", "price_lemo": 12 },
+        { "title": "Ein neues Videospiel spielen", "description": "Ein neues Spiel herunterladen oder ein Spiel ausprobieren, das du schon immer spielen wolltest.", "price_lemo": 30 },
+        { "title": "Gaming-Session mit einem Elternteil", "description": "Spiele 30 Minuten lang ein Videospiel zusammen mit Mama oder Papa.", "price_lemo": 15 },
+        { "title": "Aufbleiben für einen Filmabend", "description": "Länger aufbleiben, um einen Film deiner Wahl zu schauen.", "price_lemo": 20 },
+        { "title": "Eine Stunde extra YouTube schauen", "description": "Eine zusätzliche Stunde YouTube: deine Lieblingskanäle.", "price_lemo": 12 },
+        { "title": "Unbegrenzte Bildschirmzeit für einen Tag", "description": "Ein ganzer Tag ohne Bildschirmzeit-Limit (im Rahmen des Vernünftigen).", "price_lemo": 40 },
+        { "title": "Eine neue App herunterladen", "description": "Such dir eine neue App oder ein Spiel zum Herunterladen auf deinem Gerät aus.", "price_lemo": 15 },
+        { "title": "TV-Fernbedienung für den Abend", "description": "Du hast die Fernbedienung für den ganzen Abend. Deine Sendungen!", "price_lemo": 10 }
+      ]
+    },
+    {
+      "id": "family-time",
+      "label": "Familienaktivitäten",
+      "emoji": "👨‍👩‍👧‍👦",
+      "suggestions": [
+        { "title": "Familien-Filmabend", "description": "Such den Film, die Snacks und die Sitzplätze aus: ein richtiger Kinoabend zu Hause, Handys weg.", "price_lemo": 15 },
+        { "title": "Einzelzeit mit Mama oder Papa", "description": "Ein bis zwei Stunden nur zu zweit: Eis essen, spazieren gehen oder ins Café. Du entscheidest.", "price_lemo": 25 },
+        { "title": "Brettspielabend", "description": "Die ganze Familie spielt ein Brettspiel, das du aussuchst. Du darfst anfangen!", "price_lemo": 12 },
+        { "title": "Ich wähle die Wochenend-Aktivität", "description": "Du entscheidest, was die Familie einen halben Tag lang macht: Park, Wanderung, Schwimmbad oder mehr.", "price_lemo": 35 },
+        { "title": "Zusammen Abendessen kochen", "description": "Such dir ein Rezept aus und koche zusammen mit einem Elternteil. Dein Menü!", "price_lemo": 15 },
+        { "title": "Familien-Picknick", "description": "Plane ein Familien-Picknick im Park oder an deinem Lieblingsort und los geht's.", "price_lemo": 20 },
+        { "title": "Familien-Fahrradtour", "description": "Macht eine Fahrradtour als Familie zu einem tollen Ziel.", "price_lemo": 15 },
+        { "title": "Zusammen etwas bauen", "description": "Baue ein LEGO-Set, Modell oder Bastelprojekt zusammen mit einem Elternteil.", "price_lemo": 15 },
+        { "title": "Zelten im Garten", "description": "Bau ein Zelt im Garten auf und schlafe unter den Sternen.", "price_lemo": 25 },
+        { "title": "Tanzparty zu Hause", "description": "Musik an und Familien-Tanzparty im Wohnzimmer!", "price_lemo": 8 }
+      ]
+    },
+    {
+      "id": "treats",
+      "label": "Leckereien & Essen",
+      "emoji": "🍦",
+      "suggestions": [
+        { "title": "Eis essen gehen", "description": "Auf einen Eisbecher. Such dir eine beliebige Sorte aus.", "price_lemo": 12 },
+        { "title": "Abendessen für die Familie aussuchen", "description": "Du bestimmst, was die Familie heute Abend isst.", "price_lemo": 15 },
+        { "title": "Kekse oder Kuchen backen", "description": "Backe deine Lieblingskekse, einen Kuchen oder eine Leckerei zusammen mit einem Elternteil.", "price_lemo": 12 },
+        { "title": "Fast-Food-Mahlzeit", "description": "Essen gehen bei deinem Lieblings-Fast-Food-Restaurant.", "price_lemo": 18 },
+        { "title": "Besonderes Frühstück im Bett", "description": "Ein Elternteil macht dir ein besonderes Frühstück und bringt es dir ans Bett.", "price_lemo": 15 },
+        { "title": "Pizza-selber-machen-Abend", "description": "Mach deine eigene Pizza mit all deinen Lieblingsbelägen.", "price_lemo": 15 },
+        { "title": "Smoothie deiner Wahl", "description": "Mixe deinen Traum-Smoothie mit beliebigen Früchten und Zutaten.", "price_lemo": 8 },
+        { "title": "Heiße Schokolade mit Marshmallows", "description": "Eine gemütliche heiße Schokolade mit extra Marshmallows und Sahne.", "price_lemo": 6 },
+        { "title": "Einen Snack im Laden aussuchen", "description": "Such dir einen beliebigen Snack im Supermarkt aus.", "price_lemo": 8 },
+        { "title": "Pfannkuchen-Frühstück", "description": "Aufwachen mit einem besonderen Pfannkuchen-Frühstück mit Belag deiner Wahl.", "price_lemo": 10 }
+      ]
+    },
+    {
+      "id": "bedtime",
+      "label": "Schlafenszeit & Zeitplan",
+      "emoji": "🌙",
+      "suggestions": [
+        { "title": "Später ins Bett (+30 Min)", "description": "An einem ausgewählten Tag 30 Minuten später ins Bett, mit einer Geschichte oder einem gemütlichen Gespräch.", "price_lemo": 10 },
+        { "title": "Später ins Bett (+1 Stunde)", "description": "Eine volle Stunde länger aufbleiben als üblich.", "price_lemo": 18 },
+        { "title": "Pyjama-Tag zu Hause", "description": "Den ganzen Tag im Pyjama verbringen. Kein Umziehen nötig!", "price_lemo": 8 },
+        { "title": "Ausschlafen an einem Schultag", "description": "Keinen Wecker und ein bisschen ausschlafen an einem Schulmorgen (wenn möglich).", "price_lemo": 20 },
+        { "title": "Gute-Nacht-Geschichte aussuchen", "description": "Such dir ein beliebiges Buch für die Gute-Nacht-Geschichte aus, auch ein langes.", "price_lemo": 5 },
+        { "title": "Höhlen-Übernachtung im Wohnzimmer", "description": "Baue eine Deckenhöhle und schlafe eine Nacht im Wohnzimmer.", "price_lemo": 15 },
+        { "title": "Keine Aufgaben für einen Tag", "description": "Einen Tag frei von allen üblichen Haushaltsaufgaben.", "price_lemo": 15 },
+        { "title": "Eine Hausaufgaben-Sitzung auslassen", "description": "Einen Abend keine Hausaufgaben (mit Zustimmung der Eltern zum Zeitpunkt).", "price_lemo": 20 },
+        { "title": "Gemütlicher Morgen: kein Stress", "description": "Ein langsamer, entspannter Morgen ohne Hetze oder Druck.", "price_lemo": 10 },
+        { "title": "Frühstück im Pyjama mit Zeichentrickfilmen", "description": "Frühstücke im Schlafanzug und schau dabei deine Lieblingssendung.", "price_lemo": 8 }
+      ]
+    },
+    {
+      "id": "outings",
+      "label": "Ausflüge & Abenteuer",
+      "emoji": "🎢",
+      "suggestions": [
+        { "title": "Ausflug zum Spielplatz", "description": "Ein besonderer Ausflug zu deinem Lieblingsspielplatz oder Park.", "price_lemo": 10 },
+        { "title": "Besuch im Trampolinpark", "description": "Eine Stunde hüpfen im Trampolinpark.", "price_lemo": 30 },
+        { "title": "Kinobesuch", "description": "Einen Film im Kino schauen, mit Popcorn.", "price_lemo": 30 },
+        { "title": "Bowling-Ausflug", "description": "Bowling spielen als Familie oder mit einem Freund.", "price_lemo": 25 },
+        { "title": "Zoo- oder Aquarium-Besuch", "description": "Besuche den Zoo, das Aquarium oder den Tierpark.", "price_lemo": 35 },
+        { "title": "Schwimmbad-Ausflug", "description": "Ab ins Schwimmbad oder zum Wasserpark.", "price_lemo": 20 },
+        { "title": "Museumsbesuch", "description": "Erkunde ein cooles Museum: Naturwissenschaft, Geschichte oder Kunst.", "price_lemo": 20 },
+        { "title": "Kartfahren", "description": "Kartfahren auf einer Indoor- oder Outdoor-Strecke.", "price_lemo": 35 },
+        { "title": "Radtour zu einem neuen Ort", "description": "Fahr mit dem Fahrrad an einen Ort, an dem du noch nie warst.", "price_lemo": 15 },
+        { "title": "Natur-Wanderabenteuer", "description": "Geh auf eine Naturwanderung und erkunde Wege, Flüsse oder Wälder.", "price_lemo": 15 }
+      ]
+    },
+    {
+      "id": "privileges",
+      "label": "Besondere Privilegien",
+      "emoji": "👑",
+      "suggestions": [
+        { "title": "Eine Stunde lang der Boss sein", "description": "Du hast eine Stunde das Sagen: Bestimme die Aktivitäten für die ganze Familie.", "price_lemo": 25 },
+        { "title": "Einen Freund zur Übernachtung einladen", "description": "Ein Freund oder eine Freundin darf bei dir übernachten.", "price_lemo": 30 },
+        { "title": "Einen Freund zum Spielen einladen", "description": "Ein Freund oder eine Freundin kommt zum Spielen am Nachmittag vorbei.", "price_lemo": 15 },
+        { "title": "Dein Zimmer umdekorieren", "description": "Such dir eine kleine Deko-Änderung für dein Zimmer aus: Poster, Lichterkette usw.", "price_lemo": 20 },
+        { "title": "Familienmusik aussuchen", "description": "Deine Playlist läuft im Auto oder zu Hause, den ganzen Tag.", "price_lemo": 8 },
+        { "title": "Auf dem Beifahrersitz sitzen", "description": "Einmal auf dem Beifahrersitz mitfahren (wenn altersgemäß).", "price_lemo": 8 },
+        { "title": "Eine Aufgabe überspringen", "description": "Überspringe eine bestimmte Aufgabe deiner Wahl. Jemand anderes macht sie.", "price_lemo": 10 },
+        { "title": "Das Restaurant aussuchen", "description": "Beim Essengehen bestimmst du das Restaurant.", "price_lemo": 15 },
+        { "title": "Extra Taschengeld-Bonus", "description": "Bekomme einen kleinen zusätzlichen Taschengeld-Bonus.", "price_lemo": 25 },
+        { "title": "Das Haustier für einen Tag umbenennen", "description": "Gib dem Familienhaustier einen lustigen Spitznamen für den ganzen Tag.", "price_lemo": 5 }
+      ]
+    },
+    {
+      "id": "shopping",
+      "label": "Einkaufen & Geschenke",
+      "emoji": "🛍️",
+      "suggestions": [
+        { "title": "Kleines Spielzeug oder Buch", "description": "Such dir ein kleines Spielzeug, Buch oder einen Artikel im Laden aus.", "price_lemo": 25 },
+        { "title": "Neue Sticker oder Bastelsachen", "description": "Neue Sticker, Stifte, Buntstifte oder Bastelmaterial bekommen.", "price_lemo": 15 },
+        { "title": "Neues Kleidungsstück", "description": "Such dir ein neues T-Shirt, eine Mütze oder ein Accessoire aus.", "price_lemo": 30 },
+        { "title": "Comic oder Zeitschrift", "description": "Such dir ein neues Comic-Heft oder eine Zeitschrift aus.", "price_lemo": 12 },
+        { "title": "Sammelkarten-Packung", "description": "Hol dir eine Packung deiner Lieblings-Sammelkarten: Pokémon usw.", "price_lemo": 12 },
+        { "title": "Kleines LEGO-Set", "description": "Such dir ein kleines LEGO-Set zum Bauen aus.", "price_lemo": 30 },
+        { "title": "Neues Haar-Accessoire", "description": "Such dir ein neues Haarband, eine Spange oder ein Haar-Accessoire aus.", "price_lemo": 10 },
+        { "title": "Online-Einkauf aussuchen", "description": "Such dir einen kleinen Artikel zum Online-Bestellen aus (innerhalb eines Budgets).", "price_lemo": 30 },
+        { "title": "Etwas personalisieren lassen", "description": "Lass einen Sticker, eine Handyhülle oder einen Artikel mit deinem Namen personalisieren.", "price_lemo": 20 },
+        { "title": "Geheimes Überraschungsgeschenk", "description": "Ein Elternteil sucht ein Überraschungsgeschenk für dich aus. Geheimnis!", "price_lemo": 20 }
+      ]
+    },
+    {
+      "id": "big-rewards",
+      "label": "Große Belohnungen",
+      "emoji": "🌟",
+      "suggestions": [
+        { "title": "Freizeitpark-Besuch", "description": "Ein Ausflug in einen Freizeitpark oder Vergnügungspark, das ganz große Erlebnis!", "price_lemo": 80 },
+        { "title": "Konzert- oder Show-Karten", "description": "Besuche ein Konzert, eine Show oder eine Live-Aufführung.", "price_lemo": 70 },
+        { "title": "Neues Videospiel", "description": "Bekomme ein brandneues Videospiel deiner Wahl.", "price_lemo": 50 },
+        { "title": "Übernachtungsparty", "description": "Veranstalte eine Übernachtungsparty mit mehreren Freunden.", "price_lemo": 50 },
+        { "title": "Geburtstagsfeier-Upgrade", "description": "Eine besonders tolle Ergänzung zu deiner Geburtstagsfeier.", "price_lemo": 60 },
+        { "title": "Neue Sportausrüstung", "description": "Neue Sportausrüstung bekommen: Ball, Schläger, Skates oder andere Ausrüstung.", "price_lemo": 50 },
+        { "title": "Escape-Room-Besuch", "description": "Einen Escape Room mit Familie oder Freunden meistern.", "price_lemo": 40 },
+        { "title": "Fotoshooting", "description": "Ein lustiges Fotoshooting: verkleiden und coole Fotos machen.", "price_lemo": 35 },
+        { "title": "Zimmer umgestalten (groß)", "description": "Eine größere Zimmer-Umgestaltung: neue Bettwäsche, Wanddeko oder Regale.", "price_lemo": 60 },
+        { "title": "Einen besonderen Tagesausflug planen", "description": "Plane einen ganztägigen Ausflug an einen Ort deiner Wahl und los geht's.", "price_lemo": 50 }
+      ]
+    },
+    {
+      "id": "dream-big",
+      "label": "Große Träume",
+      "emoji": "🏰",
+      "suggestions": [
+        { "title": "Disneyland-Reise", "description": "Der ultimative Traum: eine Reise ins Disneyland oder Disney World!", "price_lemo": 500 },
+        { "title": "Strandurlaub", "description": "Ein Familienurlaub an einem sonnigen Strand: Teneriffa, Mallorca oder Kreta.", "price_lemo": 400 },
+        { "title": "Ein Haustier bekommen", "description": "Verdiene dir die Verantwortung und Freude, dein eigenes Haustier zu bekommen.", "price_lemo": 500 },
+        { "title": "Neues Fahrrad", "description": "Ein brandneues Fahrrad deiner Wahl.", "price_lemo": 200 },
+        { "title": "Tablet oder E-Reader", "description": "Dein eigenes Tablet oder E-Reader für Spiele, Bücher und Lernen.", "price_lemo": 300 },
+        { "title": "Trampolin für den Garten", "description": "Ein großes Trampolin für den Garten. Den ganzen Tag hüpfen!", "price_lemo": 250 },
+        { "title": "Wasserpark-Besuch", "description": "Ein Besuch in einem großen Wasserpark mit Rutschen und Wellenbecken.", "price_lemo": 150 },
+        { "title": "Ski- oder Snowboard-Trip", "description": "Ab auf die Piste: ein Wochenend-Ski- oder Snowboard-Abenteuer.", "price_lemo": 350 },
+        { "title": "Spielkonsole", "description": "Eine neue Spielkonsole: PlayStation, Nintendo Switch oder Xbox.", "price_lemo": 500 },
+        { "title": "Zimmer-Komplett-Umgestaltung", "description": "Komplette Zimmer-Verwandlung: neue Möbel, Farbe, Dekoration, alles!", "price_lemo": 300 },
+        { "title": "Sommercamp", "description": "Eine Woche im Sommercamp: Abenteuer, neue Freunde und unvergessliche Erinnerungen.", "price_lemo": 350 },
+        { "title": "VIP-Konzertkarten", "description": "VIP- oder erste-Reihe-Karten, um deinen Lieblingskünstler live zu sehen.", "price_lemo": 250 },
+        { "title": "LEGO Mega-Set", "description": "Eines dieser riesigen LEGO-Sets: Star Wars, Technic oder Creator Expert.", "price_lemo": 200 },
+        { "title": "Camping-Abenteuer", "description": "Ein Familien-Campingtrip mit Lagerfeuer, Marshmallows und Sternegucken.", "price_lemo": 150 },
+        { "title": "Zoo- oder Safari-Ausflug", "description": "Einen großen Zoo besuchen oder ein echtes Safari-Erlebnis machen.", "price_lemo": 200 }
+      ]
+    }
+  ]
+}

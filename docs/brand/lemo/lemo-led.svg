@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="48" height="48" shape-rendering="crispEdges">
+  <title>Lemo (LED)</title>
+  <path fill="#FFD94D" d="M4 4h4v1h-4zM2 5h2v1h-2zM6 5h4v1h-4zM1 6h2v1h-2zM4 6h7v1h-7zM0 7h12v1h-12zM1 8h9v1h-9zM2 9h6v1h-6z"/>
+  <path fill="#F2B528" d="M10 8h1v1h-1zM8 9h2v1h-2zM4 10h4v1h-4z"/>
+  <path fill="#FFF6CC" d="M4 5h2v1h-2zM3 6h1v1h-1z"/>
+  <path fill="#6FE3A6" d="M9 2h2v1h-2zM8 3h3v1h-3zM8 4h1v1h-1z"/>
+</svg>

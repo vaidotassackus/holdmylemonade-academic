@@ -1,0 +1,35 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "QVL663VT5Q.com.holdmylemonade.app",
+        "paths": [
+          "/auth/webview/consume",
+          "/magic-link/consume",
+          "/app",
+          "/app/*",
+          "/dashboard",
+          "/dashboard/*",
+          "/goals",
+          "/goals/*",
+          "/awards",
+          "/awards/*",
+          "/settings",
+          "/settings/*",
+          "/challenges",
+          "/challenges/*",
+          "/premium",
+          "/premium/*",
+          "/family",
+          "/family/*"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "QVL663VT5Q.com.holdmylemonade.app"
+    ]
+  }
+}

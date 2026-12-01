@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HML kryptys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Gabarito:wght@400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Layout: quiet page chrome, one row per direction (reasoning left, the same kid screen right). */
+:root {
+    --bg: #FBFAF6;
+    --ink: #1F2430;
+    --muted: #6B7080;
+    --line: #E6E2D6;
+    --soft: #F3F1EA;
+    --accent: #8A6A00;
+    --sans: "Instrument Sans", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, Menlo, monospace;
+    color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #14161B;
+        --ink: #ECEBE6;
+        --muted: #A2A6B0;
+        --line: #2A2D35;
+        --soft: #1C1F26;
+        --accent: #F1D66C;
+        color-scheme: dark;
+    }
+}
+:root[data-theme="dark"] {
+    --bg: #14161B;
+    --ink: #ECEBE6;
+    --muted: #A2A6B0;
+    --line: #2A2D35;
+    --soft: #1C1F26;
+    --accent: #F1D66C;
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; font-weight: 400; text-wrap: balance; }
+p { margin: 0; }
+.label { font: 500 13px/1.3 var(--mono); font-variant-caps: all-small-caps; letter-spacing: .04em; color: var(--muted); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+header.top { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+header.top h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 14px 0 22px; max-width: 16ch; }
+header.top .lead { font-size: 19px; color: var(--muted); max-width: 60ch; }
+.critique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+.critique div { display: grid; gap: 6px; align-content: start; }
+.critique p { color: var(--muted); font-size: 15px; }
+
+.dir { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; padding: 72px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.dir-text { display: grid; gap: 22px; }
+.dir-text h2 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; }
+.dir-text .ref { font-size: 15px; color: var(--muted); }
+.dir-text .ref a { color: var(--ink); }
+.dir-text .fact { font-size: 17px; max-width: 58ch; }
+.spec { display: grid; grid-template-columns: 120px 1fr; gap: 10px 20px; margin: 0; font-size: 15px; }
+.spec dt { font: 500 13px/1.5 var(--mono); font-variant-caps: all-small-caps; letter-spacing: .04em; color: var(--muted); padding-top: 1px; }
+.spec dd { margin: 0; }
+.pal { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pal i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
+.pal span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.verdict div { display: grid; gap: 4px; align-content: start; }
+.verdict p { font-size: 15px; color: var(--muted); }
+
+.mock { width: 360px; max-width: 100%; border-radius: 34px; overflow: hidden; position: relative; }
+.m3, .m4, .m6 { border: 1px solid #E7E2D3; }
+.mock svg { display: block; }
+
+/* 1 · Things 3 */
+.m1 { background: #FFFFFF; color: #1D1D1F; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; padding: 40px 28px 34px; border: 1px solid #ECECEC; }
+.m1-head { display: flex; align-items: center; gap: 10px; }
+.m1-head svg { width: 28px; height: 28px; color: #E8B400; }
+.m1 h4 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.m1-sub { color: #8E8E93; font-size: 15px; margin: 4px 0 26px 38px; }
+.m1-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.m1-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: center; font-size: 16px; }
+.m1-list em { font-style: normal; color: #8E8E93; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cb1 { width: 19px; height: 19px; border: 1.5px solid #C7C7CC; border-radius: 5px; }
+.m1-list .done { color: #A1A1A6; }
+.m1-list .done .cb1 { background: #A1A1A6; border-color: #A1A1A6; display: grid; place-items: center; }
+.m1-list .done .cb1::after { content: ""; width: 9px; height: 5px; border: 2px solid #FFFFFF; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.m1-sec { margin-top: 34px; font-size: 15px; font-weight: 700; color: #1D1D1F; padding-bottom: 8px; border-bottom: 1px solid #F0F0F0; }
+.m1-row { display: flex; justify-content: space-between; font-size: 15px; margin-top: 12px; }
+.m1-row em { font-style: normal; color: #8E8E93; font-variant-numeric: tabular-nums; }
+.m1-bar { height: 3px; background: #F0F0F2; border-radius: 2px; margin-top: 10px; }
+.m1-bar i { display: block; height: 100%; width: 64%; background: #1D1D1F; border-radius: 2px; }
+
+/* 2 · Cash App */
+.m2 { background: #FFD23F; color: #111111; font-family: "Archivo", sans-serif; padding: 36px 0 0; }
+.m2-top { padding: 0 26px; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+.m2-num { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-stretch: 125%; font-size: 112px; line-height: 1; letter-spacing: -0.04em; padding: 34px 0 26px; font-variant-numeric: tabular-nums; }
+.m2-num svg { width: 64px; height: 64px; color: #111111; }
+.m2-btns { display: flex; gap: 10px; padding: 0 26px 28px; }
+.m2-btns span { flex: 1; text-align: center; padding: 14px 0; border-radius: 999px; font-weight: 700; font-size: 15px; background: #111111; color: #FFD23F; }
+.m2-btns span + span { background: rgba(17,17,17,.08); color: #111111; }
+.m2-sheet { background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 22px 26px 30px; display: grid; gap: 16px; }
+.m2-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; }
+.m2-row b { font-weight: 600; }
+.m2-row small { display: block; font-size: 13px; color: #6B6B6B; font-weight: 400; }
+.m2-row span { font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.m2-row.done b { color: #6B6B6B; font-weight: 400; }
+
+/* 3 · Yoto */
+.m3 { background: #F6F4EF; color: #111111; font-family: "Bricolage Grotesque", sans-serif; padding: 30px 22px 26px; display: grid; gap: 14px; }
+.m3-player { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
+.m3-screen { width: 150px; height: 150px; border-radius: 34px; background-color: #111111; background-image: radial-gradient(circle, #2A2A2A 1.1px, transparent 1.3px); background-size: 9.4px 9.4px; background-position: 4px 4px; display: grid; place-items: center; }
+.m3-screen svg { width: 96px; height: 96px; }
+.m3-bal b { display: block; font-size: 64px; line-height: .95; font-weight: 800; letter-spacing: -0.03em; }
+.m3-bal span { font-size: 16px; font-weight: 600; }
+.m3-card { border-radius: 18px; padding: 16px 18px; color: #FFFFFF; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.m3-card b { font-weight: 800; }
+.m3-card.sky { background: #3D7BF7; }
+.m3-card.berry { background: #F0567A; }
+.m3-card.mint { background: #22A86E; }
+.m3-card.done { opacity: .55; }
+.m3-save { display: grid; gap: 8px; padding-top: 4px; font-size: 15px; font-weight: 600; }
+.m3-px { display: flex; gap: 4px; }
+.m3-px i { flex: 1; height: 12px; background: #DEDAD1; }
+.m3-px i.on { background: #111111; }
+
+/* 4 · Monzo */
+.m4 { background: #FBF7F0; color: #14233C; font-family: "Schibsted Grotesk", sans-serif; padding: 32px 24px 30px; display: grid; gap: 18px; }
+.m4-hi { font-family: "Gabarito", sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+.m4-card { background: #FFD23F; border-radius: 22px; padding: 20px 22px; display: grid; gap: 4px; }
+.m4-card .lbl { font-weight: 600; font-size: 14px; }
+.m4-num { display: flex; align-items: center; gap: 8px; font-family: "Gabarito", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.m4-num svg { width: 40px; height: 40px; color: #14233C; }
+.m4-card small { font-size: 14px; }
+.m4 h4 { font-family: "Gabarito", sans-serif; font-weight: 700; font-size: 19px; margin-top: 4px; }
+.m4-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.m4-list li { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; font-size: 16px; }
+.m4-list li i { width: 36px; height: 36px; border-radius: 50%; background: #EFE7D6; display: grid; place-items: center; }
+.m4-list li i svg { width: 18px; height: 18px; color: #14233C; }
+.m4-list small { display: block; color: #5D6778; font-size: 13px; }
+.m4-list b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.m4-note { font-size: 15px; color: #5D6778; }
+
+/* 5 · Teenage Engineering */
+.m5 { background: #E8E8E4; color: #111111; font-family: "IBM Plex Mono", monospace; padding: 22px 18px 24px; display: grid; gap: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+.m5-bar { display: flex; justify-content: space-between; padding: 0 2px 6px; font-weight: 500; }
+.m5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.m5-cell { background: #FFFFFF; border-radius: 6px; padding: 10px 12px 12px; display: grid; gap: 6px; position: relative; }
+.m5-cell.big { grid-column: span 2; grid-template-columns: 1fr auto; align-items: end; }
+.m5-cell label { color: #6E6E6A; font-size: 11px; grid-column: 1 / -1; }
+.m5-num { font-size: 64px; line-height: .9; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.m5-num.s { font-size: 30px; }
+.m5-cell svg { width: 54px; height: 54px; color: #111111; }
+.m5-led { position: absolute; top: 12px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #FFC400; box-shadow: 0 0 0 2px rgba(255,196,0,.25); }
+.m5-list { list-style: none; margin: 0; padding: 0; background: #FFFFFF; border-radius: 6px; }
+.m5-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 11px 12px; border-top: 1px solid #ECECE8; align-items: center; }
+.m5-list li:first-child { border-top: 0; }
+.m5-list li i { width: 10px; height: 10px; border: 1.5px solid #111111; border-radius: 2px; }
+.m5-list li.on i { background: #FFC400; border-color: #111111; }
+.m5-list li.on span { color: #8A8A85; text-decoration: line-through; }
+.m5-seg { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; background: #FFFFFF; border-radius: 6px; padding: 10px 12px 8px; }
+.m5-seg i { height: 14px; background: #E8E8E4; }
+.m5-seg i.on { background: #111111; }
+.m5-seg label { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 6px; color: #6E6E6A; font-size: 11px; }
+
+/* 6 · KLUONAS method */
+.m6 { background: #FBFAF3; color: #232E42; font-family: "Instrument Sans", sans-serif; padding: 40px 28px 32px; display: grid; gap: 0; }
+.m6 .eb { font: 500 13px/1.3 "DM Mono", monospace; font-variant-caps: all-small-caps; letter-spacing: .05em; color: #6B7180; }
+.m6 h4 { font-size: 34px; font-weight: 400; letter-spacing: -0.025em; margin: 8px 0 22px; }
+.m6-bal { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+.m6-bal svg { width: 52px; height: 52px; color: #232E42; }
+.m6-bal b { font-size: 56px; line-height: 1; font-weight: 400; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.m6-bal span { font: 500 14px/1 "DM Mono", monospace; font-variant-caps: all-small-caps; letter-spacing: .05em; color: #6B7180; align-self: flex-end; padding-bottom: 8px; }
+.m6-list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 16px; }
+.m6-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; font-size: 16px; }
+.m6-list i { width: 20px; height: 20px; border: 1.5px solid #232E42; border-radius: 50%; display: grid; place-items: center; }
+.m6-list .done { color: #8A8F9A; }
+.m6-list .done i { background: #232E42; }
+.m6-list .done i::after { content: ""; width: 8px; height: 4px; border: 1.5px solid #FBFAF3; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.m6-list em { font: 400 14px/1 "DM Mono", monospace; font-style: normal; color: #6B7180; }
+.m6-reward { background: #F5E9B4; border-radius: 8px; padding: 16px 18px 18px; display: grid; gap: 6px; }
+.m6-reward b { font-weight: 400; font-size: 18px; letter-spacing: -0.01em; }
+.m6-line { height: 1.5px; background: rgba(35,46,66,.18); margin-top: 8px; }
+.m6-line i { display: block; height: 100%; width: 64%; background: #232E42; }
+.m6-btn { margin-top: 24px; justify-self: start; background: #232E42; color: #FBFAF3; border-radius: 20px; padding: 11px 20px; font: 500 15px/1 "DM Mono", monospace; font-variant-caps: all-small-caps; letter-spacing: .05em; }
+
+/* Marks strip */
+.marks { padding: 72px 0; border-bottom: 1px solid var(--line); display: grid; gap: 28px; }
+.marks h2, .rec h2 { font-size: 34px; letter-spacing: -0.02em; line-height: 1.1; }
+.mark-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.mk { display: grid; gap: 10px; align-content: start; }
+.mk .tiles { display: grid; grid-template-rows: auto auto; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.mk .t { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px 8px; }
+.mk .t.l { background: #FFFFFF; color: #232E42; }
+.mk .t.d { background: #14161B; color: #F1EFE8; }
+.mk .t svg:nth-child(1) { width: 16px; height: 16px; }
+.mk .t svg:nth-child(2) { width: 24px; height: 24px; }
+.mk .t svg:nth-child(3) { width: 48px; height: 48px; }
+.mk b { font-weight: 600; font-size: 15px; }
+.mk p { font-size: 14px; color: var(--muted); }
+
+.rec { padding: 72px 0 96px; display: grid; gap: 24px; }
+.rec .big { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; letter-spacing: -0.01em; max-width: 44ch; }
+.rec ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; max-width: 70ch; }
+.rec .avoid { color: var(--muted); font-size: 15px; max-width: 70ch; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 980px) {
+    .dir { grid-template-columns: 1fr; gap: 36px; }
+    .mark-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .critique { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .verdict, .spec { grid-template-columns: 1fr; }
+    .spec dt { padding-top: 8px; }
+    .mark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mock { width: 100%; }
+    .m2-num { font-size: 88px; }
+    .m3-player { grid-template-columns: 120px 1fr; }
+    .m3-screen { width: 120px; height: 120px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="mk-line" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path transform="rotate(-45 12 12) translate(12 12) scale(.86) translate(-12 -12)" d="M2 12C2.9 11.7 3.6 11 4.2 10.1C5.8 7.6 8.7 6.2 12 6.2C15.3 6.2 18.2 7.6 19.8 10.1C20.4 11 21.1 11.7 22 12C21.1 12.3 20.4 13 19.8 13.9C18.2 16.4 15.3 17.8 12 17.8C8.7 17.8 5.8 16.4 4.2 13.9C3.6 13 2.9 12.3 2 12Z"/>
+                <path d="M17.6 6.4C18.2 4.6 19.6 3.6 21.4 3.5"/>
+            </g>
+        </symbol>
+        <symbol id="mk-blob" viewBox="0 0 24 24">
+            <ellipse cx="13.2" cy="13.4" rx="8.4" ry="6.2" transform="rotate(-45 13.2 13.4)" fill="#F1D66C"/>
+            <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path transform="rotate(-45 12 12) translate(12 12) scale(.86) translate(-12 -12)" d="M2 12C2.9 11.7 3.6 11 4.2 10.1C5.8 7.6 8.7 6.2 12 6.2C15.3 6.2 18.2 7.6 19.8 10.1C20.4 11 21.1 11.7 22 12C21.1 12.3 20.4 13 19.8 13.9C18.2 16.4 15.3 17.8 12 17.8C8.7 17.8 5.8 16.4 4.2 13.9C3.6 13 2.9 12.3 2 12Z"/>
+                <path d="M17.6 6.4C18.2 4.6 19.6 3.6 21.4 3.5"/>
+            </g>
+        </symbol>
+        <symbol id="mk-sil" viewBox="0 0 24 24">
+            <path fill="currentColor" transform="rotate(-45 12 12) translate(12 12) scale(.94) translate(-12 -12)" d="M1.4 12C2.7 11.8 3.6 11.2 4.3 10.2C5.9 7.7 8.8 6.2 12 6.2C15.2 6.2 18.1 7.7 19.7 10.2C20.4 11.2 21.3 11.8 22.6 12C21.3 12.2 20.4 12.8 19.7 13.8C18.1 16.3 15.2 17.8 12 17.8C8.8 17.8 5.9 16.3 4.3 13.8C3.6 12.8 2.7 12.2 1.4 12Z"/>
+        </symbol>
+        <symbol id="mk-leaf" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M3.5 20.5A11 11 0 0 1 17.6 6.4A11 11 0 0 1 3.5 20.5Z"/>
+            <path fill="currentColor" d="M19.2 4.8C19.9 2.9 21.2 2.1 22.6 2C22.5 3.6 21.6 4.8 19.2 4.8Z"/>
+        </symbol>
+        <symbol id="mk-slice" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9.25"/>
+                <path d="M12 5.5v13M6.37 8.75l11.26 6.5M6.37 15.25l11.26-6.5"/>
+            </g>
+        </symbol>
+        <symbol id="mk-pix" viewBox="0 0 24 24" shape-rendering="crispEdges">
+            <g fill="#38B26A"><rect x="16" y="3" width="4" height="2"/><rect x="14" y="5" width="4" height="2"/></g>
+            <g fill="#F2C200">
+                <rect x="8" y="7" width="10" height="2"/>
+                <rect x="4" y="9" width="4" height="2"/><rect x="10" y="9" width="12" height="2"/>
+                <rect x="2" y="11" width="4" height="2"/><rect x="8" y="11" width="16" height="2"/>
+                <rect x="0" y="13" width="24" height="2"/>
+                <rect x="2" y="15" width="22" height="2"/>
+                <rect x="4" y="17" width="18" height="2"/>
+                <rect x="8" y="19" width="10" height="2"/>
+            </g>
+            <g fill="#FFF3B0"><rect x="8" y="9" width="2" height="2"/><rect x="6" y="11" width="2" height="2"/></g>
+        </symbol>
+    </defs>
+</svg>
+
+<header class="top">
+    <div class="wrap">
+        <div class="label">Brandbook v3 juodraštis · kryptys palyginimui · 2026-11-05</div>
+        <h1>Šešios realios sistemos, nuo kurių galima atsispirti</h1>
+        <p class="lead">Kiekviena kryptis remiasi tikra, gerai išdirbta sistema. Dešinėje visur tas pats vaiko ekranas: šiandienos tikslai, Lemo balansas ir taupymas apdovanojimui. Taip matosi, kas iš tikrųjų keičiasi.</p>
+        <div class="critique">
+            <div><div class="label">Kodėl v2 atrodė numatytai</div><p>Figtree, Tailwind gintaro gradientai, 16 px kampai ir rėmeliai visur. Tai bet kurio SaaS šablonas, ne HML.</p></div>
+            <div><div class="label">Citrina</div><p>Iliustruota, su kontūru, blizgesiu ir lapeliu: emoji stilius, tik perpieštas. Minimaliai sistemai ženklas turi būti glifas, ne paveikslėlis.</p></div>
+            <div><div class="label">Spalvos</div><p>Per daug: citrina, gintaras, moneta, keturios būsenos, šeši vaikų gradientai. KLUONAS išsiverčia su dviem brando spalvomis.</p></div>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <section class="dir" id="ramus-sarasas">
+        <div class="dir-text">
+            <div class="label">01 · Ramus sąrašas</div>
+            <h2>Kaip Things 3: sąrašas, kuriame nieko nėra per daug</h2>
+            <p class="ref">Remiasi: <a href="https://culturedcode.com/things/">Things 3</a> (Cultured Code)</p>
+            <p class="fact">Dukart apdovanota Apple Design Award programėlė. Kūrėjai savo esme vadina paprastumą: viena spalva, daug baltos, jokių kortelių, o kokybė slypi judesyje ir mažose detalėse.</p>
+            <dl class="spec">
+                <dt>Šriftas</dt><dd>SF Pro iOS'e, sistemos šriftas web'e. Pavadinimai pusjuodžiai, viskas kita ramu.</dd>
+                <dt>Spalvos</dt><dd><div class="pal"><i style="background:#FFFFFF"></i><span>#FFFFFF</span><i style="background:#1D1D1F"></i><span>#1D1D1F</span><i style="background:#8E8E93"></i><span>#8E8E93</span><i style="background:#E8B400"></i><span>#E8B400</span></div></dd>
+                <dt>Lemo ženklas</dt><dd>Linijinė citrina SF Symbols storiu. Citrinos geltona tik „Šiandien“ ikonai.</dd>
+                <dt>Forma</dt><dd>Sąrašas be kortelių, kvadratiniai žymimieji langeliai, plona progreso linija.</dd>
+            </dl>
+            <div class="verdict">
+                <div><div class="label">Tinka, nes</div><p>HML esmė yra dienos tikslų sąrašas. Tėvams atrodo kaip rimtas įrankis.</p></div>
+                <div><div class="label">Rizika</div><p>Vaikui gali būti per sausa, Lemo tampa antraeiliu.</p></div>
+            </div>
+        </div>
+        <div class="mock m1" aria-label="Ramaus sąrašo maketas">
+            <div class="m1-head"><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg><h4>Šiandien</h4></div>
+            <p class="m1-sub">Turi 25 Lemo</p>
+            <ul class="m1-list">
+                <li class="done"><span class="cb1"></span>Perskaityti 15 puslapių<em>+5</em></li>
+                <li><span class="cb1"></span>Sutvarkyti kambarį<em>+10</em></li>
+                <li><span class="cb1"></span>Pavedžioti šunį<em>+3</em></li>
+            </ul>
+            <div class="m1-sec">Taupai</div>
+            <div class="m1-row">Šeimos žaidimų vakaras<em>32 iš 50</em></div>
+            <div class="m1-bar"><i></i></div>
+        </div>
+    </section>
+
+    <section class="dir" id="didelis-skaicius">
+        <div class="dir-text">
+            <div class="label">02 · Didelis skaičius</div>
+            <h2>Kaip Cash App: valiuta yra didžiausias dalykas ekrane</h2>
+            <p class="ref">Remiasi: <a href="https://cash.app">Cash App</a> (Block)</p>
+            <p class="fact">Savas šriftas Cash Sans, viena ryški spalva per visą ekraną ir pagrindinis ekranas, kuriame dominuoja viena suma. Prekės ženklas laikosi ant tipografijos, ne ant iliustracijų.</p>
+            <dl class="spec">
+                <dt>Šriftas</dt><dd>Archivo: išplėstas 800 skaičiams, įprastas 400 tekstui. Viena šeima, du pločiai.</dd>
+                <dt>Spalvos</dt><dd><div class="pal"><i style="background:#FFD23F"></i><span>#FFD23F</span><i style="background:#111111"></i><span>#111111</span><i style="background:#FFFFFF"></i><span>#FFFFFF</span></div></dd>
+                <dt>Lemo ženklas</dt><dd>Citrinos siluetas kaip valiutos simbolis, kaip $ ar €, tos pačios spalvos kaip skaičius.</dd>
+                <dt>Forma</dt><dd>Pilno pločio spalvos laukas, piliulės mygtukai, baltas lapas apačioje.</dd>
+            </dl>
+            <div class="verdict">
+                <div><div class="label">Tinka, nes</div><p>Lemo yra valiuta, o vaikas iš karto mato, kiek turi. Labai atpažįstama.</p></div>
+                <div><div class="label">Rizika</div><p>Daug geltonos pavargina. Tėvų ekranams reikia ramesnio režimo.</p></div>
+            </div>
+        </div>
+        <div class="mock m2" aria-label="Didelio skaičiaus maketas">
+            <div class="m2-top"><span>Tavo Lemo</span><span>Iki šeštadienio</span></div>
+            <div class="m2-num"><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg>25</div>
+            <div class="m2-btns"><span>Tikslai</span><span>Parduotuvė</span></div>
+            <div class="m2-sheet">
+                <div class="m2-row done"><b>Perskaityti 15 puslapių<small>Atlikta</small></b><span>+5</span></div>
+                <div class="m2-row"><b>Sutvarkyti kambarį</b><span>+10</span></div>
+                <div class="m2-row"><b>Pavedžioti šunį</b><span>+3</span></div>
+                <div class="m2-row"><b>Šeimos žaidimų vakaras<small>Taupai, liko 18</small></b><span>50</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dir" id="vaikiskas-pikselis">
+        <div class="dir-text">
+            <div class="label">03 · Vaikiškas pikselis</div>
+            <h2>Kaip Yoto: vaikams skirtas daiktas be maskotų</h2>
+            <p class="ref">Remiasi: <a href="https://www.pentagram.com/work/yoto">Yoto</a> (Pentagram)</p>
+            <p class="fact">Pentagram sukūrė grotuvą, identitetą, pakuotę ir programėlę. Ženklas veikia ir spaudoje, ir 16 x 16 pikselių ekrane, o kategorijas vaikai ir tėvai atskiria iš spalvos ir ikonos.</p>
+            <dl class="spec">
+                <dt>Šriftas</dt><dd>Bricolage Grotesque: šiek tiek keistas, žaismingas, bet tvarkingas.</dd>
+                <dt>Spalvos</dt><dd><div class="pal"><i style="background:#111111"></i><span>#111111</span><i style="background:#F6F4EF"></i><span>#F6F4EF</span><i style="background:#3D7BF7"></i><i style="background:#F0567A"></i><i style="background:#22A86E"></i><span>vaikų spalvos</span></div></dd>
+                <dt>Lemo ženklas</dt><dd>Pikselinė citrina 12 x 9 tinklelyje. Visos ikonos piešiamos tame pačiame tinklelyje.</dd>
+                <dt>Forma</dt><dd>Tikslai kaip storos spalvotos kortelės, juodas „ekranas“ balansui.</dd>
+            </dl>
+            <div class="verdict">
+                <div><div class="label">Tinka, nes</div><p>Vaikams žaidimiška be animacinių herojų. Pikselių tinklelis yra disciplina: ikonas lengva piešti nuosekliai.</p></div>
+                <div><div class="label">Rizika</div><p>Tėvams per žaislinė. Pikseliai blogai dera su ilgu tekstu ir nustatymais.</p></div>
+            </div>
+        </div>
+        <div class="mock m3" aria-label="Vaikiško pikselio maketas">
+            <div class="m3-player">
+                <div class="m3-screen"><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg></div>
+                <div class="m3-bal"><b>25</b><span>Lemo</span></div>
+            </div>
+            <div class="m3-card sky done">Perskaityti 15 puslapių<b>+5</b></div>
+            <div class="m3-card berry">Sutvarkyti kambarį<b>+10</b></div>
+            <div class="m3-card mint">Pavedžioti šunį<b>+3</b></div>
+            <div class="m3-save">Šeimos žaidimų vakaras · 32 iš 50<div class="m3-px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+    </section>
+
+    <section class="dir" id="silta-valiuta">
+        <div class="dir-text">
+            <div class="label">04 · Šilta valiuta</div>
+            <h2>Kaip Monzo: viena ryški kortelė ir žmogiškas balsas</h2>
+            <p class="ref">Remiasi: <a href="https://monzo.com/blog/weve-had-a-little-makeover">Monzo</a> (2022 m. atnaujinimas, Ragged Edge)</p>
+            <p class="fact">Oldschool Grotesk antraštėms dėl šiltų, apvalių formų, savas Monzo Sans tekstui. „Hot coral“ kortelė yra vienas atpažįstamiausių bankų ženklų, o aplink ją ramūs gilus mėlynas ir šilta balta.</p>
+            <dl class="spec">
+                <dt>Šriftas</dt><dd>Gabarito antraštėms ir skaičiams, Schibsted Grotesk tekstui.</dd>
+                <dt>Spalvos</dt><dd><div class="pal"><i style="background:#FFD23F"></i><span>#FFD23F</span><i style="background:#14233C"></i><span>#14233C</span><i style="background:#FBF7F0"></i><span>#FBF7F0</span></div></dd>
+                <dt>Lemo ženklas</dt><dd>Siluetas su atskiru lapeliu, rašalo spalvos ant citrinos kortelės.</dd>
+                <dt>Forma</dt><dd>Citrinos „kortelė“ kaip vaiko pirmoji banko kortelė, aplink tuščia erdvė, apvalios ikonų vietos.</dd>
+            </dl>
+            <div class="verdict">
+                <div><div class="label">Tinka, nes</div><p>Tėvai pažįsta fintech kalbą, o vaikui Lemo kortelė yra „tikri pinigai“.</p></div>
+                <div><div class="label">Rizika</div><p>Lengva virsti dar vienu fintech. Laikosi tik ant stipraus balso.</p></div>
+            </div>
+        </div>
+        <div class="mock m4" aria-label="Šiltos valiutos maketas">
+            <p class="m4-hi">Labas, Ignai</p>
+            <div class="m4-card">
+                <span class="lbl">Lemo</span>
+                <div class="m4-num"><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg>25</div>
+                <small>+5 šiandien · taupai žaidimų vakarui</small>
+            </div>
+            <h4>Šiandien</h4>
+            <ul class="m4-list">
+                <li><i><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg></i><span>Perskaityti 15 puslapių<small>Atlikta, tėtis patvirtino</small></span><b>+5</b></li>
+                <li><i><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg></i><span>Sutvarkyti kambarį<small>Iki 20:00</small></span><b>+10</b></li>
+                <li><i><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg></i><span>Pavedžioti šunį</span><b>+3</b></li>
+            </ul>
+            <p class="m4-note">Liko du tikslai. Kambarys vertas 10 Lemo.</p>
+        </div>
+    </section>
+
+    <section class="dir" id="zaislinis-tikslumas">
+        <div class="dir-text">
+            <div class="label">05 · Žaislinis tikslumas</div>
+            <h2>Kaip Teenage Engineering: prietaisas, kurį norisi liesti</h2>
+            <p class="ref">Remiasi: <a href="https://teenage.engineering">Teenage Engineering</a> (OP-1, pocket operator)</p>
+            <p class="fact">Stokholmo kompanija, kurios sintezatoriai ir svetainė kalba ta pačia kalba: pilki paviršiai, juoda techninė tipografija, numeruoti laukai ir maži signaliniai spalvų taškai.</p>
+            <dl class="spec">
+                <dt>Šriftas</dt><dd>IBM Plex Mono visam tekstui, didžiosiomis raidėmis, skaičiai su nuliais priekyje.</dd>
+                <dt>Spalvos</dt><dd><div class="pal"><i style="background:#E8E8E4"></i><span>#E8E8E4</span><i style="background:#111111"></i><span>#111111</span><i style="background:#FFFFFF"></i><span>#FFFFFF</span><i style="background:#FFC400"></i><span>LED</span></div></dd>
+                <dt>Lemo ženklas</dt><dd>Griežinėlis: apskritimas su trimis linijomis, kaip rankenėlė ant prietaiso.</dd>
+                <dt>Forma</dt><dd>Tinklelis, 6 px kampai, segmentuota progreso juosta, citrinos geltona tik kaip LED.</dd>
+            </dl>
+            <div class="verdict">
+                <div><div class="label">Tinka, nes</div><p>Labai savita, niekas šeimos programėlių rinkoje taip neatrodo. Vaikai mėgsta „prietaisus“.</p></div>
+                <div><div class="label">Rizika</div><p>Šalta. Lietuviškas tekstas mono šriftu ilgas, mažiems vaikams sunkiau skaityti.</p></div>
+            </div>
+        </div>
+        <div class="mock m5" aria-label="Žaislinio tikslumo maketas">
+            <div class="m5-bar"><span>HML / Ignas</span><span>05.11 · TR</span></div>
+            <div class="m5-grid">
+                <div class="m5-cell big"><label>01 · Lemo</label><div class="m5-num">025</div><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg></div>
+                <div class="m5-cell"><span class="m5-led"></span><label>02 · Serija</label><div class="m5-num s">07</div></div>
+                <div class="m5-cell"><label>03 · Šiandien</label><div class="m5-num s">1/3</div></div>
+            </div>
+            <ol class="m5-list">
+                <li class="on"><i></i><span>Perskaityti 15 psl.</span><b>+05</b></li>
+                <li><i></i><span>Sutvarkyti kambarį</span><b>+10</b></li>
+                <li><i></i><span>Pavedžioti šunį</span><b>+03</b></li>
+            </ol>
+            <div class="m5-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><label><span>04 · Žaidimų vakaras</span><span>32/50</span></label></div>
+        </div>
+    </section>
+
+    <section class="dir" id="jusu-metodas">
+        <div class="dir-text">
+            <div class="label">06 · Jūsų pačių metodas</div>
+            <h2>KLUONAS taisyklės, HML spalvos</h2>
+            <p class="ref">Remiasi: <a href="https://kluonas.com">kluonas.com</a> ir jo brandbook'as</p>
+            <p class="fact">Jau išdirbta ir patikrinta: neutralios su lengvu atspalviu, dvi brando spalvos poroje, 400 svorio antraštės su neigiamu raidžių tarpu, mono mažosios didžiosios mygtukams, 1,5 px linijinės ikonos, jokių šešėlių ir emoji.</p>
+            <dl class="spec">
+                <dt>Šriftas</dt><dd>Instrument Sans 400 antraštėms ir tekstui, DM Mono mažosiomis didžiosiomis etiketėms. Kita pora nei KLUONAS, kad prekės ženklai nesusilietų.</dd>
+                <dt>Spalvos</dt><dd><div class="pal"><i style="background:#232E42"></i><span>rašalas</span><i style="background:#F1D66C"></i><span>limonadas</span><i style="background:#FBFAF3"></i><span>#FBFAF3</span><i style="background:#6B7180"></i><span>#6B7180</span></div>Abi brando spalvos paimtos iš esamo logotipo: rašalas veda, limonadas atsako.</dd>
+                <dt>Lemo ženklas</dt><dd>1,5 px linijinė citrina su pasislinkusia limonado dėme, kaip KLUONAS vienos linijos piešiniuose.</dd>
+                <dt>Forma</dt><dd>Tuštuma vietoj rėmelių, apvalūs žymimieji langeliai, vienas tintuotas blokas, 20 px piliulės mygtukai.</dd>
+            </dl>
+            <div class="verdict">
+                <div><div class="label">Tinka, nes</div><p>Metodas jau veikia, o spalvos kyla iš logotipo, kurio nereikia keisti.</p></div>
+                <div><div class="label">Rizika</div><p>Vaikui gali trūkti energijos. Reikia vieno žaismingo momento, pvz. didelio skaičiaus.</p></div>
+            </div>
+        </div>
+        <div class="mock m6" aria-label="Jūsų metodo maketas">
+            <div class="eb">Trečiadienis · lapkričio 5 d.</div>
+            <h4>Šiandien</h4>
+            <div class="m6-bal"><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg><b>25</b><span>Lemo</span></div>
+            <ul class="m6-list">
+                <li class="done"><i></i>Perskaityti 15 puslapių<em>+5</em></li>
+                <li><i></i>Sutvarkyti kambarį<em>+10</em></li>
+                <li><i></i>Pavedžioti šunį<em>+3</em></li>
+            </ul>
+            <div class="m6-reward">
+                <div class="eb">Taupai</div>
+                <b>Šeimos žaidimų vakaras</b>
+                <div class="eb">32 iš 50 Lemo</div>
+                <div class="m6-line"><i></i></div>
+            </div>
+            <span class="m6-btn">Pažymėti įvykdytu</span>
+        </div>
+    </section>
+
+    <section class="marks" id="zenklai">
+        <div class="label">Lemo ženklas</div>
+        <h2>Šeši kandidatai vietoj iliustruotos citrinos</h2>
+        <p style="color:var(--muted); max-width:62ch">Visi yra glifai: viena spalva arba linija, veikia nuo 16 px ir stovi prieš skaičių kaip valiutos simbolis. Dydžiai: 16, 24 ir 48 px.</p>
+        <div class="mark-grid">
+            <div class="mk"><div class="tiles"><div class="t l"><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg></div><div class="t d"><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg><svg viewBox="0 0 24 24"><use href="#mk-line"/></svg></div></div><b>Linija</b><p>1,5 px, dera su linijinėmis ikonomis. Kryptys 1 ir 4.</p></div>
+            <div class="mk"><div class="tiles"><div class="t l"><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg></div><div class="t d"><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg><svg viewBox="0 0 24 24"><use href="#mk-blob"/></svg></div></div><b>Linija su dėme</b><p>Limonado dėmė šiek tiek pasislinkusi nuo kontūro. Kryptis 6.</p></div>
+            <div class="mk"><div class="tiles"><div class="t l"><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg></div><div class="t d" style="color:#FFD23F"><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg><svg viewBox="0 0 24 24"><use href="#mk-sil"/></svg></div></div><b>Siluetas</b><p>Valiutos simbolis, perima teksto spalvą. Kryptis 2.</p></div>
+            <div class="mk"><div class="tiles"><div class="t l"><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg></div><div class="t d" style="color:#FFD23F"><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg><svg viewBox="0 0 24 24"><use href="#mk-leaf"/></svg></div></div><b>Siluetas su lapeliu</b><p>Lapelis atskirtas tarpu, todėl citrina, ne lapas. Kryptis 4.</p></div>
+            <div class="mk"><div class="tiles"><div class="t l"><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg></div><div class="t d"><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg><svg viewBox="0 0 24 24"><use href="#mk-slice"/></svg></div></div><b>Griežinėlis</b><p>Geometriškiausias, skaitosi ir kaip moneta. Kryptis 5.</p></div>
+            <div class="mk"><div class="tiles"><div class="t l"><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg></div><div class="t d"><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg><svg viewBox="0 0 24 24"><use href="#mk-pix"/></svg></div></div><b>Pikselis</b><p>Vienintelis spalvotas, geriausiai jaučiasi tamsiame fone. Kryptis 3.</p></div>
+        </div>
+    </section>
+
+    <section class="rec" id="rekomendacija">
+        <div class="label">Mano siūlymas</div>
+        <h2>06 kaip pagrindas, viena idėja iš 02</h2>
+        <p class="big">KLUONAS metodas su HML logotipo spalvomis duoda ramumą ir detalumą, o vaiko Lemo balansas kaip didelis skaičius su valiutos ženklu duoda vienintelį žaismingą momentą, kurio reikia vaikui.</p>
+        <ol>
+            <li>Paletė iš logotipo: rašalas #232E42 ir limonadas #F1D66C, neutralios su citrinos atspalviu. Vaikų spalvų lieka tik avatarams.</li>
+            <li>Šriftai: Instrument Sans 400 ir DM Mono etiketėms (arba kita pora, bet ne Figtree).</li>
+            <li>Lemo ženklas: linija su dėme nuo 24 px, tik linija mažiau nei 24 px. Šalia skaičiaus jis yra valiutos simbolis.</li>
+            <li>Jokių šešėlių, rėmelių tik ten, kur be jų neįmanoma, jokių emoji sąsajoje.</li>
+        </ol>
+        <p class="avoid">Ko vengti: Duolingo tipo žaidybinimo (maskotai, garsai, ryškios spalvos kiekviename žingsnyje). Jis veikia, bet su minimalizmu nesuderinamas, o HML ir taip turi serijas ir taškus.</p>
+    </section>
+</main>
+
+<footer><div class="wrap">Hold My Lemonade · krypčių palyginimas · maketai yra HML interpretacijos, ne minėtų įmonių dizainas</div></footer>
+</body>
+</html>

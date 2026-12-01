@@ -1,0 +1,162 @@
+{
+  "categories": [
+    {
+      "id": "screen-time",
+      "label": "Screen Time & Gaming",
+      "emoji": "🎮",
+      "suggestions": [
+        { "title": "Extra 30 minutes of screen time", "description": "30 extra minutes for games, YouTube, or tablet, on top of the daily limit.", "price_lemo": 10 },
+        { "title": "Extra 1 hour of screen time", "description": "A full extra hour of screen time for games, videos, or apps.", "price_lemo": 18 },
+        { "title": "Choose a movie on Netflix", "description": "Pick any movie on Netflix or streaming to watch. Your choice!", "price_lemo": 12 },
+        { "title": "Play a new video game", "description": "Get a new game downloaded or try a game you've been wanting to play.", "price_lemo": 30 },
+        { "title": "Gaming session with a parent", "description": "Play a video game together with mum or dad for 30 minutes.", "price_lemo": 15 },
+        { "title": "Stay up for a movie night", "description": "Stay up past bedtime to watch a movie of your choice.", "price_lemo": 20 },
+        { "title": "Watch YouTube for an extra hour", "description": "Extra hour of YouTube time: your favourite channels.", "price_lemo": 12 },
+        { "title": "Unlimited screen time for a day", "description": "One full day with no screen time limit (within reason).", "price_lemo": 40 },
+        { "title": "Download a new app", "description": "Choose a new app or game to download on your device.", "price_lemo": 15 },
+        { "title": "TV remote control for the evening", "description": "You control the TV remote for the whole evening. Your shows!", "price_lemo": 10 }
+      ]
+    },
+    {
+      "id": "family-time",
+      "label": "Family Activities",
+      "emoji": "👨‍👩‍👧‍👦",
+      "suggestions": [
+        { "title": "Family movie night", "description": "Choose the movie, snacks, and seating: a real cinema night at home with phones away.", "price_lemo": 15 },
+        { "title": "One-on-one date with mum or dad", "description": "One or two hours just the two of you: ice cream, a walk, or a cafe. Your choice.", "price_lemo": 25 },
+        { "title": "Board game night", "description": "The whole family plays a board game you choose. You get to go first!", "price_lemo": 12 },
+        { "title": "I choose the weekend activity", "description": "You decide what the family does for half a day: park, hike, water park, or more.", "price_lemo": 35 },
+        { "title": "Cook dinner together", "description": "Pick a recipe and cook dinner together with a parent. Your menu!", "price_lemo": 15 },
+        { "title": "Family picnic", "description": "Plan and go on a family picnic to a park or your favourite spot.", "price_lemo": 20 },
+        { "title": "Family bike ride", "description": "Go on a family bike ride to a fun destination.", "price_lemo": 15 },
+        { "title": "Build something together", "description": "Build a LEGO set, model, or craft project together with a parent.", "price_lemo": 15 },
+        { "title": "Backyard camping night", "description": "Set up a tent in the backyard and sleep under the stars.", "price_lemo": 25 },
+        { "title": "Dance party at home", "description": "Put on music and have a family dance party in the living room!", "price_lemo": 8 }
+      ]
+    },
+    {
+      "id": "treats",
+      "label": "Treats & Food",
+      "emoji": "🍦",
+      "suggestions": [
+        { "title": "Ice cream trip", "description": "Go out for ice cream. Pick any flavour you want.", "price_lemo": 12 },
+        { "title": "Choose dinner for the family", "description": "You pick what the family eats for dinner tonight.", "price_lemo": 15 },
+        { "title": "Bake cookies or a cake", "description": "Bake your favourite cookies, cake, or treat with a parent.", "price_lemo": 12 },
+        { "title": "Fast food meal", "description": "Go out for a fast food meal at your favourite restaurant.", "price_lemo": 18 },
+        { "title": "Special breakfast in bed", "description": "A parent makes you a special breakfast and brings it to your bed.", "price_lemo": 15 },
+        { "title": "Make-your-own pizza night", "description": "Make your own pizza with all your favourite toppings.", "price_lemo": 15 },
+        { "title": "Smoothie of your choice", "description": "Create your dream smoothie with any fruits and ingredients.", "price_lemo": 8 },
+        { "title": "Hot chocolate with marshmallows", "description": "A cosy hot chocolate with extra marshmallows and whipped cream.", "price_lemo": 6 },
+        { "title": "Pick a snack at the shop", "description": "Choose any snack you want at the supermarket.", "price_lemo": 8 },
+        { "title": "Pancake breakfast", "description": "Wake up to a special pancake breakfast with your choice of toppings.", "price_lemo": 10 }
+      ]
+    },
+    {
+      "id": "bedtime",
+      "label": "Bedtime & Schedule",
+      "emoji": "🌙",
+      "suggestions": [
+        { "title": "Later bedtime (+30 min)", "description": "Go to bed 30 minutes later on a chosen day, with a story or cosy talk.", "price_lemo": 10 },
+        { "title": "Later bedtime (+1 hour)", "description": "Stay up a full hour past your normal bedtime.", "price_lemo": 18 },
+        { "title": "Pyjama day at home", "description": "Spend the whole day in your pyjamas. No need to get dressed!", "price_lemo": 8 },
+        { "title": "Sleep in on a school day", "description": "Skip the alarm and sleep in a bit on a school morning (if possible).", "price_lemo": 20 },
+        { "title": "Choose the bedtime story", "description": "Pick any book for bedtime story, even a long one.", "price_lemo": 5 },
+        { "title": "Fort sleepover in the living room", "description": "Build a blanket fort and sleep in the living room for one night.", "price_lemo": 15 },
+        { "title": "No chores for a day", "description": "Take a day off from all your usual chores.", "price_lemo": 15 },
+        { "title": "Skip one homework session", "description": "Skip homework for one evening (with parent approval on timing).", "price_lemo": 20 },
+        { "title": "Lazy morning: no rushing", "description": "A slow, relaxed morning with no hurry or pressure.", "price_lemo": 10 },
+        { "title": "Breakfast in pyjamas watching cartoons", "description": "Eat breakfast in your PJs while watching your favourite show.", "price_lemo": 8 }
+      ]
+    },
+    {
+      "id": "outings",
+      "label": "Outings & Adventures",
+      "emoji": "🎢",
+      "suggestions": [
+        { "title": "Trip to the playground", "description": "A special trip to your favourite playground or park.", "price_lemo": 10 },
+        { "title": "Visit a trampoline park", "description": "Go bouncing at a trampoline park for an hour.", "price_lemo": 30 },
+        { "title": "Cinema trip", "description": "Go see a movie at the cinema with popcorn.", "price_lemo": 30 },
+        { "title": "Bowling outing", "description": "Go bowling as a family or with a friend.", "price_lemo": 25 },
+        { "title": "Zoo or aquarium visit", "description": "Visit the zoo, aquarium, or animal park.", "price_lemo": 35 },
+        { "title": "Swimming pool trip", "description": "Go to the swimming pool or water park.", "price_lemo": 20 },
+        { "title": "Visit a museum", "description": "Explore a cool museum: science, history, or art.", "price_lemo": 20 },
+        { "title": "Go-karting session", "description": "Go-karting at an indoor or outdoor track.", "price_lemo": 35 },
+        { "title": "Bike ride to a new place", "description": "Ride bikes to somewhere you've never been before.", "price_lemo": 15 },
+        { "title": "Nature hike adventure", "description": "Go on a nature hike and explore trails, rivers, or forests.", "price_lemo": 15 }
+      ]
+    },
+    {
+      "id": "privileges",
+      "label": "Special Privileges",
+      "emoji": "👑",
+      "suggestions": [
+        { "title": "Be the boss for an hour", "description": "You're in charge for one hour: decide activities for the whole family.", "price_lemo": 25 },
+        { "title": "Invite a friend for a sleepover", "description": "Have a friend sleep over at your house.", "price_lemo": 30 },
+        { "title": "Invite a friend over to play", "description": "Have a friend come over for an afternoon of play.", "price_lemo": 15 },
+        { "title": "Redecorate your room", "description": "Choose a small decoration change for your room: poster, fairy lights, etc.", "price_lemo": 20 },
+        { "title": "Choose the family music", "description": "Your playlist plays in the car or at home for a whole day.", "price_lemo": 8 },
+        { "title": "Sit in the front seat", "description": "Sit in the front seat of the car for one trip (if age-appropriate).", "price_lemo": 8 },
+        { "title": "Get out of one chore", "description": "Skip one specific chore of your choice. Someone else does it.", "price_lemo": 10 },
+        { "title": "Choose the restaurant", "description": "When eating out, you pick the restaurant.", "price_lemo": 15 },
+        { "title": "Extra pocket money bonus", "description": "Get a small extra pocket money bonus.", "price_lemo": 25 },
+        { "title": "Name the family pet for a day", "description": "Give the family pet a silly nickname for the whole day.", "price_lemo": 5 }
+      ]
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping & Gifts",
+      "emoji": "🛍️",
+      "suggestions": [
+        { "title": "Small toy or book", "description": "Pick a small toy, book, or item at the store.", "price_lemo": 25 },
+        { "title": "New stickers or art supplies", "description": "Get new stickers, markers, crayons, or craft supplies.", "price_lemo": 15 },
+        { "title": "New clothing item", "description": "Choose a new t-shirt, cap, or accessory.", "price_lemo": 30 },
+        { "title": "Comic book or magazine", "description": "Pick a new comic book or magazine you want.", "price_lemo": 12 },
+        { "title": "Trading cards pack", "description": "Get a pack of your favourite trading cards: Pokemon, etc.", "price_lemo": 12 },
+        { "title": "Small LEGO set", "description": "Choose a small LEGO set to build.", "price_lemo": 30 },
+        { "title": "New hair accessory", "description": "Pick a new hairband, clip, or hair accessory.", "price_lemo": 10 },
+        { "title": "Online shopping pick", "description": "Choose a small item to order online (within a budget).", "price_lemo": 30 },
+        { "title": "Customise something", "description": "Get a sticker, phone case, or item personalised with your name.", "price_lemo": 20 },
+        { "title": "Mystery surprise gift", "description": "A parent picks a surprise gift for you. Mystery!", "price_lemo": 20 }
+      ]
+    },
+    {
+      "id": "big-rewards",
+      "label": "Big Rewards",
+      "emoji": "🌟",
+      "suggestions": [
+        { "title": "Theme park visit", "description": "A trip to a theme park or amusement park, the big one!", "price_lemo": 80 },
+        { "title": "Concert or show tickets", "description": "Go see a concert, show, or live performance.", "price_lemo": 70 },
+        { "title": "New video game", "description": "Get a brand new video game of your choice.", "price_lemo": 50 },
+        { "title": "Sleepover party", "description": "Host a sleepover party with multiple friends.", "price_lemo": 50 },
+        { "title": "Birthday party upgrade", "description": "An extra-special addition to your birthday celebration.", "price_lemo": 60 },
+        { "title": "New sports equipment", "description": "Get new sports gear: ball, racket, skates, or other equipment.", "price_lemo": 50 },
+        { "title": "Escape room visit", "description": "Do an escape room challenge with family or friends.", "price_lemo": 40 },
+        { "title": "Photography session", "description": "A fun photo session: dress up and take cool photos.", "price_lemo": 35 },
+        { "title": "Redecorate your room (big)", "description": "A bigger room makeover: new bedding, wall art, or shelving.", "price_lemo": 60 },
+        { "title": "Plan a special day trip", "description": "Plan and go on a full-day adventure to a place of your choice.", "price_lemo": 50 }
+      ]
+    },
+    {
+      "id": "dream-big",
+      "label": "Dream Big",
+      "emoji": "🏰",
+      "suggestions": [
+        { "title": "Disneyland trip", "description": "The ultimate dream: a trip to Disneyland or Disney World!", "price_lemo": 500 },
+        { "title": "Beach holiday", "description": "A family trip to a sunny beach destination like Tenerife, Mallorca, or Crete.", "price_lemo": 400 },
+        { "title": "Get a pet", "description": "Earn the responsibility and joy of getting your very own pet.", "price_lemo": 500 },
+        { "title": "New bicycle", "description": "A brand new bike of your choice.", "price_lemo": 200 },
+        { "title": "Tablet or e-reader", "description": "Your own tablet or e-reader for games, books, and learning.", "price_lemo": 300 },
+        { "title": "Trampoline for the garden", "description": "A big trampoline for the backyard. Bounce all day!", "price_lemo": 250 },
+        { "title": "Water park trip", "description": "A visit to a big water park with slides and wave pools.", "price_lemo": 150 },
+        { "title": "Skiing or snowboard trip", "description": "Hit the slopes: a weekend ski or snowboard adventure.", "price_lemo": 350 },
+        { "title": "Gaming console", "description": "A new gaming console: PlayStation, Nintendo Switch, or Xbox.", "price_lemo": 500 },
+        { "title": "Room makeover deluxe", "description": "Complete room transformation: new furniture, paint, decorations, everything!", "price_lemo": 300 },
+        { "title": "Summer camp", "description": "A week at summer camp: adventures, new friends, and unforgettable memories.", "price_lemo": 350 },
+        { "title": "Concert VIP tickets", "description": "VIP or front-row tickets to see your favorite artist live.", "price_lemo": 250 },
+        { "title": "LEGO mega set", "description": "One of those giant LEGO sets: Star Wars, Technic, or Creator Expert.", "price_lemo": 200 },
+        { "title": "Camping adventure", "description": "A family camping trip with campfire, marshmallows, and stargazing.", "price_lemo": 150 },
+        { "title": "Zoo or safari trip", "description": "Visit a big zoo or go on a real safari experience.", "price_lemo": 200 }
+      ]
+    }
+  ]
+}

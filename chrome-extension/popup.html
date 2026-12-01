@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hold My Lemonade</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1 class="brand">
+        <img src="./icons/icon32.png" alt="Hold My Lemonade logo" width="24" height="24">
+        <span>Hold My Lemonade</span>
+      </h1>
+      <button id="logoutBtn" class="ghost hidden" type="button">Logout</button>
+    </header>
+
+    <p id="statusText" class="status">Loading...</p>
+
+    <section id="loginView" class="card hidden">
+      <h2>Login</h2>
+      <div class="actions">
+        <button id="websiteConnectBtn" type="button">Login via website</button>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="card">
+        <p id="userLine" class="muted"></p>
+        <p id="userMeta" class="metaPills">
+          <span class="pill pillStreak">
+            <span class="pillEmoji">🔥</span>
+            <strong id="streakValue">0</strong>
+          </span>
+          <span class="pill pillLemo">
+            <span class="pillEmoji">🍋</span>
+            <strong id="lemoValue">0</strong>
+          </span>
+        </p>
+        <div class="stats">
+          <div id="openPendingGoalsCard" class="stat statLink" role="button" tabindex="0" aria-label="Open pending goals">
+            <span class="k">Pending</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div id="openActiveGoalsCard" class="stat statLink" role="button" tabindex="0" aria-label="Open active goals">
+            <span class="k">Active</span>
+            <strong id="activeCount">0</strong>
+          </div>
+          <div id="openCompletedGoalsCard" class="stat statLink" role="button" tabindex="0" aria-label="Open completed goals">
+            <span class="k">Completed</span>
+            <strong id="completedCount">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <section id="createGoalCard" class="card hidden">
+        <h2>New Goal</h2>
+        <label id="kidField" class="field">
+          <span>Kid</span>
+          <select id="kidSelect"></select>
+        </label>
+        <label class="field">
+          <span>Title</span>
+          <input id="goalTitleInput" type="text" placeholder="Goal title">
+        </label>
+        <label class="field">
+          <span>Lemo</span>
+          <input id="goalLemoInput" type="number" min="1" max="10000" value="1">
+        </label>
+        <button id="createGoalBtn" type="button">Create goal</button>
+      </section>
+
+      <section class="card">
+        <div class="listHead">
+          <h2 id="goalsListTitle">Goals</h2>
+          <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+        </div>
+        <ul id="pendingList" class="list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="./popup.js"></script>
+</body>
+</html>
